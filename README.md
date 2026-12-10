@@ -56,6 +56,17 @@ movimentos”).
 
 ---
 
+## 📦 Download
+
+APK assinado da versão mais recente (Android 8.0+, `minSdk 26`):
+
+[**⬇️ Baixar CubeEye 0.1.0 (APK)**](https://github.com/SamwellOt/Cubeye/releases/latest/download/CubeEye-0.1.0.apk)
+
+Página de releases com notas e checksums:
+<https://github.com/SamwellOt/Cubeye/releases>
+
+---
+
 ## 🚀 Build
 
 Requisitos: JDK 17+, Android SDK 34, Gradle 8.9 (wrapper incluso).
@@ -69,6 +80,15 @@ Instalar:
 
 ```bash
 adb install -r app/build/outputs/apk/debug/app-debug.apk
+```
+
+Release (APK sem assinatura, depois alinhado e assinado com a keystore de release):
+
+```bash
+./gradlew :app:assembleRelease -x lintVitalAnalyzeRelease -x lintVitalRelease
+zipalign -p 4 app/build/outputs/apk/release/app-release-unsigned.apk CubeEye-0.1.0-aligned.apk
+apksigner sign --ks cubeye-release.jks --ks-key-alias cubeye \
+  --out CubeEye-0.1.0.apk CubeEye-0.1.0-aligned.apk
 ```
 
 Testes (47 testes JVM):
