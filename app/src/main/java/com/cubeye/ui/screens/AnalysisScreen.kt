@@ -1,0 +1,490 @@
+package com.cubeye.ui.screens
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.ContentCopy
+import androidx.compose.material.icons.rounded.Pause
+import androidx.compose.material.icons.rounded.PlayArrow
+import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material.icons.rounded.RotateRight
+import androidx.compose.material.icons.rounded.School
+import androidx.compose.material.icons.rounded.SkipNext
+import androidx.compose.material.icons.rounded.SkipPrevious
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Slider
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.cubeye.analysis.CubeMetrics
+import com.cubeye.cube.Face
+import com.cubeye.cube.FaceletCube
+import com.cubeye.method.CoachReport
+import com.cubeye.method.Method
+import com.cubeye.ui.CubeAmber
+import com.cubeye.ui.CubeBlue
+import com.cubeye.ui.CubeEyeViewModel
+import com.cubeye.ui.CubeGreen
+import com.cubeye.ui.CubeMuted
+import com.cubeye.ui.CubePink
+import com.cubeye.ui.CubeText
+import com.cubeye.ui.FormulaCard
+import com.cubeye.ui.GlassCard
+import com.cubeye.ui.KvRow
+import com.cubeye.ui.LoadingBlock
+import com.cubeye.ui.MetricCard
+import com.cubeye.ui.MoveChip
+import com.cubeye.ui.Pill
+import com.cubeye.ui.PrimaryButton
+import com.cubeye.ui.SectionTitle
+import com.cubeye.ui.StageProgress
+import com.cubeye.ui.TopBar
+import com.cubeye.ui.components.Cube3DView
+import com.cubeye.ui.components.CubeNet
+import kotlinx.coroutines.delay
+import java.text.NumberFormat
+import java.util.Locale
+import kotlin.math.roundToInt
+import kotlin.math.roundToLong
+
+@Composable
+fun AnalysisScreen(vm: CubeEyeViewModel) {
+    val clipboard = LocalClipboardManager.current
+    val moves = vm.solve?.moves ?: emptyList()
+    var step by remember(vm.cube, vm.solve) { mutableIntStateOf(0) }
+    var playing by remember(vm.solve) { mutableStateOf(false) }
+    var yaw by remember { mutableIntStateOf(0) }
+
+    LaunchedEffect(playing, moves) {
+        while (playing && step < moves.size) {
+            delay(650)
+            step += 1
+        }
+        if (step >= moves.size) playing = false
+    }
+
+    val displayCube = remember(vm.cube, moves, step) {
+        var c = vm.cube
+        for (i in 0 until step.coerceAtMost(moves.size)) c = c.apply(moves[i])
+        c
+    }
+    val highlight = moves.getOrNull(step - 1)?.firstOrNull()?.let { Face.fromLetter(it) }
+
+    Column(Modifier.fillMaxSize()) {
+        TopBar(
+            "Análise",
+            onBack = { vm.goHome() },
+            actions = {
+                IconButton(onClick = { clipboard.setText(AnnotatedString(vm.solutionFormula())) }) {
+                    Icon(Icons.Rounded.ContentCopy, contentDescription = "Copiar solução", tint = CubeMuted)
+                }
+            }
+        )
+        Column(
+            Modifier
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 18.dp)
+        ) {
+            Box(Modifier.fillMaxWidth()) {
+                Cube3DView(
+                    displayCube,
+                    modifier = Modifier.fillMaxWidth().height(252.dp),
+                    yaw = yaw,
+                    highlight = highlight,
+                )
+                Surface(
+                    shape = RoundedCornerShape(12.dp),
+                    color = Color(0xCC131A2E),
+                    modifier = Modifier.align(Alignment.BottomEnd).padding(8.dp),
+                ) {
+                    IconButton(onClick = { yaw = (yaw + 1) % 4 }) {
+                        Icon(Icons.Rounded.RotateRight, contentDescription = "Girar visão", tint = CubeMuted)
+                    }
+                }
+                if (vm.solve != null) {
+                    Pill(
+                        "${moves.size} movimentos",
+                        CubeGreen,
+                        modifier = Modifier.align(Alignment.TopStart).padding(8.dp),
+                    )
+                }
+            }
+
+            if (vm.analyzing) {
+                Spacer(Modifier.height(8.dp))
+                LoadingBlock()
+            }
+            vm.analysisError?.let {
+                Spacer(Modifier.height(8.dp))
+                GlassCard(borderColor = Color(0xFFFB7185).copy(alpha = 0.5f)) {
+                    Text(it, color = Color(0xFFFB7185), style = MaterialTheme.typography.bodyMedium)
+                }
+            }
+
+            if (moves.isNotEmpty()) {
+                Spacer(Modifier.height(6.dp))
+                SolutionCard(
+                    moves = moves,
+                    step = step,
+                    playing = playing,
+                    onStep = { step = it; playing = false },
+                    onPlay = {
+                        if (step >= moves.size) step = 0
+                        playing = !playing
+                    },
+                    onCopy = { clipboard.setText(AnnotatedString(vm.solutionFormula())) },
+                )
+            }
+
+            SectionTitle("Método e próximo passo")
+            MethodTabs(selected = vm.selectedMethod, onSelect = { vm.selectMethod(it) })
+            Spacer(Modifier.height(10.dp))
+            CoachCard(
+                vm.report,
+                onCopy = { clipboard.setText(AnnotatedString(it)) },
+                onLearn = { setId, caseId -> vm.openCase(setId, caseId) },
+            )
+
+            vm.metrics?.let { m ->
+                SectionTitle("Complexidade e velocidade")
+                ComplexityCards(m)
+                Spacer(Modifier.height(10.dp))
+                RarityCard(m)
+                Spacer(Modifier.height(10.dp))
+                SpeedCard(m, vm.tps.toDouble())
+                Spacer(Modifier.height(10.dp))
+                MethodCompareCard(m)
+            }
+
+            SectionTitle("Mapa do estado")
+            GlassCard {
+                CubeNet(vm.cube, Modifier.fillMaxWidth().height(230.dp))
+            }
+
+            Spacer(Modifier.height(16.dp))
+            PrimaryButton("Escanear outro cubo", Modifier.fillMaxWidth()) { vm.openScan() }
+            Spacer(Modifier.height(10.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
+                OutlinedButton(onClick = { vm.randomCube() }, modifier = Modifier.weight(1f).height(50.dp)) {
+                    Icon(Icons.Rounded.Refresh, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Spacer(Modifier.width(6.dp))
+                    Text("Aleatório")
+                }
+                OutlinedButton(onClick = { vm.openLearn() }, modifier = Modifier.weight(1f).height(50.dp)) {
+                    Icon(Icons.Rounded.School, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Spacer(Modifier.width(6.dp))
+                    Text("Aprender")
+                }
+            }
+            Spacer(Modifier.height(26.dp))
+        }
+    }
+}
+
+@Composable
+private fun SolutionCard(
+    moves: List<String>,
+    step: Int,
+    playing: Boolean,
+    onStep: (Int) -> Unit,
+    onPlay: () -> Unit,
+    onCopy: () -> Unit,
+) {
+    GlassCard(borderColor = CubeGreen.copy(alpha = 0.3f)) {
+        Column {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text("Solução two-phase", style = MaterialTheme.typography.titleMedium, color = CubeText, modifier = Modifier.weight(1f))
+                Pill("${moves.size} mov", CubeGreen)
+            }
+            Spacer(Modifier.height(10.dp))
+            FormulaCard(moves.joinToString(" "), onCopy = onCopy)
+            Spacer(Modifier.height(8.dp))
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                IconButton(onClick = { onStep((step - 1).coerceAtLeast(0)) }) {
+                    Icon(Icons.Rounded.SkipPrevious, contentDescription = "Anterior", tint = CubeMuted)
+                }
+                IconButton(onClick = onPlay) {
+                    Icon(
+                        if (playing) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
+                        contentDescription = "Play",
+                        tint = CubeGreen,
+                        modifier = Modifier.size(30.dp),
+                    )
+                }
+                IconButton(onClick = { onStep((step + 1).coerceAtMost(moves.size)) }) {
+                    Icon(Icons.Rounded.SkipNext, contentDescription = "Próximo", tint = CubeMuted)
+                }
+                Slider(
+                    value = step.toFloat(),
+                    onValueChange = { onStep(it.roundToInt()) },
+                    valueRange = 0f..moves.size.toFloat(),
+                    steps = (moves.size - 1).coerceAtLeast(0),
+                    modifier = Modifier.weight(1f),
+                )
+                Text("$step/${moves.size}", color = CubeMuted, style = MaterialTheme.typography.labelMedium)
+            }
+            LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                itemsIndexed(moves) { i, m ->
+                    MoveChip(m, active = i == step - 1) { onStep(i + 1) }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun MethodTabs(selected: Method, onSelect: (Method) -> Unit) {
+    LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        items(Method.entries) { m ->
+            Surface(
+                shape = RoundedCornerShape(12.dp),
+                color = if (m == selected) CubeGreen else Color(0xFF0A1020),
+                border = androidx.compose.foundation.BorderStroke(
+                    1.dp,
+                    if (m == selected) CubeGreen else com.cubeye.ui.CubeOutline,
+                ),
+                modifier = Modifier.clickable { onSelect(m) },
+            ) {
+                Text(
+                    when (m) {
+                        Method.LBL -> "LBL"
+                        Method.EIGHT_FIVE_THREE_THREE -> "8533"
+                        else -> m.displayName
+                    },
+                    color = if (m == selected) Color(0xFF052E16) else CubeText,
+                    style = MaterialTheme.typography.labelLarge,
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun CoachCard(
+    report: CoachReport?,
+    onCopy: (String) -> Unit,
+    onLearn: (String, String) -> Unit,
+) {
+    if (report == null) return
+    GlassCard(borderColor = CubeBlue.copy(alpha = 0.3f)) {
+        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Pill(
+                    if (report.solved) "CONCLUÍDO" else "ETAPA ${report.stageIndex + 1}/${report.method.stageCount}",
+                    if (report.solved) CubeGreen else CubeBlue,
+                )
+                Spacer(Modifier.width(8.dp))
+                Text(report.method.displayName, color = CubeMuted, style = MaterialTheme.typography.labelMedium)
+            }
+            Text(report.title, style = MaterialTheme.typography.titleLarge, color = CubeText)
+            StageProgress(report.progress, report.stageName)
+            Text(report.description, color = CubeMuted, style = MaterialTheme.typography.bodyMedium)
+            report.caseName?.let {
+                Text("Caso: $it", color = CubeAmber, style = MaterialTheme.typography.labelLarge)
+            }
+            report.formula?.let {
+                FormulaCard(it, onCopy = { onCopy(it) })
+                if (report.alternatives.size > 1) {
+                    Text("Alternativas", color = CubeMuted, style = MaterialTheme.typography.labelMedium)
+                    report.alternatives.drop(1).take(3).forEach { a ->
+                        Text(a, color = CubeText, fontFamily = FontFamily.Monospace, fontSize = 13.sp)
+                    }
+                }
+            }
+            if (report.substeps.isNotEmpty()) {
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    report.substeps.forEach { Pill(it, CubePink) }
+                }
+            }
+            report.hint?.let {
+                Text(it, color = CubeMuted, style = MaterialTheme.typography.bodySmall)
+            }
+            if (report.learnSetId != null && report.learnCaseId != null) {
+                OutlinedButton(onClick = { onLearn(report.learnSetId, report.learnCaseId) }) {
+                    Icon(Icons.Rounded.School, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Spacer(Modifier.width(6.dp))
+                    Text("Estudar este caso")
+                }
+            }
+            if (report.method.recognition != com.cubeye.method.RecognitionLevel.FULL) {
+                Text(
+                    "Reconhecimento automático: ${when (report.method.recognition) {
+                        com.cubeye.method.RecognitionLevel.FULL -> "completo"
+                        com.cubeye.method.RecognitionLevel.PARTIAL -> "parcial"
+                        else -> "catálogo"
+                    }}",
+                    color = CubeMuted,
+                    style = MaterialTheme.typography.labelSmall,
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun ComplexityCards(m: CubeMetrics) {
+    Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
+        MetricCard("Complexidade", "${m.difficulty}/100", m.difficultyLabel, accent = when {
+            m.difficulty <= 30 -> CubeGreen
+            m.difficulty <= 55 -> CubeAmber
+            else -> CubePink
+        }, modifier = Modifier.weight(1f))
+        MetricCard("Movimentos", "${m.solutionMoves}", "solução two-phase", accent = CubeBlue, modifier = Modifier.weight(1f))
+    }
+    Spacer(Modifier.height(10.dp))
+    Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
+        MetricCard("Peças", "${m.piecesSolved}/20", "no lugar e orientadas", accent = CubeGreen, modifier = Modifier.weight(1f))
+        MetricCard("Pares F2L", "${m.f2lPairs}/4", "resolvidos", accent = CubePink, modifier = Modifier.weight(1f))
+    }
+}
+
+@Composable
+private fun RarityCard(m: CubeMetrics) {
+    GlassCard {
+        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text("Raridade do estado", style = MaterialTheme.typography.titleMedium, color = CubeText)
+            Text(
+                "${(m.probabilityAtMost * 100).format(3)}% dos estados aleatórios exigem até " +
+                    "${m.solutionMoves} movimentos.",
+                color = CubeMuted,
+                style = MaterialTheme.typography.bodySmall,
+            )
+            KvRow("Estados nessa distância", formatCount(m.statesAtDistance))
+            KvRow("Fração exata", formatPercent(m.probabilityExactly))
+            KvRow("Informação condicional", "${m.informationBits.roundToInt()} bits", CubeBlue)
+            Text(m.note, color = CubeMuted, style = MaterialTheme.typography.bodySmall)
+        }
+    }
+}
+
+@Composable
+private fun SpeedCard(m: CubeMetrics, tps: Double) {
+    GlassCard {
+        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text("Velocidade possível", style = MaterialTheme.typography.titleMedium, color = CubeText)
+            Text(
+                "Com ${fmt(tps)} TPS, a solução de ${m.solutionMoves} movimentos levaria " +
+                    "${fmt(m.solutionMoves / tps)} s. O CFOP médio (57 movimentos) levaria ${fmt(57 / tps)} s.",
+                color = CubeMuted,
+                style = MaterialTheme.typography.bodySmall,
+            )
+            Spacer(Modifier.height(2.dp))
+            m.speedEstimates.forEach { s ->
+                val active = kotlin.math.abs(s.tps - tps) < 0.75
+                Row(
+                    Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        s.label,
+                        color = if (active) CubeGreen else CubeMuted,
+                        style = MaterialTheme.typography.bodySmall,
+                        fontWeight = if (active) FontWeight.Bold else FontWeight.Normal,
+                    )
+                    Text("${fmt(s.tps)} TPS", color = CubeMuted, style = MaterialTheme.typography.labelSmall)
+                    Text("${fmt(s.seconds)} s", color = if (active) CubeGreen else CubeText,
+                        style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.SemiBold)
+                }
+            }
+            Text(
+                "Tempos estimados para 57 movimentos de CFOP. A precisão depende da eficiência e do lookahead.",
+                color = CubeMuted,
+                style = MaterialTheme.typography.labelSmall,
+            )
+        }
+    }
+}
+
+@Composable
+private fun MethodCompareCard(m: CubeMetrics) {
+    GlassCard {
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text("Comparação de métodos", style = MaterialTheme.typography.titleMedium, color = CubeText)
+            m.methodEstimates.forEach { e ->
+                Column {
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                        Text(e.name, color = CubeText, style = MaterialTheme.typography.bodySmall)
+                        Text(
+                            "${e.moves} mov · ${fmt(e.seconds)} s" +
+                                if (e.efficiency > 1.05) " · ${fmt(e.efficiency)}× mais" else "",
+                            color = CubeMuted,
+                            style = MaterialTheme.typography.labelSmall,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
+                    Spacer(Modifier.height(3.dp))
+                    LinearProgressIndicator(
+                        progress = { (e.moves / 110f).coerceIn(0f, 1f) },
+                        modifier = Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(99.dp)),
+                        color = if (e.name == "Kociemba") CubeGreen else CubeBlue.copy(alpha = 0.75f),
+                        trackColor = com.cubeye.ui.CubeSurfaceVariant,
+                    )
+                }
+            }
+        }
+    }
+}
+
+private val ptBr = Locale("pt", "BR")
+
+private fun Double.format(decimals: Int): String = String.format(ptBr, "%.${decimals}f", this)
+
+private fun fmt(v: Double): String = v.format(1)
+
+private fun formatCount(v: Double): String = when {
+    v >= 1e18 -> String.format(Locale.US, "%.1f×10¹⁸", v / 1e18)
+    v >= 1e15 -> String.format(Locale.US, "%.1f×10¹⁵", v / 1e15)
+    v >= 1e12 -> String.format(Locale.US, "%.1f×10¹²", v / 1e12)
+    v >= 1e9 -> String.format(Locale.US, "%.0f mi", v / 1e9)
+    v >= 1e6 -> String.format(Locale.US, "%.0f mil", v / 1e6)
+    else -> "%.0f".format(Locale.US, v)
+}
+
+private fun formatPercent(p: Double): String = when {
+    p >= 0.9999 -> "100%"
+    p >= 0.01 -> "${(p * 100).format(2)}%"
+    p > 0.0 -> "1 em " + NumberFormat.getIntegerInstance(ptBr).format((1 / p).roundToLong())
+    else -> "—"
+}

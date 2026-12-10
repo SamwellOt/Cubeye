@@ -1,0 +1,315 @@
+package com.cubeye.method
+
+import com.cubeye.alg.AlgRepository
+import com.cubeye.alg.CaseRecognizer
+import com.cubeye.cube.CubieCube
+import com.cubeye.cube.FaceletCube
+import com.cubeye.solver.Kociemba
+
+data class CoachReport(
+    val method: Method,
+    val stageIndex: Int,
+    val stageName: String,
+    val title: String,
+    val description: String,
+    val formula: String?,
+    val alternatives: List<String> = emptyList(),
+    val caseName: String? = null,
+    val progress: Float = 0f,
+    val solved: Boolean = false,
+    val hint: String? = null,
+    val substeps: List<String> = emptyList(),
+    val learnSetId: String? = null,
+    val learnCaseId: String? = null,
+)
+
+/**
+ * The "coach": looks at the current state, decides which stage of the chosen
+ * method the user is in, and returns the formula for the next step.
+ */
+class CoachEngine(private val repo: AlgRepository) {
+    private val recognizer = CaseRecognizer(repo)
+    private val f2l = F2lSolver(repo)
+
+    private val cornerNames = listOf("URF", "UFL", "ULB", "UBR", "DFR", "DLF", "DBL", "DBR")
+    private val edgeNames = listOf("UR", "UF", "UL", "UB", "DR", "DF", "DL", "DB", "FR", "FL", "BL", "BR")
+
+    fun analyze(cube: FaceletCube, method: Method): CoachReport {
+        val c = runCatching { cube.toCubie() }.getOrNull()
+            ?: return CoachReport(method, 0, method.stages.first().name, "Estado inválido",
+                "Não foi possível ler o cubo. Revise as cores.", null)
+        if (c.isSolved()) {
+            return CoachReport(method, method.stageCount - 1, "Resolvido", "Cubo resolvido!",
+                "Nada a fazer. Escaneie outro estado ou treine um algoritmo.", null,
+                progress = 1f, solved = true)
+        }
+        return when (method) {
+            Method.CFOP -> cfop(c)
+            Method.ROUX -> roux(c)
+            Method.ZZ -> zz(c)
+            Method.LBL -> lbl(c)
+            Method.KOCIEMBA -> kociemba(cube, c)
+            else -> roadmap(method)
+        }
+    }
+
+    // ------------------------------------------------------------------
+
+    private fun cfop(c: CubieCube): CoachReport {
+        if (!Predicates.crossSolved(c)) {
+            val sol = StageSolvers.solveCross(c)?.joinToString(" ")
+            val done = (4..7).count { c.ep[it] == it && c.eo[it] == 0 }
+            return CoachReport(
+                Method.CFOP, 0, "Cruz", "Monte a cruz",
+                "Coloque as 4 arestas da face inferior nos seus lugares. " +
+                    "A cruz é a base de todo o CFOP.",
+                sol, progress = done / 4f * 0.2f,
+                hint = if (sol == null) "Não encontrei uma sequência; verifique o estado." else
+                    "Solução mais curta para a cruz (${sol.split(" ").size} movimentos)."
+            )
+        }
+        if (!Predicates.f2lSolved(c)) {
+            val solvedPairs = (0..3).count { F2lSolver.slotSolved(c, it) }
+            val sol = f2l.solve(c)
+            val slotName = sol?.let { F2lSolver.slotName(it.slot) } ?: "próximo par"
+            return CoachReport(
+                Method.CFOP, 1, "F2L", "Insira o par $slotName",
+                "Encontre o canto e a aresta do par, junte-os e insira no slot. " +
+                    "A busca testa os algoritmos de F2L e mantém a cruz e os pares já resolvidos.",
+                sol?.formula, progress = 0.2f + 0.5f * solvedPairs / 4f,
+                hint = if (sol == null) "Nenhum par pôde ser resolvido sem quebrar a cruz." else
+                    "${sol.moveCount} movimentos · ${solvedPairs}/4 pares prontos."
+            )
+        }
+        if (!Predicates.ollSolved(c)) {
+            val r = recognizer.recognize(c, "oll")
+            return CoachReport(
+                Method.CFOP, 2, "OLL", r?.case?.title ?: "Orientar a última camada",
+                "Deixe toda a face de cima com a mesma cor. " +
+                    "Reconhecimento pela face U e pelas laterais.",
+                r?.formula, alternatives = r?.alternatives ?: emptyList(),
+                caseName = r?.case?.title, progress = 0.72f,
+                learnSetId = "oll", learnCaseId = r?.case?.id,
+                hint = if (r == null) "Segure o cubo com a última camada para cima e escaneie U + duas faces laterais." else null
+            )
+        }
+        if (!c.isSolved()) {
+            val r = recognizer.recognize(c, "pll")
+            return CoachReport(
+                Method.CFOP, 3, "PLL", r?.case?.title ?: "Permutar a última camada",
+                "Troque as peças da última camada sem desorientar nada. " +
+                    "É o último passo do CFOP.",
+                r?.formula, alternatives = r?.alternatives ?: emptyList(),
+                caseName = r?.case?.title, progress = 0.9f,
+                learnSetId = "pll", learnCaseId = r?.case?.id,
+                hint = if (r == null) "Última camada ainda não reconhecida; confira as cores." else null
+            )
+        }
+        return CoachReport(Method.CFOP, 3, "PLL", "Resolvido", "CFOP concluído.", null, progress = 1f, solved = true)
+    }
+
+    private fun roux(c: CubieCube): CoachReport {
+        if (!Predicates.rouxFirstBlockSolved(c)) {
+            val missing = blockMissing(c, intArrayOf(5, 6), intArrayOf(6, 9, 10))
+            return CoachReport(
+                Method.ROUX, 0, "Primeiro bloco", "Construa o bloco 1x2x3 esquerdo",
+                "Junte as peças do bloco na esquerda: canto DLF, canto DBL, aresta DL, FL e BL. " +
+                    "Roux é intuitivo aqui — não precisa decorar algoritmo.",
+                null, progress = 0.1f,
+                hint = "Peças fora do bloco: ${missing.joinToString(", ")}. " +
+                    "Uma boa estratégia é resolver um par canto+aresta e depois expandir."
+            )
+        }
+        if (!Predicates.rouxSecondBlockSolved(c)) {
+            val missing = blockMissing(c, intArrayOf(4, 7), intArrayOf(4, 8, 11))
+            return CoachReport(
+                Method.ROUX, 1, "Segundo bloco", "Construa o bloco 1x2x3 direito",
+                "Agora o bloco da direita: canto DFR, canto DBR, aresta DR, FR e BR. " +
+                    "Mantenha o primeiro bloco intacto.",
+                null, progress = 0.35f,
+                hint = "Peças fora do bloco: ${missing.joinToString(", ")}."
+            )
+        }
+        if (!Predicates.cmllSolved(c)) {
+            val r = recognizer.recognize(c, "cmll")
+            return CoachReport(
+                Method.ROUX, 2, "CMLL", r?.case?.title ?: "Resolva os cantos (CMLL)",
+                "Um algoritmo resolve orientação e permutação dos 4 cantos da última camada, " +
+                    "sem mexer nos blocos.",
+                r?.formula, alternatives = r?.alternatives ?: emptyList(),
+                caseName = r?.case?.title, progress = 0.65f,
+                learnSetId = "cmll", learnCaseId = r?.case?.id,
+                hint = if (r == null) "Confira se os blocos estão intactos e a última camada para cima." else null
+            )
+        }
+        if (!Predicates.lseSolved(c)) {
+            val r = recognizer.recognize(c, "lse")
+            val eoBad = Predicates.LSE_EDGES.count { c.eo[it] != 0 }
+            val substep = when {
+                eoBad > 0 -> "4a — orientar as 6 arestas"
+                !Predicates.edgeSolved(c, 2) || !Predicates.edgeSolved(c, 0) -> "4b — posicionar UL/UR"
+                else -> "4c — resolver a fatia M"
+            }
+            return CoachReport(
+                Method.ROUX, 3, "LSE", r?.case?.title ?: substep,
+                "As últimas 6 arestas são resolvidas com M e U. " +
+                    "Subpassos: EO (4a), UL/UR (4b) e fatia M (4c).",
+                r?.formula, alternatives = r?.alternatives ?: emptyList(),
+                caseName = r?.case?.title, progress = 0.85f,
+                learnSetId = "lse", learnCaseId = r?.case?.id,
+                substeps = listOf("4a EO", "4b UL/UR", "4c M-slice"),
+                hint = if (r == null) "Subpasso atual: $substep" else null
+            )
+        }
+        return CoachReport(Method.ROUX, 3, "LSE", "Resolvido", "Roux concluído.", null, progress = 1f, solved = true)
+    }
+
+    private fun zz(c: CubieCube): CoachReport {
+        if (!Predicates.eolineSolved(c)) {
+            val sol = StageSolvers.solveEoLine(c)?.joinToString(" ")
+            return CoachReport(
+                Method.ZZ, 0, "EOLine", "Oriente as arestas e monte a linha",
+                "EOLine orienta todas as arestas e posiciona DF/DB. " +
+                    "Depois disso, o resto do solve é feito sem rotações.",
+                sol, progress = 0.15f,
+                hint = if (sol == null) "Estado não reconhecido para EOLine." else
+                    "${sol.split(" ").size} movimentos (solução exata para EO + linha)."
+            )
+        }
+        if (!Predicates.zzF2lSolved(c)) {
+            val sol = f2l.solve(c, requireEo = true)
+            val pairs = (0..3).count { F2lSolver.slotSolved(c, it) }
+            return CoachReport(
+                Method.ZZ, 1, "ZZF2L", sol?.let { "Insira o par ${F2lSolver.slotName(it.slot)}" } ?: "Monte os blocos",
+                "Com as arestas orientadas, os pares podem ser resolvidos com R, U, L e D, " +
+                    "sem rotações de cubo.",
+                sol?.formula, progress = 0.3f + 0.5f * pairs / 4f,
+                hint = if (sol == null) "Nenhuma solução que preserve EO; tente um par diferente." else
+                    "${sol.moveCount} movimentos · EO preservado."
+            )
+        }
+        if (!Predicates.ollSolved(c)) {
+            val zbll = recognizer.recognize(c, "zbll")
+            if (zbll != null) {
+                return CoachReport(
+                    Method.ZZ, 2, "ZBLL", zbll.case.title,
+                    "Com arestas orientadas e F2L pronto, um único algoritmo resolve a última camada.",
+                    zbll.formula, alternatives = zbll.alternatives,
+                    caseName = zbll.case.title, progress = 0.85f,
+                    learnSetId = "zbll", learnCaseId = zbll.case.id
+                )
+            }
+            val r = recognizer.recognize(c, "oll")
+            return CoachReport(
+                Method.ZZ, 2, "OCLL", r?.case?.title ?: "Oriente os cantos",
+                "Alternativa ao ZBLL: oriente os cantos e depois permute.",
+                r?.formula, alternatives = r?.alternatives ?: emptyList(),
+                caseName = r?.case?.title, progress = 0.8f
+            )
+        }
+        if (!c.isSolved()) {
+            val r = recognizer.recognize(c, "pll")
+            return CoachReport(
+                Method.ZZ, 2, "PLL", r?.case?.title ?: "Permute a última camada",
+                "Último passo do ZZ com OCLL/PLL.",
+                r?.formula, alternatives = r?.alternatives ?: emptyList(),
+                caseName = r?.case?.title, progress = 0.92f
+            )
+        }
+        return CoachReport(Method.ZZ, 2, "LL", "Resolvido", "ZZ concluído.", null, progress = 1f, solved = true)
+    }
+
+    private fun lbl(c: CubieCube): CoachReport {
+        if (!Predicates.crossSolved(c)) {
+            val sol = StageSolvers.solveCross(c)?.joinToString(" ")
+            return CoachReport(
+                Method.LBL, 0, "Cruz", "Monte a cruz branca",
+                "Coloque as 4 arestas da face de baixo. Não precisa se preocupar com os cantos ainda.",
+                sol, progress = 0.1f
+            )
+        }
+        if (!Predicates.bottomLayerSolved(c)) {
+            val missing = (4..7).filter { !Predicates.cornerSolved(c, it) }.map { cornerNames[it] }
+            return CoachReport(
+                Method.LBL, 1, "Cantos da 1ª camada", "Insira os cantos de baixo",
+                "Leve cada canto para cima do seu slot e use R U R' U' até encaixar.",
+                null, progress = 0.25f,
+                hint = "Cantos fora do lugar: ${missing.joinToString(", ")}."
+            )
+        }
+        if (!Predicates.middleLayerSolved(c)) {
+            val missing = (8..11).filter { !Predicates.edgeSolved(c, it) }.map { edgeNames[it] }
+            return CoachReport(
+                Method.LBL, 2, "2ª camada", "Insira as arestas do meio",
+                "Use o algoritmo de inserção para levar cada aresta da camada de cima ao meio.",
+                null, progress = 0.45f,
+                hint = "Arestas fora do lugar: ${missing.joinToString(", ")}."
+            )
+        }
+        if (!Predicates.topCrossSolved(c)) {
+            val oriented = (0..3).count { c.eo[it] == 0 }
+            val formula = when (oriented) {
+                4 -> null
+                2 -> "F R U R' U' F'"
+                else -> "F R U R' U' F'"
+            }
+            return CoachReport(
+                Method.LBL, 3, "Cruz do topo", "Oriente as arestas do topo",
+                "Repita o algoritmo até formar a cruz amarela. " +
+                    "Se as duas arestas orientadas estiverem em linha, use F R U R' U' F'; " +
+                    "se formarem um L, use f R U R' U' f'.",
+                formula, progress = 0.6f,
+                hint = "$oriented/4 arestas orientadas."
+            )
+        }
+        if (!Predicates.topFaceSolved(c)) {
+            val r = recognizer.recognize(c, "oll")
+            return CoachReport(
+                Method.LBL, 4, "Face do topo", r?.case?.title ?: "Oriente os cantos do topo",
+                "Use Sune/Antisune (ou o OLL correspondente) para deixar a face de cima inteira.",
+                r?.formula, alternatives = r?.alternatives ?: emptyList(),
+                caseName = r?.case?.title, progress = 0.78f
+            )
+        }
+        if (!c.isSolved()) {
+            val r = recognizer.recognize(c, "pll")
+            return CoachReport(
+                Method.LBL, 5, "Última camada", r?.case?.title ?: "Permute a última camada",
+                "Agora só falta trocar as peças de lugar. Use o PLL correspondente.",
+                r?.formula, alternatives = r?.alternatives ?: emptyList(),
+                caseName = r?.case?.title, progress = 0.92f
+            )
+        }
+        return CoachReport(Method.LBL, 5, "Última camada", "Resolvido", "Método iniciante concluído.", null, progress = 1f, solved = true)
+    }
+
+    private fun kociemba(cube: FaceletCube, c: CubieCube): CoachReport {
+        val sol = Kociemba.solveBest(cube)
+        return CoachReport(
+            Method.KOCIEMBA, 0, "Two-phase", "Sequência quase ótima",
+            "Solução encontrada pelo algoritmo de Kociemba (two-phase). " +
+                "O número de movimentos é próximo do mínimo possível (Deus = 20).",
+            sol?.alg(), progress = 0.5f,
+            hint = sol?.let { "${it.moveCount} movimentos em ${it.elapsedMs} ms." }
+        )
+    }
+
+    private fun roadmap(method: Method): CoachReport {
+        val stages = method.stages
+        return CoachReport(
+            method, 0, stages.first().name, "Roadmap do ${method.displayName}",
+            stages.joinToString(" → ") { it.name } + ". " +
+                "Este método está no catálogo de algoritmos; o reconhecimento automático completo " +
+                "das etapas está no roteiro.",
+            null, progress = 0f,
+            hint = "Média de ${method.avgMoves} movimentos. Use o catálogo para estudar os algoritmos."
+        )
+    }
+
+    private fun blockMissing(c: CubieCube, corners: IntArray, edges: IntArray): List<String> {
+        val out = ArrayList<String>()
+        for (i in corners) if (!Predicates.cornerSolved(c, i)) out += cornerNames[i]
+        for (i in edges) if (!Predicates.edgeSolved(c, i)) out += edgeNames[i]
+        return out
+    }
+}

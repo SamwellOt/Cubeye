@@ -1,0 +1,199 @@
+# CubeEye 🧊📷
+
+**Aponte. Escaneie. Resolva.** Um app Android offline que lê um cubo mágico pela
+câmera, mostra a fórmula da próxima etapa em **CFOP, Roux, ZZ, LBL e Kociemba**
+e explica a complexidade do estado com matemática de verdade (não só “20
+movimentos”).
+
+<p align="center">
+  <img src="docs/screens/home.png" width="220" alt="Home">
+  <img src="docs/screens/analysis-solution.png" width="220" alt="Análise">
+  <img src="docs/screens/analysis-metrics.png" width="220" alt="Métricas">
+</p>
+<p align="center">
+  <img src="docs/screens/learn.png" width="220" alt="Aprender">
+  <img src="docs/screens/case-detail.png" width="220" alt="Caso">
+  <img src="docs/screens/review.png" width="220" alt="Revisão">
+</p>
+<p align="center">
+  <img src="docs/screens/last-layer.png" width="220" alt="Última camada">
+  <img src="docs/screens/video-mode.png" width="220" alt="Vídeo 360°">
+</p>
+
+---
+
+## ✨ O que o app faz
+
+- **Scanner de 6 faces** com overlay 3×3, amostragem em **CIELAB**, k-means
+  global e atribuição húngara com **exatamente 9 adesivos por cor**. Funciona
+  com luz irregular e esquemas de cor diferentes.
+- **Modo última camada (3 faces)**: confirma o F2L e lê U + F + R para
+  reconhecer **OLL** pela face U e **PLL por *2-sided recognition***, com
+  fórmula adaptada à orientação e previsão do PLL seguinte.
+- **Vídeo 360°**: gira o cubo e o app acumula as faces laterais (fusão por
+  adesivo ao longo dos quadros), pede só os dois polos e funde tudo num estado.
+- **Revisão em net editável** + validação física (paridade, torções, flips,
+  contagem de cores).
+- **Solver two-phase** (min2phase, MIT) com solução ≤22 movimentos e verificação
+  defensiva.
+- **Coach por método**: detecta a etapa atual e devolve a fórmula:
+  - CFOP: cruz (BFS ótimo), F2L (algoritmos + IDA*), **OLL 57**, **PLL 21**;
+  - Roux: blocos, **CMLL 42**, **LSE 15**;
+  - ZZ: **EOLine** (BFS), ZZF2L com EO, ZBLL/OCLL/PLL;
+  - LBL: passo a passo iniciante;
+  - Kociemba: sequência completa.
+- **Catálogo offline** com **729 casos 3×3** (F2L, OLL, PLL, 2-Look, COLL, CMLL,
+  LSE, ELL, **ZBLL 472**), playback 3D e progresso “aprendido”.
+- **Métricas**:
+  - dificuldade 0–100;
+  - raridade do estado pela distribuição real de distâncias (cube20);
+  - informação condicional em bits;
+  - tabela de TPS (1,2 → 12) e tempo potencial;
+  - comparação Kociemba × CFOP × Roux × ZZ × LBL.
+- **Tudo offline**, sem conta, sem anúncio, sem upload de imagens.
+- **3D próprio** (sem biblioteca GPL): cubo isométrico com animação de passos.
+- Fallback para **galeria** e **modo manual** (útil em emuladores).
+
+---
+
+## 🚀 Build
+
+Requisitos: JDK 17+, Android SDK 34, Gradle 8.9 (wrapper incluso).
+
+```bash
+./gradlew :app:assembleDebug
+# APK em app/build/outputs/apk/debug/app-debug.apk
+```
+
+Instalar:
+
+```bash
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+```
+
+Testes (47 testes JVM):
+
+```bash
+./gradlew testDebugUnitTest
+```
+
+O `local.properties` precisa apontar para o SDK:
+
+```properties
+sdk.dir=/caminho/para/Android/Sdk
+```
+
+---
+
+## 🧠 A pergunta das 3–4 faces
+
+O app foi desenhado em cima de um resultado matemático recente
+(**Eigler, 2026**, DOI [10.5281/zenodo.23831558](https://doi.org/10.5281/zenodo.23831558)):
+
+- 3 faces adjacentes monocromáticas admitem **96 completações legais**;
+- **4 faces nunca** determinam o estado de forma única;
+- **5 faces não garantem** reconstrução única;
+- **6 faces** são necessárias e suficientes para garantia universal.
+
+Portanto:
+
+- **solução completa** exige 6 faces (ou vídeo com rotação / 2 vistas de 3+3);
+- **última camada** pode ser reconhecida com **3 faces** (OLL pela face U;
+  PLL por *2-sided recognition* com U + 2 lados). O modo já está implementado;
+- **vídeo com rotação** também está implementado: o app acumula as faces
+  laterais enquanto o cubo gira e pede os dois polos para fechar as 6;
+- o app é honesto: não promete o impossível e explica o porquê na tela de
+  configurações.
+
+Leia o levantamento completo em [`docs/PESQUISA.md`](docs/PESQUISA.md).
+
+---
+
+## 🏗️ Arquitetura (resumo)
+
+```
+captura → 54 pontos Lab → k-means + Hungarian → FaceletCube
+        → validação → CubieCube → min2phase + métricas + coach
+```
+
+- **Kotlin + Jetpack Compose + CameraX**.
+- Sem OpenCV/TFLite no MVP: geometria e cor em Kotlin puro.
+- `min2phase` (Java, MIT) para a solução two-phase.
+- Reconhecedor de casos **invariante às 24 orientações**, gerado a partir dos
+  próprios algoritmos (inclui `x/y/z`, `M/E/S`).
+- O modo de 3 faces enumera as 288 permutações compatíveis da última camada e
+  valida a fórmula em todas elas; o modo vídeo funde observações por adesivo.
+- 3D e net desenhados em Compose Canvas.
+- 47 testes cobrindo geometria, solver, etapas, F2L, reconhecimento, coach,
+  scanner, vídeo e métricas.
+
+Detalhes em [`docs/ARQUITETURA.md`](docs/ARQUITETURA.md).
+
+---
+
+## 📚 Conteúdo
+
+| Documento | Conteúdo |
+|---|---|
+| [`docs/PESQUISA.md`](docs/PESQUISA.md) | estado da arte, 3–4 faces, projetos, solvers, algoritmos, concorrentes, referências |
+| [`docs/ARQUITETURA.md`](docs/ARQUITETURA.md) | módulos, fluxo de dados, matemática, testes, limitações |
+| [`docs/ROADMAP.md`](docs/ROADMAP.md) | próximos passos (2 vistas, vídeo, LL 3 faces, smart cube…) |
+| [`docs/LICENCAS.md`](docs/LICENCAS.md) | licenças e créditos |
+
+---
+
+## 🧩 Status
+
+| Área | Status |
+|---|---|
+| Scanner 6 faces + revisão | ✅ |
+| Solver two-phase | ✅ |
+| CFOP (cruz/F2L/OLL/PLL) | ✅ |
+| Roux (CMLL/LSE) | ✅ (FB/SB com dica) |
+| ZZ (EOLine/F2L/LL) | ✅ |
+| LBL | ✅ (parcial) |
+| Catálogo 729 casos | ✅ |
+| Métricas/TPS/raridade | ✅ |
+| 3D + playback | ✅ |
+| Galeria/manual | ✅ |
+| Scan 2 vistas (3+3) | 🔜 |
+| Vídeo multi-frame | ✅ (4 lados + polos guiados) |
+| LL-only (3 faces) | ✅ (OLL + PLL 2-sided) |
+| Smart cube BLE | 🔜 |
+| 2×2 / 4×4 | 🔜 |
+
+---
+
+## ⚠️ Limitações
+
+- Não resolve a partir de 3–4 faces (impossível em geral; ver acima).
+- O modo de última camada assume **F2L resolvido** e usa o esquema padrão de
+  opostos (branco/amarelo, vermelho/laranja, verde/azul) para nomear as cores
+  que não aparecem nos centros capturados.
+- O vídeo 360° assume que a face de cima fica para cima e que o giro é em torno
+  do eixo vertical. O interruptor “girar para a esquerda” indica o sentido
+  preferido; o app também tenta as 24 ordens laterais automaticamente e escolhe
+  a que produz um estado fisicamente válido.
+- Roux FB/SB são construídos de forma intuitiva; o app mostra as peças e dicas,
+  não uma fórmula completa.
+- Métodos Petrus/Mehta/APB/LEOR/Nautilus/8533 têm roadmap e catálogo, mas ainda
+  não têm reconhecimento de etapa.
+- ELL está no catálogo, mas fora do reconhecimento automático (2 casos ambíguos).
+- A câmera precisa existir no dispositivo; em emulador, use galeria/manual.
+
+---
+
+## 📄 Licença e créditos
+
+Código do app: uso pessoal/educacional. Componentes de terceiros mantêm suas
+licenças:
+
+- **min2phase** — Shuang Chen, licença dupla GPLv3/MIT; usada sob **MIT**.
+- **cellonty/cube-trainer** — MIT (390 casos, 1.511 algoritmos).
+- **@moishy/algsets** — MIT (472 ZBLL).
+- **SpeedCubeDB / CubeSkills** — fonte comunitária dos algoritmos.
+- **cube20.org** — distribuição de distâncias.
+- **Eigler (2026)** — teorema de reconstrução parcial.
+- AndroidX/CameraX/Compose — Apache 2.0.
+
+Veja [`docs/LICENCAS.md`](docs/LICENCAS.md).

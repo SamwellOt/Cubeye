@@ -1,0 +1,6455 @@
+{
+ "id": "zbll",
+ "title": "ZBLL",
+ "method": "CFOP",
+ "puzzle": "cube3",
+ "source": "SpeedCubeDB via @moishy/algsets (MIT)",
+ "cases": [
+  {
+   "id": "t-1",
+   "title": "ZBLL T 1",
+   "group": "t",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "L' U L U2' R' L' U L U R U R' U R",
+    "U' R' U R U2 R' L' U R U L U r' F r",
+    "U' S R B' U' R2 U B U' R2 U R' S'",
+    "U L' U R' U' L R U2 R' U R U R' U R",
+    "R' F' R U2 R U2 R' F R' U' R2 U' R2 U2 R"
+   ]
+  },
+  {
+   "id": "t-2",
+   "title": "ZBLL T 2",
+   "group": "t",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "L' U R' U' L U' R' U2' R' U R' U' R U2' R2'",
+    "U2 F' R U2 R' U2 R' F U2 R U R U' R2 U2 R",
+    "U M U M' F' L F L' U' L' U l U' M'",
+    "U R' D U R' U2 R U' R' U' R D' R U R' U2 R",
+    "U2 F R U2 R' F' S R' F R S' U2 R' F' R"
+   ]
+  },
+  {
+   "id": "t-3",
+   "title": "ZBLL T 3",
+   "group": "t",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U' R U R' F2' R U2' R' U2' R' F2' R2'",
+    "U' R2 D' r U2 r' R U R' D R U R",
+    "U' r U2 r' U2 r' F2 r F2 L' U L U' L' U2 L",
+    "U' R2 D' r U2 M U R' D R U R",
+    "U' R' U' R U R' F2 R U2 R' U2 R' F2 R2"
+   ]
+  },
+  {
+   "id": "t-4",
+   "title": "ZBLL T 4",
+   "group": "t",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' D R' U R D' R' U R2' U' R2' U' R2'",
+    "R' D R' U R D' R' U R2 U' R2 U' R2",
+    "U R U R' U R' D' r U2 r' D R2 U' R' U R U' R'",
+    "U S' R' U' R f R' F' U R U R U' R'",
+    "R D' R2 U R U' R' U R U R' U' R2 D R'"
+   ]
+  },
+  {
+   "id": "t-5",
+   "title": "ZBLL T 5",
+   "group": "t",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U L' U R' U' L U' R U R' U2' R U2' R'",
+    "U R U R' U R U' R' U R U' R' U R2 D R' U2 R D' R2",
+    "F R' F' R U R U' R' F U R U' R' U R U' R' F'",
+    "U' R U r' F R' F' r U' R U R' U2 R U2 R'",
+    "U' R U L' U R' U' L U' R U R' U2 R U2 R'"
+   ]
+  },
+  {
+   "id": "t-6",
+   "title": "ZBLL T 6",
+   "group": "t",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "F' r U R' U' L' U l",
+    "U2 F' r U R' U' r' F R",
+    "U' R2 D' R U' R' D R U R",
+    "x' U' R U L' U' R' U r",
+    "r U R U' L' U R' U' x'"
+   ]
+  },
+  {
+   "id": "t-7",
+   "title": "ZBLL T 7",
+   "group": "t",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U' R F U' R' U' R U F' R' U2' R",
+    "U R' U' R U2 R' F' R U R' U' R' F R2 U R' U2 R",
+    "U R' U' R F U' R' U' R U F' R' U2 R",
+    "U2 R U2 R' U2 D R' U R' U' R' U R2 D'",
+    "U2 D' R U2 R' U2 D R' U R' U' R' U R2"
+   ]
+  },
+  {
+   "id": "t-8",
+   "title": "ZBLL T 8",
+   "group": "t",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "L' R' U R U' L R' U' R U' R' U R",
+    "U' R' F R U R U' R' F' U R U R' U R U' R'",
+    "U R' L' U R U' L R' U' R U' R' U R",
+    "U R' F R U R' U' F' U R F' U' L' U L F",
+    "U R' L' U R U' R' L U' R U' R' U R"
+   ]
+  },
+  {
+   "id": "t-9",
+   "title": "ZBLL T 9",
+   "group": "t",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "F R U' R' U' R U2' R' U' F'",
+    "U' F R U' R' U' R U2 R' U' F'",
+    "U L' U' L F U R U2 R' U' F'",
+    "U' R' U' R F U' R' U2 R U F'"
+   ]
+  },
+  {
+   "id": "t-10",
+   "title": "ZBLL T 10",
+   "group": "t",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "F' R U2' R' U2' R' F R U R U' R'",
+    "U2 F' R U2 R' U2 R' F R U R U' R'",
+    "U2 F' L' U' L U L F L' U2 L' U2 L",
+    "U2 R U2 R' U' R U R D R' U' R D' R' U' R'"
+   ]
+  },
+  {
+   "id": "t-11",
+   "title": "ZBLL T 11",
+   "group": "t",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U' R U' R' U R U L U' R' U M x",
+    "U R U R' U R' D' R U2 R' D R2 U' R' U R U' R'",
+    "U R' U' R U' R' U R F R' U R U' F'",
+    "U R' U' R U' R' U R U L U' R' U M x",
+    "U' L' U' L U' L' U L U R U' L' U M' x'"
+   ]
+  },
+  {
+   "id": "t-12",
+   "title": "ZBLL T 12",
+   "group": "t",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U' R' D' R U2' R' D R U R U' R' U' R",
+    "R' U' R' D' R U2 R' D R U R U' R' U' R",
+    "U2 F B' R2 U R2 U' R2 F' U' B",
+    "U2 S' R U2 R' S U2 F' U' F",
+    "S U2 R U2 R' U2 f' U' F"
+   ]
+  },
+  {
+   "id": "t-13",
+   "title": "ZBLL T 13",
+   "group": "t",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U R' U' R B2' R' U2' R U2' R B2' R2'",
+    "R2 D' R U2 R' D R2 U R2 F' R U R U' R' F R",
+    "U2 R2 D r' U2 r R' U' R D' R' U' R'",
+    "R2 U R' U' R' U R' D U' R' U R D'",
+    "R' F2 R U2 R U2 R' F2 R U' R' U R U2 R'"
+   ]
+  },
+  {
+   "id": "t-14",
+   "title": "ZBLL T 14",
+   "group": "t",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R D' R U2' R2' U R2' U R2' U' R D R'",
+    "U R U' R' U R U' R' U' R U R2 D' R U' R' D R",
+    "S' R U R' F' U f U' R' U' R' U R",
+    "U R' D R2 U' R' U R U' R' U' R U R2 D' R",
+    "U' R' D' R U2 R' D R2 U' R' U R U' R' U' R U R'"
+   ]
+  },
+  {
+   "id": "t-15",
+   "title": "ZBLL T 15",
+   "group": "t",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "L U' R U R' L' U2' R U' R' U' R U' R'",
+    "L U' R U R' L' U2 R U' R' U' R U' R'",
+    "R' U2 R F U' R' U2 R U F' U' R' U R",
+    "U R2 U R U R D' R U' R' D U' R' U2 R'",
+    "U R U R' U' R U R2 D' R U R' D R2 U R' U' R U R' U' R U' R'"
+   ]
+  },
+  {
+   "id": "t-16",
+   "title": "ZBLL T 16",
+   "group": "t",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U2' R2' U R' U' R' U2' F R U R U' R' F'",
+    "R' U2 R2 U R' U' R' U2 F R U R U' R' F'",
+    "R' U' R' D' R U' R' U' D R' U' R2 U R U R2",
+    "L U' R U L' U R U2 R U' R U R' U2 R2",
+    "U2 M U' M' F R' F' R U R U' r' U M'"
+   ]
+  },
+  {
+   "id": "t-17",
+   "title": "ZBLL T 17",
+   "group": "t",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "F R' F' r U R U' r'",
+    "U F R' F' r U R U' r'",
+    "x' R U' R' D R U R' D' x",
+    "U2 R2 D R' U R D' R' U' R'",
+    "U2 x' U' R' D' R U R' D R x"
+   ]
+  },
+  {
+   "id": "t-18",
+   "title": "ZBLL T 18",
+   "group": "t",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U' L U' R U L' U R' U' R U2' R' U2' R",
+    "R' U' R U' R' U R U' R' U R U' R2 D' R U2 R' D R2",
+    "R' U2 R U R' U' F' R U R' U' R' F R2 U R' U R",
+    "R' F R U R' U' F' R' F R F' R' F R F' U R",
+    "U S R F R2 F' R U2 S U' R2 S2 U' R2"
+   ]
+  },
+  {
+   "id": "t-19",
+   "title": "ZBLL T 19",
+   "group": "t",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U R' B' U R U R' U' B R U2' R'",
+    "U' R' U2 R U2 D' R U' R U R U' R2 D",
+    "R U R' U R U R' U' R U R D R' U2 R D' R' U' R'",
+    "U2 x' r U r' D' F r U r' F' D r U2 L'",
+    "R U R' B' U R U R' U' f D R2 D' z'"
+   ]
+  },
+  {
+   "id": "t-20",
+   "title": "ZBLL T 20",
+   "group": "t",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "L R U' R' U L' R U R' U R U' R'",
+    "R U R' F' U' F U R U2 R' f R U R' U' f'",
+    "R F U' R' U R U R' U R U' F' R'",
+    "L R U' R' U R L' U R' U R U' R'"
+   ]
+  },
+  {
+   "id": "t-21",
+   "title": "ZBLL T 21",
+   "group": "t",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "F R U R' U' R' F' R U2' R U2' R'",
+    "U F R U R' U' R' F' R U2 R U2 R'",
+    "U' x' M' U L' U2 R U2 L U' L' U' R' U R",
+    "U F R' F' r U2 R' U' R2 U' r' U R' U R",
+    "R U' R' U2 R U' R' F' U F U2 F' U F"
+   ]
+  },
+  {
+   "id": "t-22",
+   "title": "ZBLL T 22",
+   "group": "t",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "F' L' U L U L' U2' L U F",
+    "U' R' F' R U R' U' R' F R U' R U R' U R",
+    "U2 R U R' F' U' r' F2 r U F",
+    "U2 R U R' U' R' F R F' l' U2 L U L' U l",
+    "F' r' F r U r' F2 r U F"
+   ]
+  },
+  {
+   "id": "t-23",
+   "title": "ZBLL T 23",
+   "group": "t",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U R D R' U2' R D' R' U' R' U R U R'",
+    "U R U R D R' U2 R D' R' U' R' U R U R'",
+    "U S U2 R' U2 R U2 F R f'",
+    "U' U M' U2 y R' U2 R U2 F l U' z'",
+    "U' S' R' U2 R S U2 f R f'"
+   ]
+  },
+  {
+   "id": "t-24",
+   "title": "ZBLL T 24",
+   "group": "t",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U R' U R U' R' U' L' U R U' L R'",
+    "R U R' U R U' R' U' L' U R U' R' L",
+    "U R U' R' U' R' D' r U2 r' D R U' R U R'",
+    "R U R' U R U' R' U' r' F R F' M'",
+    "R' U' R U' R D R' U2 R D' R2 U R U' R' U R"
+   ]
+  },
+  {
+   "id": "t-25",
+   "title": "ZBLL T 25",
+   "group": "t",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "L' U R' U' R L U2' R' U' R",
+    "R' U R U2 L' R' U R U' L",
+    "R' U' R' U' R U R' F' R U R' U' R' F R'",
+    "R' U R U2 r' R' F R F' r",
+    "U2 L' U R' U' L R U2 R' U' R"
+   ]
+  },
+  {
+   "id": "t-26",
+   "title": "ZBLL T 26",
+   "group": "t",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U R' U R U2' R D R' U R D' R' U' R'",
+    "U R U R2 F R F' R U' R' F' U F",
+    "U' R U R D R' U' R D' R' U2 R' U' R U' R'",
+    "L' U2 L U L' U L U' L' U R U' L U R'",
+    "R U R' U R U2 R D R' U R D' R' U' R'"
+   ]
+  },
+  {
+   "id": "t-27",
+   "title": "ZBLL T 27",
+   "group": "t",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "L U' R U R' L' U2' R U R'",
+    "U2 R U' R' U2 L R U' R' U L'",
+    "U2 R' F R U R' U' R' F' R2 U' R' U2 R",
+    "r U R2 F R F' R U2 r' U r U r'",
+    "R' U2 R U R2 F R U R U' R' F' R"
+   ]
+  },
+  {
+   "id": "t-28",
+   "title": "ZBLL T 28",
+   "group": "t",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U' R U' R' U2' R' D' R U' R' D R U R",
+    "U' R' U' R' D' R U R' D R U2 R U R' U R",
+    "R U2 R' U' R' F R2 U' R' U' R U R' F' R U' R'",
+    "U R' F R' F' R2 U' R' U R f R' f'",
+    "U f R f' R' U' R U R2 F R F' R"
+   ]
+  },
+  {
+   "id": "t-29",
+   "title": "ZBLL T 29",
+   "group": "t",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U2' R U R' U R F U R U2' R' U R U R' F'",
+    "R' U2 R U R' U R F U R U2 R' U R U R' F'",
+    "r' U2 R U R2 F2 R F R' F2 R U r",
+    "U2 F R U R' U' R' F' R U' R' D' R U' R' D R U' R U' R'",
+    "U2 L F R U2 R' U R U2 R2 F R F2 L'"
+   ]
+  },
+  {
+   "id": "t-30",
+   "title": "ZBLL T 30",
+   "group": "t",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "F R U' R' U' R U2' R' U' F' R' U' R U' R' U2' R",
+    "F R U' R' U' R U2 R' U' F' R' U' R U' R' U2 R",
+    "U' R U R' U R' D' R U R' D R U R' F R U R U' R' F'",
+    "r' U' R' F2 R F' R' F2 R2 U' R' U2 r",
+    "r' U' l' U2 R U' R' U2 l R U' R' U2 r"
+   ]
+  },
+  {
+   "id": "t-31",
+   "title": "ZBLL T 31",
+   "group": "t",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "F' r2' U2' R' F' R U2' r' U r'",
+    "U2 r U' r U2 R' F R U2 r2 F",
+    "R' U R U2 R' U' F' R U R' U R U2 R' F R",
+    "U2 F' r2 U2 R' F' R U2 r' U r'"
+   ]
+  },
+  {
+   "id": "t-32",
+   "title": "ZBLL T 32",
+   "group": "t",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U' R U R U R2' F' R U R U' R' F R U' R2' U R",
+    "U2 R' U' R2 U R' F' R U R' U' R' F R2 U' R' U' R' U R",
+    "U' r U R' U' r' F R F' U R U R' U' R' F R2 U' R' U' R U R' F'",
+    "U2 F R U' R' S U' R U f' U R2 F R F' R",
+    "R U R' U' R' U L' U2 R U' R' U2 L R2 U' R'"
+   ]
+  },
+  {
+   "id": "t-33",
+   "title": "ZBLL T 33",
+   "group": "t",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U R' D U R2' U2' R2' U R2' U R2' D' R U' R'",
+    "U2 R' D' R U R' D R U R U' R' U R U' R' U' R U R'",
+    "F U' R' U2 R U F' R' U' R U R' U R",
+    "R U2 R' F' R U R' U' R' F R U2 R U' R' U' R U R'",
+    "U' R U2 L' U2 L U2 R' U' L' U' L U L' U L"
+   ]
+  },
+  {
+   "id": "t-34",
+   "title": "ZBLL T 34",
+   "group": "t",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "L' U2' R U2' R' U2' L U R U R' U' R U' R'",
+    "U L' U2 R U2 R' U2 L U R U R' U' R U' R'",
+    "R D R' U' R D' R' U' R' U R U' R' U R U R' U' R",
+    "U2 F' U' L' U2 L U F R U R' U' R U' R'",
+    "F' U L U2 L' U' F L U L' U' L U' L'"
+   ]
+  },
+  {
+   "id": "t-35",
+   "title": "ZBLL T 35",
+   "group": "t",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U' R U' R' U R F U' R' U2' R U F'",
+    "R U' R' U R U R' U' R U R' U' R' D' R U' R' D R",
+    "U2 R' U' R U' R' U R F U' R' U2 R U F'",
+    "U2 R' U' R U' R' U R U L U2 R' U2 R U2 L'"
+   ]
+  },
+  {
+   "id": "t-36",
+   "title": "ZBLL T 36",
+   "group": "t",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U R' U R U' R' U' L' U2' R U2' R' U2' L",
+    "R U R' U R U' R' U' L' U2 R U2 R' U2 L",
+    "R U R' U R U' R' F' U' L' U2 L U F",
+    "R U R' U R U' R' U' R' F2 R F2 L' U2 L",
+    "U2 R' U R U' R' U' R U R' U' R U R D R' U R D' R'"
+   ]
+  },
+  {
+   "id": "t-37",
+   "title": "ZBLL T 37",
+   "group": "t",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U R' U' L' U2' R U R' U2' L R U' R'",
+    "U2 R U R' U R U R' U2 R U' R2 D' R U' R' D R",
+    "U2 R U R' U' L' U2 R U R' U2 L R U' R'",
+    "L U L' F' U L U L' U' F U' L U' L'",
+    "U2 F U R U' R' S' R U' R' S U R U2 R' U' F'"
+   ]
+  },
+  {
+   "id": "t-38",
+   "title": "ZBLL T 38",
+   "group": "t",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U2' R' U' R U' R D' R U2' R' D R U2' R",
+    "R U R' U R U' R' U2 R' D' R U2 R' D R2 U' R'",
+    "U' R U2 R' U' R U' R D' R U2 R' D R U2 R",
+    "U f R' f' R' f' R U R' S U' R' F R2",
+    "R U R' U R U2 R' U' R2 D R' U2 R D' R' U2 R'"
+   ]
+  },
+  {
+   "id": "t-39",
+   "title": "ZBLL T 39",
+   "group": "t",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U' R F U' R' U' R U F' U R' U R",
+    "R' U' R U2 R' F' R U R' U' R' F R2 U2 R' U R",
+    "R' U' R U' R' U' R U2 R' U R2 D R' U R D' R'",
+    "R' U' R U L U2 R' U' L' U' L R U2 L'"
+   ]
+  },
+  {
+   "id": "t-40",
+   "title": "ZBLL T 40",
+   "group": "t",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U2' R U R' U R' D R' U2' R D' R' U2' R'",
+    "U R2 D' R U2 R' D R U2 R U R' U' R U' R' U2 R",
+    "U' R' U2 R U R' U R' D R' U2 R D' R' U2 R'",
+    "U2 R' U' R U' R' U2 R U R2 D' R U2 R' D R U2 R",
+    "U2 R' U' R U' R' U R U2 R D R' U2 R D' R2 U R"
+   ]
+  },
+  {
+   "id": "t-41",
+   "title": "ZBLL T 41",
+   "group": "t",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "x R2' D2' R U2' R' D2' R U2' l",
+    "U2 x R2 D2 R U2 R' D2 R U2 R x'",
+    "U2 R' F2 R U2 R U2 R' F2 R U2 R'",
+    "R' U D R D R' U2 R D' R' U D' R",
+    "U R U R2 U' R' F R U R2 U' R' F'"
+   ]
+  },
+  {
+   "id": "t-42",
+   "title": "ZBLL T 42",
+   "group": "t",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "x' R2' D2' R' U2' R D2' R' U2' l'",
+    "x' R2 D2 R' U2 R D2 R' U2 R' x",
+    "U2 R U' D' R' D' R U2 R' D R U' D R'",
+    "R U R' U' R U R' U' R U R' U' R' F R F' R' F R F' R' F R F'"
+   ]
+  },
+  {
+   "id": "t-43",
+   "title": "ZBLL T 43",
+   "group": "t",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "F R U' R' U R U R' U R U' R' F'",
+    "R U R' U' R' F2 R2 U' R' U' R U R' F2",
+    "R' U' R f R' U R U' R U R' U' f'"
+   ]
+  },
+  {
+   "id": "t-44",
+   "title": "ZBLL T 44",
+   "group": "t",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "L' R' U R U' L R' U' R U2' R U R2' U R2' U2' R'",
+    "U2 R U' R2 F R U R U' R2 F' R U' F' U F",
+    "U F' R U R' U' R' F R2 U R' U2 R U R' U2 R U' R'",
+    "U R U2 F R U R U' R U R2 U' F' U2 R'",
+    "U' R U' R' U R' D' R U' R' D F R f' R U R' S"
+   ]
+  },
+  {
+   "id": "t-45",
+   "title": "ZBLL T 45",
+   "group": "t",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U2' R U R' U R' D' R U' R' D R U R",
+    "R' U2 R U R' U R' D' R U' R' D R U R",
+    "R' U2 R U R D R' U' R D' R' U R' U R",
+    "R' U2 R U R' U R U' F' r U R' U' r' F R",
+    "U2 R U2 r' F R' F' r U2 r' F R F' M'"
+   ]
+  },
+  {
+   "id": "t-46",
+   "title": "ZBLL T 46",
+   "group": "t",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U' R' U' R U2' R' U2' R' D' R U' R' D R",
+    "U2 R U2 R' U' R U' R D R' U R D' R' U' R'",
+    "R F U' R' U' R U2 R' U' R F' R'",
+    "L U2 L' U' L U' L' R U R' U' R' F R U R U' R' F'",
+    "U2 R U2 R' U' R U' R' U' F R' F' r U R U' r'"
+   ]
+  },
+  {
+   "id": "t-47",
+   "title": "ZBLL T 47",
+   "group": "t",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "x M U' L U2' R' U R U2' R' U L' U L",
+    "R U R' U R' D' R U2 R' D R2 U' R' U2 R U2 R'",
+    "U' R' U2 R U R' U R' D r' U2 r D' R' U2 R'",
+    "U' R' U R U R' U R U' R D R' U' R D' R2 U' R",
+    "U R' U' R U' R' U2 R F l' U' L U R U' r'"
+   ]
+  },
+  {
+   "id": "t-48",
+   "title": "ZBLL T 48",
+   "group": "t",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U' R' U' R U' R' U R' D' R U R' D R2' U R'",
+    "U' R U' R' U' R U' R' U R' D' R U R' D R2 U R'",
+    "U F' r U R' U' r' F R2 U R' U R U2 R'",
+    "U R U R' U R U2 R' U' R2 D' R U' R' D R U R",
+    "U' R U2 R' U' R U' R D' r U2 r' D R U2 R"
+   ]
+  },
+  {
+   "id": "t-49",
+   "title": "ZBLL T 49",
+   "group": "t",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U' R U2' R D R' U' R D' R2' U R U' R' U R",
+    "R' U' R U2 R D R' U' R D' R2 U R U' R' U R",
+    "U2 R2 U' R D R' U' R D' R U R2 U R2",
+    "R' U2 R U2 R2 D' R U2 R' D R2 U' R' U R",
+    "U F U' R U R2 D' r U2 r' D R U' F'"
+   ]
+  },
+  {
+   "id": "t-50",
+   "title": "ZBLL T 50",
+   "group": "t",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R2' U R U2' R' U R D' R U2' R' D U' R",
+    "U R' D' R U' R' D R U' R U' R' U R U' R' U' R U R'",
+    "U' R2 U R U2 R' U R D' R U2 R' D U' R",
+    "U2 R' U R U' R' U' R U R' U' R U' R D R' U' R D' R'",
+    "F R U2 R' U R2 U2 R' U' R U' R2 U F'"
+   ]
+  },
+  {
+   "id": "t-51",
+   "title": "ZBLL T 51",
+   "group": "t",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U R' U R U R2' D' r U2' r' D R2' U R'",
+    "U2 R U R' F' R U R' U' R' F R U' R' F R U R U' R' F'",
+    "U R U R' U R U R2 D' r U2 r' D R2 U R'",
+    "U R' U R2 D r' U2 r D' R2 U R U R' U R",
+    "U' R U R' U2 R' D' R U R' D R2 U' R' U2 R U2 R'"
+   ]
+  },
+  {
+   "id": "t-52",
+   "title": "ZBLL T 52",
+   "group": "t",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R2' U R2' U R D' R U' R' D R U' R2'",
+    "U R U R' U' R U R2 D' R U' R' D R U2 R U' R'",
+    "U2 R U R' U' R2 D R' U2 R D' R2 U2 R U2 R'",
+    "U' R2 U' R U F' U2 R' U2 R F U' R",
+    "L U L' U' L2 D L' U2 L D' L2 U2 L U2 L'"
+   ]
+  },
+  {
+   "id": "t-53",
+   "title": "ZBLL T 53",
+   "group": "t",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "F R' F' r U R U' F R' F' r U R U' r2'",
+    "U2 r2 U R' U' r' F R F' U R' U' r' F R F'",
+    "U R U R D R' U R D' R' U L' U R' U' L",
+    "U2 F U R' D' R U R' D R U' R' D' R U' R' D R F'",
+    "U2 R2 D' R U' R' D R U R U R' U2 R' D' R U2 R' D R2"
+   ]
+  },
+  {
+   "id": "t-54",
+   "title": "ZBLL T 54",
+   "group": "t",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U2' R' U2' R2' U R F R U R U' R' F' R2'",
+    "U2 R2 F R U R' U' R' F' R' U' R2 U2 R U2 R",
+    "U r U r' R U R' U' R U R' U' r U' r' F R U R' U' F'",
+    "f' U' F R' D' R U2 R' D R U' f R' F' R",
+    "R U R' U R U' R' U R L' U L U2 R' U' L' U2 L"
+   ]
+  },
+  {
+   "id": "t-55",
+   "title": "ZBLL T 55",
+   "group": "t",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U' R2' D' r U2' r' D R2' U R'",
+    "U2 R U' R2 D' r U2 r' D R2 U R'",
+    "R U R' U R U' R' L' U2 R U R' U2 L",
+    "U R U R' U' R2 D R' U2 R D' R2 U R U' R'",
+    "L' U2 R U' R' U2 L R U R' U' R U' R'"
+   ]
+  },
+  {
+   "id": "t-56",
+   "title": "ZBLL T 56",
+   "group": "t",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U R2' D r' U2' r D' R2' U' R",
+    "R' U R2 D r' U2 r D' R2 U' R",
+    "U R' U' R U R2 D' R U2 R' D R2 U' R' U R",
+    "U2 R' U' R U' R' U R U R' F' R U R' U' R' F R2",
+    "L' U' L U' L' U L R U2 L' U' L U2 R'"
+   ]
+  },
+  {
+   "id": "t-57",
+   "title": "ZBLL T 57",
+   "group": "t",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R2' U' R2' U' R' D R' U R D' R' U R2'",
+    "U R' U' R U R' U' R2 D R' U R D' R' U2 R' U R",
+    "R' U' R U R2 D' R U2 R' D R2 U2 R' U2 R",
+    "U' R2 U2 R U2 R' U L' R U R' U' R2 L",
+    "F U R' D' r U2 r' D R2 U' R' U F'"
+   ]
+  },
+  {
+   "id": "t-58",
+   "title": "ZBLL T 58",
+   "group": "t",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R2' F2' R U2' R U2' R' F' R U R' U' R' F' R2'",
+    "R U' R' U R U R' U' R U R' U R' D' R U R' D R",
+    "R' U D' R U2 R' D R' U' R U2 R' U' R2",
+    "F U' R2 U R' U R U2 R2 U' R U2 R' F'",
+    "U R D R' U R D' R' U R' U R U' R' U R U R' U' R"
+   ]
+  },
+  {
+   "id": "t-59",
+   "title": "ZBLL T 59",
+   "group": "t",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U R' U2' R' D' R U R' D R2' U' R' U R U' R'",
+    "U2 R U R' U2 R' D' R U R' D R2 U' R' U R U' R'",
+    "R2 U R' D' R U R' D R' U' R2 U' R2",
+    "U2 R' U F' R' U2 R U2 F U' R' U R2",
+    "f R2 D R' U R D' R U' R' f' R' U R"
+   ]
+  },
+  {
+   "id": "t-60",
+   "title": "ZBLL T 60",
+   "group": "t",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "F R U R' U' R' F' R U R' F' R U R U' R' F R U' R'",
+    "U R U' R2 D' r U2 r' D R2 U' R' U' R U' R'",
+    "U R' U' R U' R' U' R2 D r' U2 r D' R2 U' R",
+    "U2 R U2 R' U2 R U R2 D' R U' R' D R U2 R U' R'",
+    "R U R' U' R' U R D R' U' R2 D' R D R2 D' R"
+   ]
+  },
+  {
+   "id": "t-61",
+   "title": "ZBLL T 61",
+   "group": "t",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U' R U' R' U2' R U' R' U2' R U R' U R",
+    "U' R U R' U' R U' R' U2 R U' R' U2 R U R'",
+    "R' U' R U' R' U2 R U' R' U2 R U R' U R",
+    "U2 L' U' L U' L' U2 L U' L' U2 L U L' U L"
+   ]
+  },
+  {
+   "id": "t-62",
+   "title": "ZBLL T 62",
+   "group": "t",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U R' U R U2' R' U R U2' R' U' R U' R'",
+    "U' R' U' R U R' U R U2 R' U R U2 R' U' R",
+    "U2 R U R' U R U2 R' U R U2 R' U' R U' R'",
+    "L U L' U L U2 L' U L U2 L' U' L U' L'"
+   ]
+  },
+  {
+   "id": "t-63",
+   "title": "ZBLL T 63",
+   "group": "t",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U2' R2' U R2' U R U' R U R' U' R U' R'",
+    "U R' U2 R2 U R2 U R U' R U R' U' R U' R'",
+    "U' r' F2 r2 U' r' F r' F U' F U r",
+    "U2 R' U' R U R U' R' U' R U' R' U R' U R2 U R'"
+   ]
+  },
+  {
+   "id": "t-64",
+   "title": "ZBLL T 64",
+   "group": "t",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U2' R' U' R U' R' U' R U R' U R U2' R'",
+    "U R U2 R' U' R U' R' U' R U R' U R U2 R'",
+    "U R2 U R U' R' U' R U R U' R' U2 R U R2 U' R2",
+    "R U' R' U R' U2 R U R' U R2 U R' U2 R U' R'"
+   ]
+  },
+  {
+   "id": "t-65",
+   "title": "ZBLL T 65",
+   "group": "t",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U2' R2' U' R2' U' R' U R' U' R U R' U R",
+    "U R U2 R2 U' R2 U' R' U R' U' R U R' U R",
+    "U' L U2 L2 U' L2 U' L' U L' U' L U L' U L",
+    "U R U2 R2 F R F' R U' B U' B' R'",
+    "U R' U R U' R' U R U' R' U R' U' R2 U' R2 U2 R2"
+   ]
+  },
+  {
+   "id": "t-66",
+   "title": "ZBLL T 66",
+   "group": "t",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U2' R U R' U R U R' U' R U' R' U2' R",
+    "U R' U2 R U R' U R U R' U' R U' R' U2 R",
+    "U' L' U2 L U L' U L U' R' U' R U' R' U2 R",
+    "U' L' U2 L U L' U L U L' U' L U' L' U2 L"
+   ]
+  },
+  {
+   "id": "t-67",
+   "title": "ZBLL T 67",
+   "group": "t",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U' R U' R U2' R2' U' R2' U' R2' U R",
+    "R' U' R U' R U2 R2 U' R2 U' R2 U R",
+    "R' U' R U' R U R' U' R' U2 R U2 R U2 R'",
+    "R' U' R U' R U R' U R U2 R' U2 R' U2 R",
+    "U2 L' U' L U' L U L' U L U2 L' U2 L' U2 L"
+   ]
+  },
+  {
+   "id": "t-68",
+   "title": "ZBLL T 68",
+   "group": "t",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U R' U R' U2' R2' U R2' U R2' U' R'",
+    "U2 R U R' U R' U2 R2 U R2 U R2 U' R'",
+    "U2 R U R' U R' U' R U' R' U2 R U2 R U2 R'",
+    "U2 L R U R' U R U2 R' L' U2 L U2 L' U' L U L'",
+    "U2 R U R' U R' U' R U R U2 R' U2 R' U2 R"
+   ]
+  },
+  {
+   "id": "t-69",
+   "title": "ZBLL T 69",
+   "group": "t",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U' R U' R' U2' R2' U R' U R U2' R'",
+    "R' U' R U' R' U2 R2 U R' U R U2 R'",
+    "U2 L' U' L U' L' U2 L U2 R U R' U R U2 R'",
+    "U2 L' U' L U' L' U2 L2 U L' U L U2 L'"
+   ]
+  },
+  {
+   "id": "t-70",
+   "title": "ZBLL T 70",
+   "group": "t",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U R' U R U2' R2' U' R U' R' U2' R",
+    "U2 R U R' U R U2 R2 U' R U' R' U2 R",
+    "L U L' U L U2 L2 U' L U' L' U2 L",
+    "R U R' U' R U' R' U2 R U' R' U2 R U' R' U' R U' R'"
+   ]
+  },
+  {
+   "id": "t-71",
+   "title": "ZBLL T 71",
+   "group": "t",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U R' U' R' U R U R U' R' U R' U R U2' R' U' R",
+    "R U R' U' R U' R U2 R2 U' R U R' U' R2 U' R2",
+    "x' R2 D2 R' U' R D2 R2 D R U R' D' x",
+    "U2 R' U2 R U R' U R U2 R U2 R2 U' R2 U' R2 U2 R",
+    "U2 R' U' R U R U' R' U' R' U R U' R U' R' U2 R U R'"
+   ]
+  },
+  {
+   "id": "t-72",
+   "title": "ZBLL T 72",
+   "group": "t",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U2' R U R' U R U2' R U2' R' U' R U' R'",
+    "U R U2 R' U' R U' R' L' U2 L U L' U L",
+    "U R U2 R' U' R U' R' U2 R' U2 R U R' U R",
+    "U R' F' R U R' U' R' F D' R U R' D R2",
+    "F R' F' r U R U' R' U R U' r' F R' F' R"
+   ]
+  },
+  {
+   "id": "u-1",
+   "title": "ZBLL U 1",
+   "group": "u",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "L' U R U' L U R2' U2' R U R' U R",
+    "R' D' R U2 R' D R U R U2 R' U R U R'",
+    "U2 L' U R U' L U R2 U2 R U R' U R",
+    "f R U R2 U' S' R' F' U F R F'",
+    "U' R U' R' F2 U2 F2 D R' U R U' R D'"
+   ]
+  },
+  {
+   "id": "u-2",
+   "title": "ZBLL U 2",
+   "group": "u",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U R' U R U2' R D R' U2' R D' R' U2' R'",
+    "U2 R U R' U R U2 R D R' U2 R D' R' U2 R'",
+    "R2 D R' U2 R D' R' U2 R2 U2 R U R' U R",
+    "U S R U R' U' F' U2 F U R U R' S'",
+    "x' M' U L' U L U2 L' U' L U' R U L'"
+   ]
+  },
+  {
+   "id": "u-3",
+   "title": "ZBLL U 3",
+   "group": "u",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U2' R D r' U2' r D' R2'",
+    "R' F' R U R' U' R' F R2 U' R' U2 R",
+    "U R U2 R D r' U2 r D' R2",
+    "U2 R' U M' U' R U' R' U' R U2 r' F R' F' R U' R",
+    "F' R U R2 F' R U R U' R' F R U' R' F"
+   ]
+  },
+  {
+   "id": "u-4",
+   "title": "ZBLL U 4",
+   "group": "u",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U2' R' U' R2' D R' U' R D' R2'",
+    "U2 R U2 R' U' R2 D R' U' R D' R2",
+    "U2 R U2 R2 D' R U' R' D R2 U' R'",
+    "U2 F R U R' U' R' F' R U R U R' U' R U' R'",
+    "U2 R U R' U' R U R2 D' R U R' D R2 U' R'"
+   ]
+  },
+  {
+   "id": "u-5",
+   "title": "ZBLL U 5",
+   "group": "u",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U2' R' U2' R U R2' D' R U2' R' D R2' U2' R'",
+    "U R U2 R' U2 R U R2 D' R U2 R' D R2 U2 R'",
+    "U2 l x' U L' U' z' R U L' U' R' U L2 z L U' l2",
+    "U F R' F' r U' R' D' R U' R' D R U' R U' r'",
+    "U2 S' r U2 R2 U' R2 U' r' S U2 f R f'"
+   ]
+  },
+  {
+   "id": "u-6",
+   "title": "ZBLL U 6",
+   "group": "u",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U2' R D R' U2' R D' R2'",
+    "U R U2 R D R' U2 R D' R2",
+    "U' x' R U R' D R U2 R' D' R U R' x",
+    "U' L U2 L D L' U2 L D' L2"
+   ]
+  },
+  {
+   "id": "u-7",
+   "title": "ZBLL U 7",
+   "group": "u",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "D R' U' R U2' R' U' R D' U' R U2' R' U R U R'",
+    "U2 R U R' U R U R' U2 R' D' r U2 r' D R",
+    "U2 R U R' U R U' R2 D' R U' R' D R2 U' R' U R U' R'",
+    "U R' U' R U2 R' U' R D' U' R U2 R' U R U R' D",
+    "U R u R' U R U' R u' R2 U R f R' f'"
+   ]
+  },
+  {
+   "id": "u-8",
+   "title": "ZBLL U 8",
+   "group": "u",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "F R U R' U' R' F' U' R U R U' R' U' R' U R",
+    "U2 F R U R' U' R' F' U' R U R U' R' U' R' U R",
+    "R' U2 R' U' R' U R2 D' R U' R' D R' U' R",
+    "U2 R U R' U2 R U R2 D' r U2 r' D R2 U' R'",
+    "U R u2 R' F' R u2 R2 F' R U2 R' F R"
+   ]
+  },
+  {
+   "id": "u-9",
+   "title": "ZBLL U 9",
+   "group": "u",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U' R U R' U R U' L U' R' U L' U R",
+    "U2 R' F' R U2 R U2 R' F U' R U R' U' R U' R'",
+    "U R' U' R U R' U R U2 F R' U R U' F' U R' U R",
+    "R2 D' R2 U R' D R2 U' D r2 D2 r2 D' R'",
+    "U R' U' R U R' U R U' L U' R' U L' U R"
+   ]
+  },
+  {
+   "id": "u-10",
+   "title": "ZBLL U 10",
+   "group": "u",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U R' D' R U R' U2' R U R' D U R U' R",
+    "U R' U R U2 R' U' R U2 R' U' R U' R2 D' R U R' D R2",
+    "U R' U R' D' R U R' U2 R U R' U D R U' R",
+    "U2 R U R2 D' r U2 r' D R2 U' R' U' R U2 R'",
+    "F2 U' F R2 u R' U R U' R u' R2 F"
+   ]
+  },
+  {
+   "id": "u-11",
+   "title": "ZBLL U 11",
+   "group": "u",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "L U2' L' U R' U2' L U2' R U L' U R' U R",
+    "U' R' F' R U R' U' R' F D' R U' R' D R2 U R' U R",
+    "U' F U' R U R' U R' U2 R U R' U R2 U' R' U F'",
+    "U2 L' R U R' U' L U R U R' U' R U R' U' R U' R'",
+    "U2 M F R' F' r U R U R' U' R U R' U' R U' R'"
+   ]
+  },
+  {
+   "id": "u-12",
+   "title": "ZBLL U 12",
+   "group": "u",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U' R2' D' R U' R' D R U2' R U' R' U' R U R'",
+    "U R U' R2 D' R U' R' D R U2 R U' R' U' R U R'",
+    "U2 S R' U' F R' F' R2 U F R F' U2 S'",
+    "U L U' R U L' U' R' U R U' R' U R U' R' U' R U R'",
+    "L U D' L U2 L' U2 D L2 U2 L U L2 U L"
+   ]
+  },
+  {
+   "id": "u-13",
+   "title": "ZBLL U 13",
+   "group": "u",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U2' R' D' r U2' r' D R2'",
+    "R' U2 R' D' r U2 r' D R2",
+    "U2 R U' R' F' U F R U R2 F R2 U R' U' F'",
+    "R U R' U2 L U' R U L' U R'"
+   ]
+  },
+  {
+   "id": "u-14",
+   "title": "ZBLL U 14",
+   "group": "u",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U2' R U R2' D' R U R' D R2'",
+    "U' R' U2 R U R2 D' R U R' D R2",
+    "U R D r' U2 r D' R' U2 R' U' R",
+    "R U2 R' U' R U' R' U' R2 D' R U2 R' D R U2 R",
+    "U' R' U2 R2 D R' U R D' R2 U R"
+   ]
+  },
+  {
+   "id": "u-15",
+   "title": "ZBLL U 15",
+   "group": "u",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R D R' U2' R D' R' U' R' U2' R U' R' U' R",
+    "U R D R' U2 R D' R' U' R' U2 R U' R' U' R",
+    "U' L U' R' U L' U' R2 U2 R' U' R U' R'",
+    "U2 L' U' L U' L' U2 L U R U' L' U R' U' L",
+    "R' U' R U' R' U2 R U' R U' r' F R' F' r"
+   ]
+  },
+  {
+   "id": "u-16",
+   "title": "ZBLL U 16",
+   "group": "u",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U' R U' R' U2' R' D' R U2' R' D R U2' R",
+    "U' R' U' R U' R' U2 R' D' R U2 R' D R U2 R",
+    "S R' U' R U f R2 f' U' R' U' R S'",
+    "U F' R U R' U' R' F R2 U' R' U' R U' R' U R U R'",
+    "U r' F' r U' r' F2 r' U' r F2 r' U r F2 r"
+   ]
+  },
+  {
+   "id": "u-17",
+   "title": "ZBLL U 17",
+   "group": "u",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U2' R' D' R U2' R' D R2'",
+    "R' U2 R' D' R U2 R' D R2",
+    "U2 x R' U' R D' R' U2 R D R' U' R x'"
+   ]
+  },
+  {
+   "id": "u-18",
+   "title": "ZBLL U 18",
+   "group": "u",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U2' R U2' R' U' R2' D R' U2' R D' R2' U2' R",
+    "R' U2 R U2 R' U' R2 D R' U2 R D' R2 U2 R",
+    "U2 F' r U R2 D R U R' D' R U2 r' F R",
+    "R U2 R2 U2 R D' R U2 R' D S R2 S'",
+    "U' R' D' L U' D R' D R U R' D2 L' D R2"
+   ]
+  },
+  {
+   "id": "u-19",
+   "title": "ZBLL U 19",
+   "group": "u",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "D' R U R' U2' R U R' D U R' U2' R U' R' U' R",
+    "U' R' U' R U' R' U' R U2 R D r' U2 r D' R'",
+    "R U R' U2 R U R' U2 F' U2 y' R U' R' U' R",
+    "R U R' U2 R U R' U D R' U2 R U' R' U' R D'",
+    "U' R' U' R U' R' U R2 D R' U R D' R2 U R U' R' U R"
+   ]
+  },
+  {
+   "id": "u-20",
+   "title": "ZBLL U 20",
+   "group": "u",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U2' R U R U' R2' D R' U R D' R U R'",
+    "U' F R U' R' U R U R2 D' R U R' D R2 U' R' F'",
+    "U' F R U' R' U R2 D R' U R D' R2 U R U' R' F'",
+    "U R U2 R U R U' R2 D R' U R D' R U R'",
+    "U R U2 R' F U2 F' U' R F U' F' U2 R'"
+   ]
+  },
+  {
+   "id": "u-21",
+   "title": "ZBLL U 21",
+   "group": "u",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R2' U R U R2' U2' R2' D R' U R D' R U R'",
+    "U' R' U' R2 D r' U2 r D' R2 U R U R' U2 R",
+    "R' U2 R' D' R' F2 R2 U2 R2 F2 R D R2",
+    "R2 U' R' U' R2 U R U D' R U2 R' D R2",
+    "R U' R D R' U' R U2 R' U' R D' U' R' U R'"
+   ]
+  },
+  {
+   "id": "u-22",
+   "title": "ZBLL U 22",
+   "group": "u",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "L U L' U' L U' L' U R' U L U' R U' L'",
+    "R' U R U' R' U F' R U2 R' U2 R' F R2",
+    "U' R' U2 R U R2 D' R U' R' r U2 r' D R2",
+    "R U R' U' R U' R' U L' U R U' L U' R'",
+    "U' L2 D' R' B2 R' D2 L' D R2 D2 L'"
+   ]
+  },
+  {
+   "id": "u-23",
+   "title": "ZBLL U 23",
+   "group": "u",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U R2' D R' U R D' R' U2' R' U R U R' U' R",
+    "R' U R2 D R' U R D' R' U2 R' U R U R' U' R",
+    "R' U R U' R' U R U R' U' R U' R D R' U2 R D' R'",
+    "U2 f U' R2 U' R' F R' F' U' R U' R' U' f'",
+    "U' R' U2 R F U' R' U R U F' R' U' R U R' U R"
+   ]
+  },
+  {
+   "id": "u-24",
+   "title": "ZBLL U 24",
+   "group": "u",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U' R2' F2' R U2' R U2' R' F2' U2' R U' R'",
+    "U' F R U' R' U' R2 D R' U R D' R' U R' U' F'",
+    "U' R U' R2 F2 R U2 R U2 R' F2 U2 R U' R'",
+    "U2 F U R' U' R F' R' U' R U R' U' R U R' U R",
+    "U' F U R U' R' F' R B' R' U' R B R' f' L f"
+   ]
+  },
+  {
+   "id": "u-25",
+   "title": "ZBLL U 25",
+   "group": "u",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' F R' F' R U R U' R' F R U' R' U R U R' F' R",
+    "R' F R U' R' U' R U R' F' R U R' U' R' F R F' R",
+    "R U' R2 U' R2 U R2 D' R2 U R2 U' R2 D R'",
+    "R U' R2 U' R2 U R' F' R U R2 U' R' F R2",
+    "R U' R' U F' r U' r' F2 R' F R F'"
+   ]
+  },
+  {
+   "id": "u-26",
+   "title": "ZBLL U 26",
+   "group": "u",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U2' R D r' U2' r D' R2' U R' U2' R U R' U R",
+    "r2 F2 r U2 r U' L' U R' U R U' L",
+    "U2 R' U' R U' R' U2 R U' R2 D r' U2 r D' R' U2 R'",
+    "R2 D' R U2 R' D R U2 R' F R U R U' R' F' R U2 R' U2 R",
+    "R' L' U2 L U2 R U' L' U R' U R U' L"
+   ]
+  },
+  {
+   "id": "u-27",
+   "title": "ZBLL U 27",
+   "group": "u",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "F2' R' F' R U R U' R' F R U' R' U R U R' F2'",
+    "U' F2 R U' R' U' R U R' F' R U R' U' R' F R F2",
+    "U R U R' U R U2 R2 F' R U R' U' R' F R2 U' R' U2 R",
+    "U2 R' U R U' x' U L' U L U2 R U' R' U x",
+    "U' F2 R U r U2 R2 F R F' R U2 r' R' F2"
+   ]
+  },
+  {
+   "id": "u-28",
+   "title": "ZBLL U 28",
+   "group": "u",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "x' R2' U2' R' U2' l' U R U' L U' L' U R'",
+    "R2 B2 R' B2 R' U R U' L U' L' U R'",
+    "R2 D' R U2 R' D R U2 R2 U R' F' R U R' U' R' F R2 U' R'",
+    "R U R' U R U2 R' U R2 D' r U2 r' D R U2 R"
+   ]
+  },
+  {
+   "id": "u-29",
+   "title": "ZBLL U 29",
+   "group": "u",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U' R F R2' D' R U R' D R2' U' F'",
+    "U' R' U' R F R2 D' R U R' D R2 U' F'",
+    "U' B' U' R2 D R' U R D' R2 B R U' R'",
+    "U l' U' L U l F' L' F R U R' U' R' F R U R U' R' F'",
+    "U' R' U' R F R' U R U' R' F' r U R U' r'"
+   ]
+  },
+  {
+   "id": "u-30",
+   "title": "ZBLL U 30",
+   "group": "u",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "F U R2' D' R U' R' D R2' F' R' U R",
+    "U' F U R2 D' R U' R' D R2 F' R' U R",
+    "U' R U R' B' R2 D R' U' R D' R2 U B",
+    "R U R D R' U' R D' R2 U' R2 D' R U' R' D R U R",
+    "R U R' U R U2 R' U2 R' U' R2 D R' U' R D' R2 U2 R"
+   ]
+  },
+  {
+   "id": "u-31",
+   "title": "ZBLL U 31",
+   "group": "u",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U2' R U R' U2' R U R2' F' R U R U' R' F R U' R' U' R",
+    "U R' U R U R' F' R U R' U' R' F R2 U' R' U2 R U' R' U2 R",
+    "F U R U' R' S U f' R' f R U' R' f' R",
+    "R' U2 F' R U R' U' R' F R2 F U' R' U' R U F'",
+    "r2 U' r U r2 F2 R U R' F2 r F' U r2"
+   ]
+  },
+  {
+   "id": "u-32",
+   "title": "ZBLL U 32",
+   "group": "u",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U' R U' R2' U2' R U R2' F' R U R U' R' F R2'",
+    "U' R2 F' R U R' U' R' F R2 U' R' U2 R2 U R' U R",
+    "R U' R' U R U' L U L' U x' U2 R U2 R2 x",
+    "U R' B2 R2 U R' U R U' R2 B2 R U2 R U R'",
+    "R2 D' R U2 R' D R U2 R2 U R' U' R' F R2 U' R' U' R U R' F'"
+   ]
+  },
+  {
+   "id": "u-33",
+   "title": "ZBLL U 33",
+   "group": "u",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R2' D' R U2' R' D R U2' R U R' U2' R U R' U R",
+    "U' r U R' U' r' F R2 U' R' U' R U2 R' U' F'",
+    "L U L' F U' R U2 L U2 L' U2 R' U F'",
+    "U' R2 F R F' R U R2 F' U' F U R U2 R",
+    "U' R2 D' R U2 R' D R U2 R U R' U2 R U R' U R"
+   ]
+  },
+  {
+   "id": "u-34",
+   "title": "ZBLL U 34",
+   "group": "u",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R2' D R' U2' R D' R' U2' R' U' R U2' R' U' R U' R'",
+    "R2 F R U R U' R' F' R U' R2 D' R U R' D R2",
+    "U F U R U2 R' U R U2 R' U' R' F' R U2 R U2 R'",
+    "U' R2 D R' U2 R D' R' U2 R' U' R U2 R' U' R U' R'",
+    "U' S' U F R' F' R2 U' R' U2 R B U2 B' R' S"
+   ]
+  },
+  {
+   "id": "u-35",
+   "title": "ZBLL U 35",
+   "group": "u",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "F U R U2' R' U R U R2' F' r U R U' r'",
+    "U F U R U2 R' U R U R2 F' r U R U' r'",
+    "U R' U' R U' R' U2 R U' R' U2 R' D' R U2 R' D R2",
+    "U' R' U2 R2 L U2 L' U' L U2 R2 U L' R",
+    "U' R' U2 R' U' F' U F R2 U' R' F R' F' R2"
+   ]
+  },
+  {
+   "id": "u-36",
+   "title": "ZBLL U 36",
+   "group": "u",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U R' U R U2' R' U R U2' R D R' U2' R D' R2'",
+    "U R U R' U R U2 R' U R U2 R D R' U2 R D' R2",
+    "U' R U2 R' U2 R' F R U R U2 R' U' R U2 R' U' F'",
+    "U2 F R2 U R' D R2 D' R U' R2 F' R U' R'",
+    "U R2 D' R U' R' D R2 U R' F R U R' U' R' F' R2"
+   ]
+  },
+  {
+   "id": "u-37",
+   "title": "ZBLL U 37",
+   "group": "u",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U R' L' U2' R U' R' U2' L U R U' R'",
+    "R' D' R U R' D R2 U R' U2 R U' R' U' R U' R'",
+    "U R U R' L' U2 R U' R' U2 L U R U' R'",
+    "U2 F U F' U2 R F R' U' R F' R' U' F U' F'",
+    "U S2 R U R' S' U R' U' F R' f' R2 U R"
+   ]
+  },
+  {
+   "id": "u-38",
+   "title": "ZBLL U 38",
+   "group": "u",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U2' R' D' R U2' R' D R' U R' U R U2' R'",
+    "U' R U R2 D' R U2 R' D R U2 R U R' U' R U' R'",
+    "R' U2 R' D' R U2 R' D R' U R' U R U2 R'",
+    "U' R2 F' R U S' R U' R' f R f R f'"
+   ]
+  },
+  {
+   "id": "u-39",
+   "title": "ZBLL U 39",
+   "group": "u",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U' R U' F U' R' U R U F' R' U R",
+    "U R' U' R U' F U' R' U R U F' R' U R",
+    "U2 R D R' U' R D' R2 U' R U2 R' U R U R' U R",
+    "U R D' R2 U' R U2 R' U R U R' U R U' R D R'",
+    "U R' U' R U2 R2 F' R U R U' R' F R U2 R' U R"
+   ]
+  },
+  {
+   "id": "u-40",
+   "title": "ZBLL U 40",
+   "group": "u",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U2' R D R' U2' R D' R U' R U' R' U2' R",
+    "R' U2 R' D' R U2 R' D R2 U' R' U2 R U R' U R",
+    "U2 R U2 R D R' U2 R D' R U' R U' R' U2 R",
+    "U' R' F2 R U' R2 F2 R2 U' R' U2 R' F2 R2",
+    "F R U R' U' F' R U R' U R U' R' U' R' F R F'"
+   ]
+  },
+  {
+   "id": "u-41",
+   "title": "ZBLL U 41",
+   "group": "u",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "x' R U2' R D2' R' U2' R D2' R2' x",
+    "U' l U2 R D2 R' U2 R D2 R2 x",
+    "U' x' R U2 R D2 R' U2 R D2 R2 x",
+    "R' U2 R U' R' F R U R' U' R' F' R U' R",
+    "R' U2 R U' R' U' R y R U R' U2 R U R'"
+   ]
+  },
+  {
+   "id": "u-42",
+   "title": "ZBLL U 42",
+   "group": "u",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "x R' U2' R' D2' R U2' R' D2' R2' x'",
+    "U' l' U2 R' D2 R U2 R' D2 R2 x'",
+    "U' x R' U2 R' D2 R U2 R' D2 R2 x'",
+    "U2 R U2 R' U R U R' y' R' U' R U2 R' U' R",
+    "U' l' U2 R' D2 R U2 R' D2 l2"
+   ]
+  },
+  {
+   "id": "u-43",
+   "title": "ZBLL U 43",
+   "group": "u",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "F R U R' U' R U' R' U' R U R' F'",
+    "U2 F R U R' U' R U' R' U' R U R' F'",
+    "f U R U' R' U R' U' R f' R' U R",
+    "U R' F' U' F U R F R' F' R U R U' R'"
+   ]
+  },
+  {
+   "id": "u-44",
+   "title": "ZBLL U 44",
+   "group": "u",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "F' U' F U R' F R2' U R' U' R' F' R2' U R'",
+    "U' R U R' U2 R U' R' U2 R U' R2 F' R U R U' R' F",
+    "F' U' F U R' F R2 U R' U' R' F' R2 U R'",
+    "U R U R' U2 R D' R U' R' U' R U2 R' U D R'",
+    "r U2 R2 F R F' U2 r' F R U R U' R' F'"
+   ]
+  },
+  {
+   "id": "u-45",
+   "title": "ZBLL U 45",
+   "group": "u",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U R2' D R' U R D' R' U R' U' R U' R' U' R",
+    "r U R' U' r' F R F' R' U2 R U R' U R",
+    "R' U R2 D R' U R D' R' U R' U' R U' R' U' R",
+    "U f R' F' R U2 R' F R F' R U2 R' S'",
+    "M' f' U' f r' U' R U' R U R' U R"
+   ]
+  },
+  {
+   "id": "u-46",
+   "title": "ZBLL U 46",
+   "group": "u",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U' R2' D' R U' R' D R U' R U R' U R U R'",
+    "U2 R U2 R' U' R U' R2 F' r U R U' r' F",
+    "U2 R U' R2 D' R U' R' D R U' R U R' U R U R'",
+    "U2 F R U R' U' R' F' R U F' R U R' U' R' F R2 U' R'",
+    "U2 M F R F' r U R' U R' U' R U' R'"
+   ]
+  },
+  {
+   "id": "u-47",
+   "title": "ZBLL U 47",
+   "group": "u",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U' R' D' R U R' D R U' R U' R' U2' R",
+    "U R' U' R' D' R U R' D R U' R U' R' U2 R",
+    "U2 r' D' r U' r' F2 r U' r' F' D r",
+    "U2 F U' R' U2 R' U2 R U' R' U' R U R U F'"
+   ]
+  },
+  {
+   "id": "u-48",
+   "title": "ZBLL U 48",
+   "group": "u",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R F R' U R U2' R' U R U F' R'",
+    "U R U R' U R' D' R U' R' D R U R U2 R'",
+    "U2 R F R' U R U2 R' U R U F' R'",
+    "U R U R D R' U' R D' R' U R' U R U2 R'",
+    "R' D' R U R' D R U2 R U2 R' U R U R'"
+   ]
+  },
+  {
+   "id": "u-49",
+   "title": "ZBLL U 49",
+   "group": "u",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R2' D R' U' R D' R' U' R' U R U R'",
+    "U' R' D' R U' R' D R2 U2 R' U R U R'",
+    "U2 R2 D R' U' R D' R' U' R' U R U R'",
+    "U2 R' D R2 U2 R' U R U R2 D' R",
+    "L U2 L' F' U L U L' U' F"
+   ]
+  },
+  {
+   "id": "u-50",
+   "title": "ZBLL U 50",
+   "group": "u",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U' F' U F R U F U R U' R' U R U' R' F'",
+    "M' U R' U' F' U F R2 U R' U R U2 r'",
+    "F U R U2 R2 U2 R U R' U R U2 R U R' F'",
+    "M U' M' F R U R' U' F' M U M'",
+    "U F' U' L' U L F2 U R U' R' U R U' R' F'"
+   ]
+  },
+  {
+   "id": "u-51",
+   "title": "ZBLL U 51",
+   "group": "u",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "L' R U R' U R U R' U2' L R U' R'",
+    "U2 R' U' F' U F U' R S' R' U R S",
+    "U2 L' R U R' U R U R' U2 R L U' R'",
+    "U2 R' U' R U' F U' R' U R U R' U R U' F'",
+    "L' U' L R U2 L' U L U L' U L R'"
+   ]
+  },
+  {
+   "id": "u-52",
+   "title": "ZBLL U 52",
+   "group": "u",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "F U' R' U R U F' R' U2' R",
+    "U2 R' U R U R' U' R' D' R U' R' D R2",
+    "U' F U' R' U R U F' R' U2 R",
+    "U2 R' U R U R' U2 R2 D R' U' R D' R'",
+    "L' U L U L' U2 L2 D L' U' L D' L'"
+   ]
+  },
+  {
+   "id": "u-53",
+   "title": "ZBLL U 53",
+   "group": "u",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "F U R U2' R' U R U R' U R U2' R' U R U R' F'",
+    "F U R U2 R' U R U R' U R U2 R' U R U R' F'",
+    "F R U' R' U' R U2 R' U' R U' R' U' R U2 R' U' F'",
+    "U2 f U2 R2 U2 R2 U' S R2 S' U' R2 f'",
+    "U2 F U2 R2 U2 R2 U' S R2 S' U' R2 F'"
+   ]
+  },
+  {
+   "id": "u-54",
+   "title": "ZBLL U 54",
+   "group": "u",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "F U R U' R' F' R U R' U' M' U R U' r'",
+    "U' r U R' U' M U R U' R' F R U R' U' F'",
+    "R' F' M U' M' F M U r",
+    "R' F' U' F U F R S R' F' R S'",
+    "S' R U R' S R U' R2 F' U' F U R"
+   ]
+  },
+  {
+   "id": "u-55",
+   "title": "ZBLL U 55",
+   "group": "u",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "M' U' R U R' U M F R' F' R2' U2' R'",
+    "U' r U2 R2 F R F' U2 r' R U R U' R'",
+    "U R U R' U' M' U R2 B' R' B U' r'",
+    "U' R U2 R2 F R F' M' U' R U' R' U M",
+    "U' F R U R' U' f' R U R' S R U' R'"
+   ]
+  },
+  {
+   "id": "u-56",
+   "title": "ZBLL U 56",
+   "group": "u",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "L' U' L U' L' R U' R' U2' L R U' R'",
+    "U' R' U2 R F U' R' U R U R' U R U' F'",
+    "U R' D R2 U' R' U R U2 R' U' R U R2 D' R",
+    "U R' U' R U' R' L U' R U R' L' U2 R",
+    "U' R' U' F R' F' R2 S' R' U R S"
+   ]
+  },
+  {
+   "id": "u-57",
+   "title": "ZBLL U 57",
+   "group": "u",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "F' U L U' L' U' F L U2' L'",
+    "R U' R' U' R U R D R' U R D' R2",
+    "U F' U L U' L' U' F L U2 L'",
+    "R U' R' U' R U2 R2 D' R U R' D R",
+    "R' D R2 U' R' U' R U2 R2 D' R"
+   ]
+  },
+  {
+   "id": "u-58",
+   "title": "ZBLL U 58",
+   "group": "u",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R B' R2' F R2' B R2' F' R F U R U' R' F'",
+    "U' F R U R' U' R U R' U' F' U' R' F' U' F U R",
+    "U' R U2 R2 D' R U' R' D R U' R' F R U R U' R' F'",
+    "U S' R' U R S R' U2 R' F R F' U R",
+    "U2 M U' M' F U R U' R' F' M U M'"
+   ]
+  },
+  {
+   "id": "u-59",
+   "title": "ZBLL U 59",
+   "group": "u",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U2' R U L U2' R' U' R U2' L'",
+    "R2 D' R U R' D R U R U' R' U' R",
+    "R' U2 R F U' R' U' R U F'",
+    "R' U2 R U2 R' F' R U R' U' R' F R2"
+   ]
+  },
+  {
+   "id": "u-60",
+   "title": "ZBLL U 60",
+   "group": "u",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U R' U L' U R U' R' L U' R U' R'",
+    "R U R' L' U2 R U' R' U' R U' R' L",
+    "R U R' U R' F R F' U' S' R U' R' S",
+    "S' R' U' R S R' U F' U' F U R"
+   ]
+  },
+  {
+   "id": "u-61",
+   "title": "ZBLL U 61",
+   "group": "u",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U R' U R U2' R' U' R U2' R' U' R U' R'",
+    "U' R U R' U R U2 R' U' R U2 R' U' R U' R'",
+    "R' U R U2 R' U' R U2 R' U' R U' R' U R",
+    "U2 L' U L U2 L' U' L U2 L' U' L U' L' U L",
+    "U L U L' U L U2 L' U' L U2 L' U' L U' L'"
+   ]
+  },
+  {
+   "id": "u-62",
+   "title": "ZBLL U 62",
+   "group": "u",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U' R' U2' R U R' U2' R U R' U R U' R'",
+    "U2 R U' R' U2 R U R' U2 R U R' U R U' R'",
+    "U' R' U' R U' R' U2 R U R' U2 R U R' U R",
+    "U' r U R' U' r' F R F' R2 x F R F' R U2 r' U r U2 x'",
+    "L U' L' U2 L U L' U2 L U L' U L U' L'"
+   ]
+  },
+  {
+   "id": "u-63",
+   "title": "ZBLL U 63",
+   "group": "u",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U2' R' U' R U' R' U R U R' U R U2' R'",
+    "R U2 R' U' R U' R' U R U R' U R U2 R'",
+    "U2 L U2 L' U' L U' L' U L U L' U L U2 L'",
+    "U' R U R' f' z F' R U R' U' R' F R2 U' R' f z'"
+   ]
+  },
+  {
+   "id": "u-64",
+   "title": "ZBLL U 64",
+   "group": "u",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U R' U R U' R' U R' U' R2' U' R2' U2' R",
+    "U' R U R' U R U' R' U R' U' R2 U' R2 U2 R",
+    "R U' R U2 R U2 R' U R U R' U' R' U R'",
+    "U R' U R U2 R' U' R U' R U R' U' R' U' R U2 R U2 R'",
+    "U R' F' U' F U' R U R2 F R F' U R"
+   ]
+  },
+  {
+   "id": "u-65",
+   "title": "ZBLL U 65",
+   "group": "u",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U2' R U R' U R U' R' U' R U' R' U2' R",
+    "U2 R' U2 R U R' U R U' R' U' R U' R' U2 R",
+    "L' U2 L U L' U L U' L' U' L U' L' U2 L",
+    "U2 R' U2 R U R' U R U L' U' L U' L' U2 L",
+    "R U2 R2 U R' U2 R2 U R U' R U' R U' R2"
+   ]
+  },
+  {
+   "id": "u-66",
+   "title": "ZBLL U 66",
+   "group": "u",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U' R U' R' U R U' R U R2' U R2' U2' R'",
+    "U' R' U' R U' R' U R U' R U R2 U R2 U2 R'",
+    "R' U R2 U R' U R' U' R U' R' U' R U R U' R'",
+    "U L' U' L U' L' U L U' L U L2 U L2 U2 L'",
+    "U z D R' U R' D' R U' R U' R D R' U D' z'"
+   ]
+  },
+  {
+   "id": "u-67",
+   "title": "ZBLL U 67",
+   "group": "u",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U R2' U' R2' U' R2' U2' R U' R U' R'",
+    "U' R U R2 U' R2 U' R2 U2 R U' R U' R'",
+    "U2 R' U2 R U2 R U2 R' U' R' U R U' R U' R'",
+    "R U' R2 F R F' R U' B U' B' U' R'",
+    "R U2 R' U2 R' U' F U R U' R U R' U' F'"
+   ]
+  },
+  {
+   "id": "u-68",
+   "title": "ZBLL U 68",
+   "group": "u",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U' R2' U R2' U R2' U2' R' U R' U R",
+    "U' R' U' R2 U R2 U R2 U2 R' U R' U R",
+    "R U2 R' U2 R' U2 R U R U' R' U R' U R",
+    "L' U L2 F' L' F r' F U' F U F r",
+    "U L' U' L2 U L2 U L2 U2 L' U L' U L"
+   ]
+  },
+  {
+   "id": "u-69",
+   "title": "ZBLL U 69",
+   "group": "u",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U2' R' U' R U' R2' U2' R U R' U R",
+    "R U2 R' U' R U' R2 U2 R U R' U R",
+    "U2 L U2 L' U' L U' L2 U2 L U L' U L",
+    "R U2 R' U' R U' R' U2 L' U2 L U L' U L",
+    "U' R' U R2 U R' U R U2 R' U' R U R' U R U2 R2 U R"
+   ]
+  },
+  {
+   "id": "u-70",
+   "title": "ZBLL U 70",
+   "group": "u",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U2' R U R' U R2' U2' R' U' R U' R'",
+    "U2 R' U2 R U R' U R2 U2 R' U' R U' R'",
+    "L' U2 L U L' U L2 U2 L' U' L U' L'",
+    "L' U2 L U L' U L U2 R U2 R' U' R U' R'"
+   ]
+  },
+  {
+   "id": "u-71",
+   "title": "ZBLL U 71",
+   "group": "u",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R2' U R2' U R U' R' U R2' U2' R' U R' U R U' R'",
+    "R' U R U2 R' U' R U' R U R' U' R' U' R U R U' R'",
+    "x D' R' U R D R2 D2 R U' R' D2 R l",
+    "U R2 U R2 U R U' R' U R2 U2 R' U R' U R U' R'",
+    "U' R U R' U R U' R2 U' R' U' R U R' U' R2 U2 R"
+   ]
+  },
+  {
+   "id": "u-72",
+   "title": "ZBLL U 72",
+   "group": "u",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U' R U' R' U2' R U2' R U R' U R U2' R'",
+    "U' R U R' U R U2 R' U2 R' U' R U' R' U2 R",
+    "U' R U R' U R U2 R' L' U' L U' L' U2 L",
+    "U L' U' L U' L' U2 L R U R' U R U2 R'",
+    "U2 R U R' U' R' F D' R U R' D R2 U' R' F'"
+   ]
+  },
+  {
+   "id": "l-1",
+   "title": "ZBLL L 1",
+   "group": "l",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U R' U R U2' R2' U2' R' D' R U2' R' D R2'",
+    "U' R' U2 R' D' R U2 R' D R U2 R U R' U R",
+    "R U' R' U' R U R' U R U R2 F' R U R U' R' F",
+    "U2 L' U R U' L U R' L U L' U L U2 L'",
+    "R' U L U' R U L' R U R' U R U2 R'"
+   ]
+  },
+  {
+   "id": "l-2",
+   "title": "ZBLL L 2",
+   "group": "l",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U R U R' U2' R U R D R' U2' R D' R'",
+    "U2 R' U R U R' U2 R U R D R' U2 R D' R'",
+    "L U L' U L U2 L2 U R U' L U R'",
+    "U2 R U R' U R U2 R2 U L U' R U L'",
+    "U2 R' F R U R' F' M U' F2 U F r"
+   ]
+  },
+  {
+   "id": "l-3",
+   "title": "ZBLL L 3",
+   "group": "l",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U' R2' D R' U' R D' R2' U2' R",
+    "U R2 D' R U' R' D R2 U' R' U2 R",
+    "R' U R U2 R D r' U2 r D' R'",
+    "U R' U' R2 D R' U' R D' R2 U2 R",
+    "R2 F' R U R' U' R' F R2 U' R' U2 R U2 R"
+   ]
+  },
+  {
+   "id": "l-4",
+   "title": "ZBLL L 4",
+   "group": "l",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R2' D' r U2' r' D R U2' R",
+    "R2 D' r U2 r' D R U2 R",
+    "U F U R U' R2 F' R2 U' R' F' U' F R U R'",
+    "R2 D' L F2 L' D R U2 R",
+    "R U R' U2 F U' F' U' R U' R' F U' F'"
+   ]
+  },
+  {
+   "id": "l-5",
+   "title": "ZBLL L 5",
+   "group": "l",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U2' R2' D R' U2' R D' R2' U R U2' R' U2' R",
+    "U' R' U2 R2 D R' U2 R D' R2 U R U2 R' U2 R",
+    "R' F' r U2 R' D R U' R' D' R2 U' r' F",
+    "S R2 S' D' R U2 R' D R' U2 R2 U2 R'",
+    "U F U R U2 R' U R U2 R2 F R F' R U' R' F'"
+   ]
+  },
+  {
+   "id": "l-6",
+   "title": "ZBLL L 6",
+   "group": "l",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R2' D' R U2' R' D R U2' R",
+    "R2 D' R U2 R' D R U2 R",
+    "U' F x R2 D2 R U R' D2 R U' R x' F'",
+    "U2 L2 D' L U2 L' D L U2 L"
+   ]
+  },
+  {
+   "id": "l-7",
+   "title": "ZBLL L 7",
+   "group": "l",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U R U R' U2' R y U2' R U' R' U2' R U' R'",
+    "U' R' U R U R' U2 R y U2 R U' R' U2 R U' R'",
+    "R D r' U2 r D' R' U2 R' U R U R' U R",
+    "U' R' U R U R' U2 R U' D' R U' R' U2 R U' R' D",
+    "U' R' U R U R' U2 R D' U' R U' R' U2 R U' R' D"
+   ]
+  },
+  {
+   "id": "l-8",
+   "title": "ZBLL L 8",
+   "group": "l",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U2' F U F' R' U F U2' F' R U2' R'",
+    "U2 F R U R' U' R2 D R' U' R D' R2 U' R U R' F'",
+    "U R B R' U2 R B' R2 D2 r U' r' D2 R",
+    "U2 F R U R2 D' R U' R' D R2 U' R' U' R U R' F'",
+    "R U' R2 U' R2 F' R U R' U' R' F U2 R'"
+   ]
+  },
+  {
+   "id": "l-9",
+   "title": "ZBLL L 9",
+   "group": "l",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U' R U D R' U R U2' R' U R D' R' U R'",
+    "R2 D' R U2 R' U' D R' U' R2 U R U R2",
+    "U' R2 D R' U R D' R2 U' R U' R' U2 R U' R' U2 R U R'",
+    "R' U2 F U F' R F U2 R' U' R U F'",
+    "R' U2 R U' R' U' R2 D r' U2 r D' R2 U R"
+   ]
+  },
+  {
+   "id": "l-10",
+   "title": "ZBLL L 10",
+   "group": "l",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U L' U R' U' L U' R U R' U R U' R'",
+    "U' R2 F' R U2 R U2 R' F U' R U R' U' R",
+    "U R U L' U R' U' L U' R U R' U R U' R'",
+    "R2 D' R U2 R' D R U' R' U' R' U' R' U R U R2",
+    "r' B r U' r2 U R B2 R U R2 U r2"
+   ]
+  },
+  {
+   "id": "l-11",
+   "title": "ZBLL L 11",
+   "group": "l",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U R U' R' U' R U2' R D R' U' R D' R2' U' R",
+    "U' R' U R U' R' U' R U2 R D R' U' R D' R2 U' R",
+    "U R' U' R U' R' U R F U' R' U' R U F' R' U2 R",
+    "R D R' U2 R D' R' U R' U R U' R' U' R U R' U' R",
+    "U2 f U2 r F' R U R' U' R' F M U2 f'"
+   ]
+  },
+  {
+   "id": "l-12",
+   "title": "ZBLL L 12",
+   "group": "l",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U R' U2' F2' R U2' R' U2' R' F2' R2' U R'",
+    "F U R U' R D R' U' R D' R2 U R U R' F'",
+    "U R2 U' R2 U' R U2 D' R U' R' U' D R U R2",
+    "U' R U R' U2 F2 R U2 R' U2 R' F2 R2 U R'",
+    "U R' U' R U' R' U R U' R' U R U L U' R' U R L'"
+   ]
+  },
+  {
+   "id": "l-13",
+   "title": "ZBLL L 13",
+   "group": "l",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R2' B2' R' U2' R' U2' R B2' R' U R U' R'",
+    "U2 R' U' R U D' R U' R U R U' R2 D",
+    "R U R D R' U R r' U2 r D' R2",
+    "U2 R2 B2 R' U2 R' U2 R B2 R' U R U' R'",
+    "R U R D R' U M U2 r D' R2"
+   ]
+  },
+  {
+   "id": "l-14",
+   "title": "ZBLL L 14",
+   "group": "l",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' D' R U R' D R2' U' R' U R U R' U' R U R'",
+    "U' R' D' R U R' D R2 U' R' U R U R' U' R U R'",
+    "R' D R2 U' R' U R U R' U' R U R2 D' R",
+    "U2 R' U' R U R U f' U' F R U' R' S",
+    "R D' R' U R2 U' R2 U' R2 U2 R' D R'"
+   ]
+  },
+  {
+   "id": "l-15",
+   "title": "ZBLL L 15",
+   "group": "l",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U R' U R U R' U2' L R U' R' U L'",
+    "U R U R' U R U R' U2 L R U' R' U L'",
+    "U2 R' U' R U F U' R' U2 R U F' R' U2 R",
+    "U' L U L' U L U L' U2 L R U' L' U R'",
+    "S R' U R2 U' F U R2 U' F' R S'"
+   ]
+  },
+  {
+   "id": "l-16",
+   "title": "ZBLL L 16",
+   "group": "l",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "F R U R' U' R' F' U2' R U R U' R2' U2' R",
+    "U2 F R U R' U' R' F' U2 R U R U' R2 U2 R",
+    "M U' r U R' U' R' F R F' M U M'",
+    "U' F U2 F' U F U' R U' R' U' R U2 R' U2 F'",
+    "L2 U2 L U' L' U L' U2 L' U' R U' L' U R'"
+   ]
+  },
+  {
+   "id": "l-17",
+   "title": "ZBLL L 17",
+   "group": "l",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R L U2' L' U' R' U2' R' L U L' U' R2' U2' R'",
+    "R' U' R U' R2 F' R U R U' R' F U R U' R' U2 R",
+    "R2 D' R U2 R' D R U R U' R' U R U' R' U R U' R' U2 R",
+    "U' R F R' U R U' R' U R U' F' R2 F' R U R U' R' F",
+    "R U R D R' U' R D' r2 U' M2 U2 M2 U' M2"
+   ]
+  },
+  {
+   "id": "l-18",
+   "title": "ZBLL L 18",
+   "group": "l",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "x' D R U' R' D' R U R' x",
+    "U' r U R' U' r' F R F'",
+    "R U R D R' U' R D' R2",
+    "R' F' R U R' U' R' F R U R",
+    "x R' U' R D' R' U R D x'"
+   ]
+  },
+  {
+   "id": "l-19",
+   "title": "ZBLL L 19",
+   "group": "l",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "D' R2' U R' U' R' U R' D U2' R' U2' R",
+    "U2 R U R D R' U2 R D' R' U' R' U R U' R' U' R U' R'",
+    "U R2 U R' U' R' U R' U2 D R' U2 R D'",
+    "L U2 r' D' F r U' r' F' D r U' L'",
+    "U2 R U2 R' f' L U L' U' L' f R U' R'"
+   ]
+  },
+  {
+   "id": "l-20",
+   "title": "ZBLL L 20",
+   "group": "l",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R F U R' U' R U' R' U' R U F' R'",
+    "U' R U R' U' R U' R' L U' R U R' L'",
+    "U' R U S' R' U' R S R2 F R F'",
+    "U2 x' D R U' R' U R' U' D R' U R D2 x",
+    "F U R' F2 R U' F' U' R U2 R' r U r'"
+   ]
+  },
+  {
+   "id": "l-21",
+   "title": "ZBLL L 21",
+   "group": "l",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U' R' U' R U R D R' U2' R D' R' U' R'",
+    "U' R U' R' U' R U R D R' U2 R D' R' U' R'",
+    "U2 f R' F' U2 R' U2 R U2 S'",
+    "F U' B' R2 U' R2 U R2 F' B",
+    "U' R U' r' U2 F' U2 F U2 M'"
+   ]
+  },
+  {
+   "id": "l-22",
+   "title": "ZBLL L 22",
+   "group": "l",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "x M U R' U' L U R U R' U' R U' R'",
+    "U2 R L' U R' U' L U R U R' U' R U' R'",
+    "U R' U' R U R' U' R2 D R' U2 R D' R' U R' U R",
+    "S' R U R' S R U' R' U' R U R' U' R' F R F'",
+    "U' f' L' U L U' f R U R' U' R U' R'"
+   ]
+  },
+  {
+   "id": "l-23",
+   "title": "ZBLL L 23",
+   "group": "l",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U2' R' U2' R' F R U R U' R' F'",
+    "U' R U2 R' U2 R' F R U R U' R' F'",
+    "U R' U' R U2 R' F R U R' U' R' F' R U' R",
+    "U R' U' R U2 R' U' R y R U R' U2 R U R'",
+    "U' L' U' L U L F L' U2 L' U2 L F'"
+   ]
+  },
+  {
+   "id": "l-24",
+   "title": "ZBLL L 24",
+   "group": "l",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "F' U' r' F2' r U' r' F' r F",
+    "U' F' U' r' F2 r U F R U' R'",
+    "U' F' U' L' U2 L U' L' U' L F",
+    "U2 R' U' R U' R' U R' F' R U R U' R' F R",
+    "U B' U' R' U2 R U' R' U' R B"
+   ]
+  },
+  {
+   "id": "l-25",
+   "title": "ZBLL L 25",
+   "group": "l",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R2' F2' R U2' R U2' R' F2' R U' R' U R",
+    "U2 R' U' R' D' R U' M' U2 r' D R2",
+    "R2 F2 R U2 R U2 R' F2 R U' R' U R",
+    "R U R' U' D R' U R' U' R' U R2 D'",
+    "U2 R' U' R' D' R U' R' r U2 r' D R2"
+   ]
+  },
+  {
+   "id": "l-26",
+   "title": "ZBLL L 26",
+   "group": "l",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "L' U' L U' L' U' L U2' R' L' U L U' R",
+    "U R' U' R U' R' U' R U2 L' R' U R U' L",
+    "U2 S R U' R2 U B' U' R2 U B R' S'",
+    "U' R' U2 R' U' D R' U' R D' R U R U R2",
+    "U R' U2 R2 U R2 U R F' R U2 R' U2 R' F R"
+   ]
+  },
+  {
+   "id": "l-27",
+   "title": "ZBLL L 27",
+   "group": "l",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R D R' U' R D' R2' U R U' R' U' R U R' U' R",
+    "U2 F R2 D R' U' R D' R2 U' R U2 R' U' F'",
+    "U' R D R' U' R D' R2 U R U' R' U' R U R' U' R",
+    "R U R' U' R' U' F R f' R' U R S",
+    "U R2 U R2 U R2 U' R D R' U' R D' R"
+   ]
+  },
+  {
+   "id": "l-28",
+   "title": "ZBLL L 28",
+   "group": "l",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U2' R2' U R' U' R' U2' F' R U2' R U2' R' F",
+    "U R' U2 R2 U R' U' R' U2 F' R U2 R U2 R' F",
+    "R' U2 R U' R' D R' U R U R' U2 R U' D' R",
+    "M U R' F' r U r U' r' F M U' M'",
+    "R2 U2 R' U R U' R U2 R U L' U R U' L"
+   ]
+  },
+  {
+   "id": "l-29",
+   "title": "ZBLL L 29",
+   "group": "l",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' F' r U R U' r' F",
+    "U2 R' U' R' D' R U R' D R2",
+    "U' F R F' r U R' U' r'",
+    "U R' F' r U R U' r' F",
+    "U l' U' L U R U' r' F"
+   ]
+  },
+  {
+   "id": "l-30",
+   "title": "ZBLL L 30",
+   "group": "l",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U2' R' U2' R U' R' U L' U R U' L U' R'",
+    "U F R U R' U' R U R' U' F' R U R' U' R' F R F'",
+    "U' R U2 R' U2 R U' R' U r' F R F' r U' R'",
+    "U' R U2 R' U2 R U' R' U L' U R U' L U' R'",
+    "U r' D' r U' r' F r U' r' F D r2 U r' U' r' F r F'"
+   ]
+  },
+  {
+   "id": "l-31",
+   "title": "ZBLL L 31",
+   "group": "l",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U' R U R' U L' R U R' U' L R",
+    "U' R' U' R U R' U R L' U R' U' R L",
+    "R U R' U' R U' R' U' F R U R' U' R' F' R",
+    "R' F' U' F U R U R' U' F U R U' R' F' R",
+    "U' R' U' R U R' U R r' F R' F' r R"
+   ]
+  },
+  {
+   "id": "l-32",
+   "title": "ZBLL L 32",
+   "group": "l",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U2' R F U' R' U R U F' R' U R",
+    "R' U2 R F U' R' U R U F' R' U R",
+    "R U2 D' R U' R U R U' R2 D U' R'",
+    "R' U2 R U' R2 F' R U R U' R' F R U2 R' U R",
+    "R' U' R' D' R U2 R' D R U R U' R' U R U R' U R"
+   ]
+  },
+  {
+   "id": "l-33",
+   "title": "ZBLL L 33",
+   "group": "l",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U R' U' R' F' R U2' R U2' R' F",
+    "U R U R' U' R' F' R U2 R U2 R' F",
+    "U L' U2 L U2 L F' L' U' L' U L F",
+    "U r' F2 r U2 r U' r' U' r' F r F",
+    "U R U R' U2 R U R' y' R' U' R U2 R' U' R"
+   ]
+  },
+  {
+   "id": "l-34",
+   "title": "ZBLL L 34",
+   "group": "l",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U R' U' R U R2' D' R U2' R' D R U' R U' R'",
+    "U' F U R' U' R F' R' U' R U R' U R",
+    "U R U R' U' R U R2 D' R U2 R' D R U' R U' R'",
+    "x' M' U' R U L' U' R' U' R U R' U R",
+    "L R' U' R U L' U' R' U' R U R' U R"
+   ]
+  },
+  {
+   "id": "l-35",
+   "title": "ZBLL L 35",
+   "group": "l",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U R U R' U' R' D' R U2' R' D R U R",
+    "U' R' U R U R' U' R' D' R U2 R' D R U R",
+    "F' U f U2 R U2 R' U2 S'",
+    "U r' F R U2 F U2 F' U2 M'",
+    "U' R' U r U2 B U2 B' U2 M"
+   ]
+  },
+  {
+   "id": "l-36",
+   "title": "ZBLL L 36",
+   "group": "l",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "F U R U2' R' U R U R' F'",
+    "U F U R U2 R' U R U R' F'",
+    "L U2 R' U2 R U2 L' U' R' U R",
+    "U2 R U2 r' F2 r U2 R' U' L' U L"
+   ]
+  },
+  {
+   "id": "l-37",
+   "title": "ZBLL L 37",
+   "group": "l",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U2' R D R' U2' R D' R' U2' R' U' R U' R'",
+    "U' R U2 R D R' U2 R D' R' U2 R' U' R U' R'",
+    "z U R' D' R U' R' D U' R' U R' U' R2 U z'",
+    "U2 R U' L' U R' U' L R' U' R U' R' U2 R",
+    "U2 S R U' R' U' F' U2 F U R U' R' S'"
+   ]
+  },
+  {
+   "id": "l-38",
+   "title": "ZBLL L 38",
+   "group": "l",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R2' D R' U R D' R2' U R U2' R'",
+    "U R U R2 D' R U R' D R2 U2 R'",
+    "U R U R' U R U' R' U' R' F R U R U' R' F'",
+    "U R2 D R' U R D' R2 U R U2 R'"
+   ]
+  },
+  {
+   "id": "l-39",
+   "title": "ZBLL L 39",
+   "group": "l",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U' R' U' R U2' R' U' R' D' R U2' R' D R",
+    "R U' R' U' R U2 R' U' R' D' R U2 R' D R",
+    "R' U' R U' R' U2 R2 U' L' U R' U' L",
+    "U F R' F' U' F R S U R2 U' R' f'",
+    "R' U' R U' R' U2 R2 U' r' F R' F' r"
+   ]
+  },
+  {
+   "id": "l-40",
+   "title": "ZBLL L 40",
+   "group": "l",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R2' D r' U2' r D' R' U2' R'",
+    "U2 R2 D r' U2 r D' R' U2 R'",
+    "R' U r' F R F' r U2 R' U R",
+    "R' U2 R U R2 F' R U R U' R' F R",
+    "U F' R U R' F' R U R' U' R' F R2 U' R' F"
+   ]
+  },
+  {
+   "id": "l-41",
+   "title": "ZBLL L 41",
+   "group": "l",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R2' D R' U2' R D' R' U2' R'",
+    "U2 R2 D R' U2 R D' R' U2 R'",
+    "L2 D L' U2 L D' L' U2 L'",
+    "U' R U R' U2 R' D' R U2 R' D R2 U' R'"
+   ]
+  },
+  {
+   "id": "l-42",
+   "title": "ZBLL L 42",
+   "group": "l",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U2' R2' D' R U2' R' D R2' U' R' U2' R U2' R'",
+    "U' R U2 R2 D' R U2 R' D R2 U' R' U2 R U2 R'",
+    "r U R' U R' D' R U R' D R U r' F R F'",
+    "U2 S R2 S' D R' U2 R D' R U2 R2 U2 R",
+    "U R U' r2 B2 r U r' B2 r U' F R' F' r"
+   ]
+  },
+  {
+   "id": "l-43",
+   "title": "ZBLL L 43",
+   "group": "l",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U' R U R U R' U' R' U F R U R U' R' F'",
+    "U R' F' R U2 R' F R2 D2 r' U r D2 R'",
+    "U R' F' R U2 R' F R2 u2 R' F R u2 R'",
+    "U2 R' U R D' R U R' D R2 U' R U R U2 R"
+   ]
+  },
+  {
+   "id": "l-44",
+   "title": "ZBLL L 44",
+   "group": "l",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U2' R2' U' R F' U' R' U2' R U F R U' R'",
+    "U2 R' D' r U2 r' D R U2 R U' R' U' R U' R'",
+    "R U R' U' R U R2 D' R U R' D R2 U R' U' R U' R'",
+    "R U R' F' U' F2 D R' U R' U' R D' F'",
+    "U' R U' R' U' R U2 R' U D R' U R U2 R' U R D'"
+   ]
+  },
+  {
+   "id": "l-45",
+   "title": "ZBLL L 45",
+   "group": "l",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U' R' U R U R' U2' R' D' R U R' D R2' U R'",
+    "U' R U' R' U R U R' U2 R' D' R U R' D R2 U R'",
+    "R' U2 R U F' R' D U' R U R' D' U R F",
+    "R F2 U' R2 U' R U2 R' U' R U' R U F2 R'",
+    "U2 F U R F R' F R D R' D' F2 U' R' F'"
+   ]
+  },
+  {
+   "id": "l-46",
+   "title": "ZBLL L 46",
+   "group": "l",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U' L U' R U L' U R' U' R U' R' U R",
+    "U' R U R' U R U' R' U F' R U2 R' U2 R' F R",
+    "U2 R2 F2 R2 U R U2 R' U' R U R F2 R' U2 R'",
+    "R D' R' U R2 D' r' D2 r' U' r2 D' R2",
+    "U R U B2 U2 B2 R2 D' R U' R2 D R2"
+   ]
+  },
+  {
+   "id": "l-47",
+   "title": "ZBLL L 47",
+   "group": "l",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U R' D' U' R U' R' U2' R U' R' D R U' R",
+    "U' R2 D' R U' R' D R2 U R' U R U2 R' U R U2 R' U' R",
+    "U R2 U F' R2 U' R2 U' R2 U2 R2 U' F U' R2",
+    "U R' U R' U' D' R U' R' U2 R U' R' D R U' R",
+    "U2 R U2 R' U R U R2 D' r U2 r' D R2 U' R'"
+   ]
+  },
+  {
+   "id": "l-48",
+   "title": "ZBLL L 48",
+   "group": "l",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "L' U' L U2' F2' L' U2' L U2' L F2' L2' U' L",
+    "U R U R' U R U' R' U R U' R' U' L' U R U' R' L",
+    "U R U R' U R U' R' U R U2 R' r U R' U' r' F R F'",
+    "U R U R' U R U' R' U R U' R' U' r' F R F' M'",
+    "U R' F R F' U R' D' r U' r' D U' F' U F R"
+   ]
+  },
+  {
+   "id": "l-49",
+   "title": "ZBLL L 49",
+   "group": "l",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "r U2' R r2' F R' F' r2' U2' r'",
+    "r U2 R r2 F R' F' r2 U2 r'",
+    "r U2 r2 R F R' F' r2 U2 r'",
+    "U2 R' U2 R U R2 F R F' R' F R F' R' F R F' U R",
+    "U' R' F2 R2 r' F' r U R2 F2 R"
+   ]
+  },
+  {
+   "id": "l-50",
+   "title": "ZBLL L 50",
+   "group": "l",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "L' U' L U' x M U' R' U2' L U R U2' R'",
+    "R' U R U' R' U R U R' U' R U2 R D R' U' R D' R'",
+    "R' D' R U' R' D R U2 R U' R' U R U R' U' R U R'",
+    "U' R' U' R U' R' U' F U' F' U' R F U2 F'",
+    "U' L' U2 L U R U2 L' U' M' x' U' R U' R'"
+   ]
+  },
+  {
+   "id": "l-51",
+   "title": "ZBLL L 51",
+   "group": "l",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U R' U x M U L U2' R' U' L' U2' L",
+    "U R U' R' U R U' R' U' R U R' U2 R' D' R U R' D R",
+    "R U2 R' U' L' U2 R U M' x' U L' U L",
+    "U2 R U R' U R U' R' F2 R U2 R' U2 R' F2 R2 U' R'",
+    "U F R U R' M' S R' F R f' R U' r' F'"
+   ]
+  },
+  {
+   "id": "l-52",
+   "title": "ZBLL L 52",
+   "group": "l",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "r U2' r2' F R F' r2' R' U2' r'",
+    "U r U2 r2 F R F' r2 R' U2 r'",
+    "U2 R' F2 R2 U' r' F R' M' F2 R",
+    "U r U2 r2 F R F' R' r2 U2 r'",
+    "U2 R' F2 R2 U' L' U R2 r U2 R x'"
+   ]
+  },
+  {
+   "id": "l-53",
+   "title": "ZBLL L 53",
+   "group": "l",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "F R U R' U' F' r U r' U R U' M' U' r'",
+    "r U R2 D' R U2 R' D R U r' F R F'",
+    "U F R U R' U' F' r U r' U R U' R' r U' r'",
+    "U L' U R2 D' R' U2 R D R' U L U R'"
+   ]
+  },
+  {
+   "id": "l-54",
+   "title": "ZBLL L 54",
+   "group": "l",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "r U M U R' U' r U' r' F U R U' R' F'",
+    "U2 F' r U R' U R' D R U' R' D' R U' r' F R",
+    "r U r' R U R' U' r U' r' F U R U' R' F'",
+    "U R U2 R2 F R F2 r' U' F2 U r F",
+    "U R U2 R2 x U R U2 r' B' U2 B r U x'"
+   ]
+  },
+  {
+   "id": "l-55",
+   "title": "ZBLL L 55",
+   "group": "l",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "F2' R U' R' U R U R2' F' R U R U' R' F'",
+    "U R' U R U' R' U' R U' R' U2 R' D' R U' R' D R2",
+    "U2 x' r2 U' r U2 R' F R U2 r2 F L'",
+    "U' F R U R' U' R' F R2 U' R' U' R U R' F2",
+    "R D R' U R D' R2 U' R U R' U R U R' U' R"
+   ]
+  },
+  {
+   "id": "l-56",
+   "title": "ZBLL L 56",
+   "group": "l",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U' F R U' R' U R U R2' F' R U R U' R' U R",
+    "U2 B' R U R' U' R' F R2 U' R' U' R U R' S z'",
+    "R U' R' U R U R' U R U' R2 D' R U R' D R",
+    "U M' U' r U2 R' F R U2 r2 F R",
+    "U R' F' r2 U2 R' F' R U2 r' U M"
+   ]
+  },
+  {
+   "id": "l-57",
+   "title": "ZBLL L 57",
+   "group": "l",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R2' F' R U R U' R' F R U' R' U R",
+    "U' R' U' R U R' F' R U R' U' R' F R2",
+    "U r U2 R2 F R F' R U2 r'",
+    "R U2 L' U R' U' L R U2 R'",
+    "U2 B' R U R' F' R U R' U' R' F R2 U' R' U' B"
+   ]
+  },
+  {
+   "id": "l-58",
+   "title": "ZBLL L 58",
+   "group": "l",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "F U R U2' R' U2' R U R' U R U' R' F'",
+    "U F R U R2 F R F' R U' R' F'",
+    "F R U R' U' R U' R' U2 R U2 R' U' F'",
+    "F R U R' U' R2 x' U' R' U R' D' x",
+    "F R U R' F R' F' R2 U' R' F'"
+   ]
+  },
+  {
+   "id": "l-59",
+   "title": "ZBLL L 59",
+   "group": "l",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U R' L' U2' R U R' U2' L",
+    "U' L' U2 R U' R' U2 L R U' R'",
+    "r' U2 R2 B' R' B R' U2 r",
+    "U F R U R' U' F' r U R' U R U2 r'",
+    "L U L' U' L F L' U' L U L F' L2"
+   ]
+  },
+  {
+   "id": "l-60",
+   "title": "ZBLL L 60",
+   "group": "l",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "F U R U2' R D R' U R D' R' U' R' U R U R' F'",
+    "U2 R U R' U F' R U2 R' U' R' U' R' F R U R",
+    "U F U' R' U R D R' U R U D' F' R' U R",
+    "R' U2 R2 U R' F' R U R' U' R' F R2 U' R' U' R' U2 R",
+    "U' F R U' R' U' R U R' U R' D' R U' R' D R2 U R' U' F'"
+   ]
+  },
+  {
+   "id": "l-61",
+   "title": "ZBLL L 61",
+   "group": "l",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U2' R2' U2' R' U R' U' R U2' R U2' R U2' R'",
+    "R2 U R' U' R' U R U R' U R U' R U' R2",
+    "U' R U2 R' U' R U' R2 U2 R U R' U' R U R' U R",
+    "U2 R' U2 R' U' R2 U' R U R' U' R U2 R U' R",
+    "U2 R U2 R2 U2 R' U R' U' R U2 R U2 R U2 R'"
+   ]
+  },
+  {
+   "id": "l-62",
+   "title": "ZBLL L 62",
+   "group": "l",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U' R U' R' U2' R U' R U R' U R U2' R'",
+    "R' U' R U' R' U2 R U' R U R' U R U2 R'",
+    "U2 L' U' L U' L' U2 L U R U R' U R U2 R'"
+   ]
+  },
+  {
+   "id": "l-63",
+   "title": "ZBLL L 63",
+   "group": "l",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U2' R U R' U R U' R U2' R' U' R U' R'",
+    "R' U2 R U R' U R U' R U2 R' U' R U' R'",
+    "U2 L' U2 L U L' U L U' L U2 L' U' L U' L'"
+   ]
+  },
+  {
+   "id": "l-64",
+   "title": "ZBLL L 64",
+   "group": "l",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R2' U' R U' R U R' U R U R' U' R' U R2'",
+    "U2 R2 U' R U' R U R' U R U R' U' R' U R2",
+    "U2 R U R' U R U' R' U R U2 R2 U' R U' R' U2 R",
+    "U' F' R U2 R' U2 R' F2 R2 U R' U' R U R' U' F'",
+    "U2 R' U' R U' R' U2 R U' R U2 R' U' R U R' U' R U' R'"
+   ]
+  },
+  {
+   "id": "l-65",
+   "title": "ZBLL L 65",
+   "group": "l",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U R' U R U2' R' U R' U' R U' R' U2' R",
+    "U R U R' U R U2 R' U R' U' R U' R' U2 R"
+   ]
+  },
+  {
+   "id": "l-66",
+   "title": "ZBLL L 66",
+   "group": "l",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R2' U' R U R U' R' U' R U' R' U R' U R2'",
+    "U R2 U' R U R U' R' U' R U' R' U R' U R2",
+    "U2 R' U2 R U R' U R2 U2 R' U' R U R' U' R U' R'",
+    "U' r U r' U R U' R' U R U' R' M' U R U2 r'",
+    "U' R' U2 R2 U2 R U' R U R' U2 R' U2 R' U2 R"
+   ]
+  },
+  {
+   "id": "l-67",
+   "title": "ZBLL L 67",
+   "group": "l",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U2' R' U' R U' R' U R' U2' R U R' U R",
+    "U R U2 R' U' R U' R' U R' U2 R U R' U R",
+    "U R U2 R' U' R U' R' y R' U2 R U R' U R"
+   ]
+  },
+  {
+   "id": "l-68",
+   "title": "ZBLL L 68",
+   "group": "l",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R2' U R' U R' U' R U' R' U' R U R U' R2'",
+    "U' R2 U R' U R' U' R U' R' U' R U R U' R2",
+    "U' R' U' R U' R' U R U' R' U2 R2 U R' U R U2 R'",
+    "R U R' U R U' R' U R U2 R' L' U' L U' L' U2 L",
+    "U' R U R' U R U2 R' U R' U2 R U R' U' R U R' U R"
+   ]
+  },
+  {
+   "id": "l-69",
+   "title": "ZBLL L 69",
+   "group": "l",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U2' R U R' U R U2' R' U' R U' R' U2' R",
+    "U R U2 R' U' R U' R' U2 R U R' U R U2 R'",
+    "R' U2 R U R' U R L' U' L U' L' U2 L",
+    "U R U2 R' U' R U' R' L U L' U L U2 L'",
+    "R' U2 R U R' U R U2 R' U' R U' R' U2 R"
+   ]
+  },
+  {
+   "id": "l-70",
+   "title": "ZBLL L 70",
+   "group": "l",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U' R U' R' U2' R U2' R' U2' R U R' U R",
+    "U R U R' U R U2 R' U2 R U2 R' U' R U' R'",
+    "R' U' R U' R' U2 R U2 R' U2 R U R' U R",
+    "U R U R' U R U2 R' L U2 L' U' L U' L'",
+    "R' U' R U' R' U2 R L' U2 L U L' U L"
+   ]
+  },
+  {
+   "id": "l-71",
+   "title": "ZBLL L 71",
+   "group": "l",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U2' R' U' R U R' U' R U R' U' R U' R'",
+    "U' R U R' U R U' R' U R U' R' U R U2 R'",
+    "U2 R' U' R U' R' U R U' R' U R U' R' U2 R",
+    "U2 R' U2 R U R' U' R U R' U' R U R' U R",
+    "U' r U r' U R U' R' U R U' R' U R U' R' r U' r'"
+   ]
+  },
+  {
+   "id": "l-72",
+   "title": "ZBLL L 72",
+   "group": "l",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U2' R' L' U' L U' L' U2' L R U R'",
+    "R U R' U R U' R' U R U2 R' U' R U2 R' U' R U' R'",
+    "R U' R' L' U2 L U L' U L R U2 R'",
+    "U' R U2 R' U2 R' U' R U R U' R' U2 R' U2 R",
+    "R' U' R' F D' R U R' D R2 U' R' F' R"
+   ]
+  },
+  {
+   "id": "pi-1",
+   "title": "ZBLL PI 1",
+   "group": "pi",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "L R' U' R U' R' U R U2' L' U R' U2' R",
+    "U F' r U R' U' r' F R2 U2 R' U' R U' R'",
+    "R U2 R' U' R U' R' F R U' R' U' R U2 R' U' F'",
+    "R' F R U R' U' R' F' R U R2 U2 R' U' R U' R'",
+    "U R' U' F' U F R U R U R' U' R' F R F'"
+   ]
+  },
+  {
+   "id": "pi-2",
+   "title": "ZBLL PI 2",
+   "group": "pi",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "L' R U R' U R U' R' U2' L U' R U2' R'",
+    "U' F R' F' r U R U' r2 F2 r U L' U L",
+    "U' R U R' U R U2 R' U' R2 D R' U R D' R' U' R'",
+    "U2 L' R U R' U R U' R' U2 L U' R U2 R'",
+    "U2 R U R' U' R' F R U R U' R' F' U' R' U2 R U R' U R"
+   ]
+  },
+  {
+   "id": "pi-3",
+   "title": "ZBLL PI 3",
+   "group": "pi",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U2' R' U' R U' R D' R U' R' D R U R",
+    "U' R U2 R' U' R U R' U2 R' F R2 U' R' U' R U R' F'",
+    "U R U R D R' U R' U' R U R2 D' R U' R U' R'",
+    "R U2 R' U' R U' R D' R U' R' D R U R",
+    "U' R' U2 R2 B' U R2 U R2 U' B U' R'"
+   ]
+  },
+  {
+   "id": "pi-4",
+   "title": "ZBLL PI 4",
+   "group": "pi",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U2' R U R' U R' D R' U R D' R' U' R'",
+    "U F' R U2 R' U2 R' F U' R U R U' R' U' R' U R",
+    "U2 R' U2 R U R' U R' D R' U R D' R' U' R'",
+    "U R' D R2 U' R2 D' R U' R' D R2 U2 R2 D' R",
+    "U' R U2 R2 F U' R2 U' R2 U F' U R"
+   ]
+  },
+  {
+   "id": "pi-5",
+   "title": "ZBLL PI 5",
+   "group": "pi",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U R2' F' U2' R U R' U R2' U2' R' U F R U' R'",
+    "U' R U2 R' U' R U R' U' F' R U R' U' R' F R2 U' R'",
+    "U' r U2 R' U' R U' r' U R U2 R' U2 R' F R F'",
+    "U R' U2 R U' L U2 R' U2 R U2 L' R' U R",
+    "L F L' U' L U L F' D L' U L D' L' U2 L'"
+   ]
+  },
+  {
+   "id": "pi-6",
+   "title": "ZBLL PI 6",
+   "group": "pi",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U2' R2' U R2' U R U2' R' F R U R U' R' F'",
+    "U2 R' U2 R2 U R2 U R U2 R' F R U R U' R' F'",
+    "R U R' U R U' R' U R U' R2 F' R U R U' R' F R U' R'",
+    "R' F' R U R' U' R' F D' R U' R' D R U2 R",
+    "U R U2 R' U L' U2 R U2 R' U2 L R U' R'"
+   ]
+  },
+  {
+   "id": "pi-7",
+   "title": "ZBLL PI 7",
+   "group": "pi",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U' R U' R' U R U R' F R U R' U' R' F' R2'",
+    "R U R' U R U' R2 F' R U2 R U2 R' F R U' R'",
+    "U' F R U R' U' R' F' U2 R U R' U R2 U2 R'",
+    "U R' D' R U2 R' D R U R U2 R' U R U' R' U' R U' R'",
+    "U2 F R U' R' U' R U2 R' U' F' R U2 R' U' R U' R'"
+   ]
+  },
+  {
+   "id": "pi-8",
+   "title": "ZBLL PI 8",
+   "group": "pi",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "F R U' R' U R U2' R' U' R U R' U' F'",
+    "U2 F R U' R' U R U2 R' U' R U R' U' F'",
+    "U2 f R U R' U' f' R U R' U' R' F R F'"
+   ]
+  },
+  {
+   "id": "pi-9",
+   "title": "ZBLL PI 9",
+   "group": "pi",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "F' R U2' R' U2' R' F R U R U R' U' R U' R'",
+    "U F' R U2 R' U2 R' F R U R U R' U' R U' R'",
+    "U2 f R2 S' U' R2 U' R2 U R2 F'",
+    "F B' R2 B R2 U' R2 U' R2 U R2 F'",
+    "U L U2 L' U2 L2 F L' U' L' U L F' U' L'"
+   ]
+  },
+  {
+   "id": "pi-10",
+   "title": "ZBLL PI 10",
+   "group": "pi",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "F U' R U2' R' U2' R U' R' U' R U R' U F'",
+    "F U' R U2 R' U2 R U' R' U' R U R' U F'",
+    "U' R D' R U2 R' U2 R U' R' U' R U R' D R'",
+    "U f U2 R F R' F' R U2 R U2 R2 U2 f'",
+    "L' F' L2 U L2 U L2 U2 L2 U F L"
+   ]
+  },
+  {
+   "id": "pi-11",
+   "title": "ZBLL PI 11",
+   "group": "pi",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U R U R' U' R' D' R U' R' D R U' R' D' R U R' D R2'",
+    "U2 F R' F' R2 U2 R' U R U2 R' U R U' R2 F R F'",
+    "R F R2 U' R2 U' R2 U2 R2 U' F' R'",
+    "U' R' U R D' R U R' U2 R U R' U D R' U' R",
+    "R' F R U R' U' F' R U' R' U R' F R F' U R"
+   ]
+  },
+  {
+   "id": "pi-12",
+   "title": "ZBLL PI 12",
+   "group": "pi",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U2' R U2' R2' F' R U R U' R' F U R",
+    "U' R' U2 R U2 R2 F' R U R U' R' F U R",
+    "U L' U2 M' x' D R2 U R2 u' R2 B",
+    "U l F l2 U2 F l U2 l2 U' l2 U2 l' U2 l",
+    "F' B L2 B' L2 U L2 U L2 U' L2 F"
+   ]
+  },
+  {
+   "id": "pi-13",
+   "title": "ZBLL PI 13",
+   "group": "pi",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R2' D' R U' R' D R2' U' R2' D' R U2' R' D R2'",
+    "U2 R2 D' R U' R' D R2 U' R2 D' R U2 R' D R2",
+    "R' U2 R U R' U R2 y R U' R' U' R U2 R' U' F'",
+    "U' R' U L' U' R U2 L U' L' U' L U L' U' L",
+    "U L' U R' U' L U2 R U' R' U' R U R' U' R"
+   ]
+  },
+  {
+   "id": "pi-14",
+   "title": "ZBLL PI 14",
+   "group": "pi",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R2' D R' U R D' R2' U R2' D R' U2' R D' R2'",
+    "U' R' U2 R U R' U' F' R U R' U' R' F R U2 R",
+    "U2 R2 D R' U R D' R2 U R2 D R' U2 R D' R2",
+    "U r U R' U R U2 r2 F' r U' L' U L U L F' L' F",
+    "L2 D L' U L D' L2 U L2 D L' U2 L D' L2"
+   ]
+  },
+  {
+   "id": "pi-15",
+   "title": "ZBLL PI 15",
+   "group": "pi",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U2' R U R2' D' R U' R' D R2' U R' U R",
+    "U R' U2 R U R2 D' R U' R' D R2 U R' U R",
+    "U2 R2 D' R U2 R' D R' U R2 U R2 U2 R'",
+    "U' R U2 R2 U' R' D R' U' R D' R U2 R",
+    "U L U2 L2 U' L' D L' U' L D' L U2 L"
+   ]
+  },
+  {
+   "id": "pi-16",
+   "title": "ZBLL PI 16",
+   "group": "pi",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U2' R' U' R2' D R' U R D' R2' U' R U' R'",
+    "U' R U2 R' U' R2 D R' U R D' R2 U' R U' R'",
+    "U R' U2 R2 U R D' R U R' D R' U2 R'",
+    "U' L' U2 L2 U L D' L U L' D L' U2 L'",
+    "U2 R2 D R' U2 R D' R U' R2 U' R2 U2 R"
+   ]
+  },
+  {
+   "id": "pi-17",
+   "title": "ZBLL PI 17",
+   "group": "pi",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R2' D' R U2' R' D R2' U R' U R U R' U2' R U R' U R",
+    "U2 R' U' R U' R' U F' R U R' U' R' F R2 U' R' U R",
+    "U2 R' U' R U' R U R2 U R2 U L' U R' U' L",
+    "U' R' U' R F D R' U R U' R' U R D' R' U' R F'",
+    "R U2 R D R2 D2 R U' R' D2 R U' R D' R2"
+   ]
+  },
+  {
+   "id": "pi-18",
+   "title": "ZBLL PI 18",
+   "group": "pi",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' F' R U2' R U2' R' F R' U' R2' U' R' U R' U R",
+    "F R' F' R U2 R U2 R' U' R' F2 r U r' F R",
+    "U2 R U R' U R' U' R2 U' R2 U' L U' R U L'",
+    "U R' D' R U R' D R2 U R' U2 R U2 R' U R U2 R'",
+    "R' U2 R' D' R2 D2 R' U R D2 R' U R' D R2"
+   ]
+  },
+  {
+   "id": "pi-19",
+   "title": "ZBLL PI 19",
+   "group": "pi",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U R' U R U2' R' F R U' R' U' R U2' R' U' F'",
+    "U R U R' U R U2 R' F R U' R' U' R U2 R' U' F'",
+    "U2 R2 D' r U2 r' D R' U R2 U R2 U2 R'",
+    "U R U' L U L2 R' U2 L U L' U L U L U' L'",
+    "U' L U' R U R2 L' U2 R U R' U R U R U' R'"
+   ]
+  },
+  {
+   "id": "pi-20",
+   "title": "ZBLL PI 20",
+   "group": "pi",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "r' F' r U R U2' r' F2' r U' R' U R U2' R'",
+    "U' F R U' R' U' R U2 R' U' F' U R U R' U R U2 R'",
+    "U' R' U' R f U R U2 R' U2 R' U2 R2 U R' f'",
+    "R' U' R D' R U' R' U2 R U2 R U R U' R2 D",
+    "U R U R' U' R' U2 R2 D R' U R D' R2 U R2 U2 R'"
+   ]
+  },
+  {
+   "id": "pi-21",
+   "title": "ZBLL PI 21",
+   "group": "pi",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U R' U R U L' U R' U' L",
+    "R U R' U R U r' F R' F' r",
+    "U R' F R U R' U' R' F' R U' R U R' U R",
+    "R U R2 D' R U2 R' D R U' R U2 R'"
+   ]
+  },
+  {
+   "id": "pi-22",
+   "title": "ZBLL PI 22",
+   "group": "pi",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U R' U R U2' R D' R U' R' D R U R",
+    "U R' F R' F' R2 U' r' U r U' r' U' r",
+    "U R U' L' U R2 U' R L U2 R' U' R",
+    "U R U R' U R U2 R D' R U' R' D R U R",
+    "U l' U R' U' x' R2 U' r' U r U' r' U' r"
+   ]
+  },
+  {
+   "id": "pi-23",
+   "title": "ZBLL PI 23",
+   "group": "pi",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U' R U' R' U2' R' D R' U R D' R' U' R'",
+    "U' R U R2 F R F' r U' r' U r U r'",
+    "U' l U' R U R' l' U r U' r' U r U r'",
+    "U R U2 R' U' R U' R' U L' U R U' L U R'",
+    "U' R' U' R U' R' U2 R' D R' U R D' R' U' R'"
+   ]
+  },
+  {
+   "id": "pi-24",
+   "title": "ZBLL PI 24",
+   "group": "pi",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "L' U' L U' L' U' R U' L U R'",
+    "R' F' R U2 R U2 R' F U' R U' R'",
+    "R' U' R U' R' U' L U' R U L'",
+    "R' U' R2 D R' U2 R D' R' U R' U2 R",
+    "U2 L' U' L U' L' U' R U' L U R'"
+   ]
+  },
+  {
+   "id": "pi-25",
+   "title": "ZBLL PI 25",
+   "group": "pi",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U' R U' R' U R U' R2' D' R U R' D R U R",
+    "U' R' U' R U' R' U R U' R2 D' R U R' D R U R",
+    "U2 F U R' U' R F' U' R' U R U' R' U2 R",
+    "U' R' U R' F R2 U R' U' R U R' U' F' R U2 R' U R",
+    "U' R' U' R U' R' U R U2 R D R' U R D' R2 U2 R"
+   ]
+  },
+  {
+   "id": "pi-26",
+   "title": "ZBLL PI 26",
+   "group": "pi",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "F' R U R' U' R' F R U' R U' R' U' R U R' U R U R'",
+    "U' R2 F2 R2 U' R U R' U R2 F2 R' U2 R'",
+    "R U2 R2 U' R2 U' R' U2 R' F R U R' U' R' F' R2",
+    "U F' R U R' U' R' F R U' R U' R' U' R U R' U R U R'",
+    "R' U2 R U R U2 R' U2 R' F' R U2 R U2 R' F R' U R"
+   ]
+  },
+  {
+   "id": "pi-27",
+   "title": "ZBLL PI 27",
+   "group": "pi",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U2' R' U' R U R' U2' L' U R U' R' L",
+    "R U R D R' U R D' R2 U' R U R' U' R U' R'",
+    "R U2 R' U' R U R' U2 r' F R F' M'",
+    "R U2 R' U' R U R' U2 L' U R U' M' x'"
+   ]
+  },
+  {
+   "id": "pi-28",
+   "title": "ZBLL PI 28",
+   "group": "pi",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' F R U R' U' R' F' R2' U' R' U R U' R' U2' R",
+    "R' F R U R' U' R' F' R2 U' R' U R U' R' U2 R",
+    "U' R U R' U R2 F2 R' U2 R' U2 R2 F2 R2",
+    "U F' R U R' U R U' R' U' R' F R U' R U' R' U R U R'",
+    "U R' U' F R F2 R2 F R U F' R U' F"
+   ]
+  },
+  {
+   "id": "pi-29",
+   "title": "ZBLL PI 29",
+   "group": "pi",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U2' R' U2' R' F R2' U' R' U2' R U2' R' U' F'",
+    "U2 R U2 R' U2 R' F R2 U' R' U2 R U2 R' U' F'",
+    "U2 R' U' R' D' R U' D R' D' R U2 R' D R D' R' D R2",
+    "U2 R U2 R' U2 l' U R' z' R' U' R U' r'",
+    "U2 R U2 R' U2 R' F R2 l U' R' U R' D' x"
+   ]
+  },
+  {
+   "id": "pi-30",
+   "title": "ZBLL PI 30",
+   "group": "pi",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U R' U' R' F R2' U R' U' R U R' U' F'",
+    "R U R' U' R' F R2 U R' U' R U R' U' F'",
+    "R U R' U' l' U R2 x' U R' U' R U R' U' F'"
+   ]
+  },
+  {
+   "id": "pi-31",
+   "title": "ZBLL PI 31",
+   "group": "pi",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "x U R' U' R U2' L U L' U x' U' R U' R' U' R U' R'",
+    "U R U2 R' U' R U R' U' R' D' R U' R' D R2 U' R' U R U' R'",
+    "R U2 R' U R2 D R' U2 R D' R2 U' R U2 R' U' R U R'",
+    "U R' U2 R U' D' R2 D R2 U' R' D' R D R' U R2",
+    "U' R U R' U R2 F2 U R U R2 U' R' U' F2 R2"
+   ]
+  },
+  {
+   "id": "pi-32",
+   "title": "ZBLL PI 32",
+   "group": "pi",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "r' F' r U r U2' r' F2' U' R U R' U' R U' R'",
+    "r' F' r U r U2 r' F2 U' R U R' U' R U' R'",
+    "U' F U R U' R' S R' D' R U R' D R2 U' R' f'",
+    "U2 R U R' U R U R' U' R U2 R' U2 R' D' R U' R' D R",
+    "U' F' U' F R U R' F R' F' R2 U R' U' R U' R'"
+   ]
+  },
+  {
+   "id": "pi-33",
+   "title": "ZBLL PI 33",
+   "group": "pi",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "l U2' l' U2' R' U2' R B2' U R' U R",
+    "R U R' U R U2 R' U' R U' L' U R' U' L",
+    "R B2 R' U2 R' U2 R B2 U R' U R",
+    "U2 R U2 R' U2 R' F2 R F2 U L' U L",
+    "l U2 l' U2 R' U2 R B2 U R' U R"
+   ]
+  },
+  {
+   "id": "pi-34",
+   "title": "ZBLL PI 34",
+   "group": "pi",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R2' D' R U' R' D R U' R U R' U' R U R' U R",
+    "U' R' U2 R U R' U R2 U' r' F R' F' r",
+    "U' R' U2 R U R' U R2 U' L' U R' U' L",
+    "U2 R2 D' R U' R' D R U' R U R' U' R U R' U R",
+    "U' R2 B2 R2 U R U R B2 R2 U' R B2 R'"
+   ]
+  },
+  {
+   "id": "pi-35",
+   "title": "ZBLL PI 35",
+   "group": "pi",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' F2' R U' R2' F2' R U R U R2' F2' R2'",
+    "U R U R' U R U' R' U R U' R D R' U' R D' R2",
+    "U' L U' R' U L' U' R2 U R' U R U2 R'",
+    "U' R' F2 R U' R2 F2 R U R U R2 F2 R2",
+    "U R U' L' U R' U' L U2 R U R' U R U2 R'"
+   ]
+  },
+  {
+   "id": "pi-36",
+   "title": "ZBLL PI 36",
+   "group": "pi",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U R' U F2' R U2' R' U2' R' F2' R",
+    "U' R U R' U F2 R U2 R' U2 R' F2 R",
+    "U2 R U R' U R U' R' U R' D' R U2 R' D R2 U' R' U2 R U2 R'",
+    "U' R U R' F' R U' r' F R' F r U F",
+    "U R U' L' U R' U' L U R' U2 R U R' U R"
+   ]
+  },
+  {
+   "id": "pi-37",
+   "title": "ZBLL PI 37",
+   "group": "pi",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U2' R U R' U' R U R2' F R U R U' R' F' R",
+    "U2 R' U2 R U R' U' R U R2 F R U R U' R' F' R",
+    "L' R U2 R2 U' R2 U' R' U' L U R' U2 R",
+    "U R2 B2 R2 U R' U' R U' R2 B2 R U2 R",
+    "U F' U R' F U' R' F' R2 F2 R' F' U R"
+   ]
+  },
+  {
+   "id": "pi-38",
+   "title": "ZBLL PI 38",
+   "group": "pi",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U R' U R U' R' U R2' D R' U' R D' R' U' R'",
+    "U R U R' U R U' R' U R2 D R' U' R D' R' U' R'",
+    "U L' R U R' U' L U2 R U' R' U R U2 R'",
+    "U M F R' F' r U2 R U' R' U R U2 R'",
+    "F' U' L U L' F U L U' L' U L U2 L'"
+   ]
+  },
+  {
+   "id": "pi-39",
+   "title": "ZBLL PI 39",
+   "group": "pi",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U2' R' U L U' R' U' R2' U' R2' U2' R L'",
+    "R U' R' U' R U' R' U R U R' U R' F' R U R U' R' F",
+    "U R2 F R U R U' R' F' R U2 R U R2 U R2 U2 R'",
+    "U' R U2 R' U L U' R' U' R2 U' R2 U2 R L'",
+    "U' R U2 R F2 R2 U' R U' R' U R2 F2 R2"
+   ]
+  },
+  {
+   "id": "pi-40",
+   "title": "ZBLL PI 40",
+   "group": "pi",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U' R' D' R U' R' D R2' U R' U' R U R' U R",
+    "R' U' R' D' R U' R' D R2 U R' U' R U R' U R",
+    "R' U2 R U R' U' R U2 L U' R' U R L'",
+    "R' U2 R U R' U' R U F R' U R U' F'",
+    "U2 L' U2 L U L' U' L U2 R U' L' U M' x'"
+   ]
+  },
+  {
+   "id": "pi-41",
+   "title": "ZBLL PI 41",
+   "group": "pi",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "F U R U' R' U R U' R2' F' R U R U' R'",
+    "U F U R U' R' U R U' R2 F' R U R U' R'",
+    "U' R U' R U2 R U2 R2 U R' F2 R' U R' U' R2 F2",
+    "R U R' U R' F R2 U' R' U' R U R' F' U R U' R'",
+    "U2 L' U' L U L F' L2 U' L U L' U' L U F"
+   ]
+  },
+  {
+   "id": "pi-42",
+   "title": "ZBLL PI 42",
+   "group": "pi",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "L U' R U R' L' U2' R U2' R' U R U2' R'",
+    "R U' L' U R' U' L U' R U' L' U R' U' L",
+    "U F U R U2 R' U2 R U R2 F' R U2 R U2 R'",
+    "L U' R U R' L' U2 R U2 R' U R U2 R'",
+    "L' U2 R U' L U' R' U' R U2 L' U M' x'"
+   ]
+  },
+  {
+   "id": "pi-43",
+   "title": "ZBLL PI 43",
+   "group": "pi",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R2' F2' U R U R2' U' R' U' F2' R2' U' R U' R'",
+    "F U R U' R2 F' R2 U R' F' U' F U2 R U' R'",
+    "U R U R' U' R U R2 D' R U R' D R U R U' R' U R U2 R'",
+    "F U' R2 U R U' R' U R2 U2 R' U' R' U R U' R F'",
+    "U R U R' U R U2 R' U' R U R' U R2 D R' U2 R D' R2"
+   ]
+  },
+  {
+   "id": "pi-44",
+   "title": "ZBLL PI 44",
+   "group": "pi",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U R' U R U' R' U F2' r U2' r' U' r' F r",
+    "U' R U R' U R U' R2 F R F' R U' R' F' U F",
+    "f R U R2 D' R U' R' D R S' R U R' U' F'",
+    "U' F' U' L' U L S' L D L' U' L D' L2 U L f",
+    "U2 R' D' R U R' D R U2 R U2 R' U R U' R' U' R U' R'"
+   ]
+  },
+  {
+   "id": "pi-45",
+   "title": "ZBLL PI 45",
+   "group": "pi",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U' R U' B2' R' U2' R U2' l U2' l'",
+    "U R' U' R U' B2 R' U2 R U2 l U2 l'",
+    "U r' F R F' r U R' U R U2 R' U' R U' R'",
+    "U R' F R F' r U R' U R U2 r' U' R U' R'",
+    "U' L' U' L U' F2 L' U2 L U2 L F2 L'"
+   ]
+  },
+  {
+   "id": "pi-46",
+   "title": "ZBLL PI 46",
+   "group": "pi",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U' R U' R' U R U' R' U R' D' R U R' D R2'",
+    "U' R' U' R U' R' U R U' R' U R' D' R U R' D R2",
+    "U L' U R U' L U R2 U' R U' R' U2 R",
+    "U R B2 R' U R2 B2 R' U' R' U' R2 B2 R2"
+   ]
+  },
+  {
+   "id": "pi-47",
+   "title": "ZBLL PI 47",
+   "group": "pi",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R2' D R' U R D' R' U R' U' R U R' U' R U' R'",
+    "U2 R2 D R' U R D' R' U R' U' R U R' U' R U' R'",
+    "U R U2 R' U' R U' R2 U r f' U f r'",
+    "U' L U2 L' U' L U' L2 U l F' L F l'",
+    "U R U2 R' U' R U' R' U2 r' F R F' r U R'"
+   ]
+  },
+  {
+   "id": "pi-48",
+   "title": "ZBLL PI 48",
+   "group": "pi",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' F2' R U2' R U2' R' F2' U' R U' R'",
+    "R' U' R U' R' U2 R U' L' U R U' L U R'",
+    "R' F2 R U2 R U2 R' F2 U' R U' R'",
+    "U2 L' U' L U' L' U2 L U L' U R U' L U R'"
+   ]
+  },
+  {
+   "id": "pi-49",
+   "title": "ZBLL PI 49",
+   "group": "pi",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U2' R2' U R U R2' D' R U' R' D U' R'",
+    "U' r U R' U R' F R F' R U' R' U R U2 r'",
+    "R F' U' R2 F U' F' U R2 U F R'",
+    "U' R' U' R U R' U' R2 D R' U R D' R' U R' U2 R",
+    "U2 F R U R' U' R U R2 U' F' U R U2 R U2 R'"
+   ]
+  },
+  {
+   "id": "pi-50",
+   "title": "ZBLL PI 50",
+   "group": "pi",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U2' R' U' F' R U2' R' U' R U' R' F R U' R'",
+    "U R U2 R' U' F' R U2 R' U' R U' R' F R U' R'",
+    "U2 S' R' U' R S U' R' U F' U F R",
+    "r U R' U R U' R' U x' R F' R U' R' U F' L'",
+    "U R U2 R2 U' R2 U' M' x' U' R' U L' U2 R"
+   ]
+  },
+  {
+   "id": "pi-51",
+   "title": "ZBLL PI 51",
+   "group": "pi",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "F R2' U' R U' R U' R' U2' R' U R2' F'",
+    "R2 D R' U2 R D' R2 U' R U R D R' U2 R D' R2",
+    "R F U' R2 U' R U' R' U2 R2 U F' R'",
+    "F R2 U' R U' R U' R' U2 R' U R2 F'",
+    "U2 R2 U R' U2 R' U' R U R D R' U R D' R' U R U' R2"
+   ]
+  },
+  {
+   "id": "pi-52",
+   "title": "ZBLL PI 52",
+   "group": "pi",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U2' R' U R' D' R U R' D R2' U' R' U R U' R'",
+    "U2 R U2 R' U R' D' R U R' D R2 U' R' U R U' R'",
+    "U2 R' U R U F U R' U' R F' U' R' U' R",
+    "U L' U2 L U2 L U F' U' L2 U L U' L' U L F",
+    "U' F' R U F2 U R' U' R F2 U' R' F"
+   ]
+  },
+  {
+   "id": "pi-53",
+   "title": "ZBLL PI 53",
+   "group": "pi",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "F R U' R' U2' R' U2' R2' U R2' U R U' F'",
+    "F U R' U' R2 U' R2 U2 R U2 R U R' F'",
+    "U2 R U' R2 D' R U2 R' D U2 R2 U R2 U R",
+    "F U R' U' R2 U' R2 U2 R F' L' U L",
+    "U' R' U' R' F R F' R U' R' U2 R S R' F' R S' R' F R U' M' U2 M"
+   ]
+  },
+  {
+   "id": "pi-54",
+   "title": "ZBLL PI 54",
+   "group": "pi",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R2' D' R U2' R' D R U2' R' D' R U' R' D R U R",
+    "R U2 R2 F R F' R' F R F' R' F R F' R U2 R'",
+    "U R' U' R' D' R U R' D R U2 R' D' R U2 R' D R2",
+    "U R2 D' R U2 R' D R U2 R' D' R U' R' D R U R",
+    "U' R' F2 D R U2 R' D' R2 U2 R' F2 R U2 R'"
+   ]
+  },
+  {
+   "id": "pi-55",
+   "title": "ZBLL PI 55",
+   "group": "pi",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U R' U R U R' U' R U R D R' U R D' R2'",
+    "R2 D R' U' R D' R' U' R' U R U' R' U' R U' R'",
+    "R U R' U L' U2 R U2 R' U2 L U' R U' R'",
+    "U2 R U R' U R U R' U' R U R D R' U R D' R2",
+    "U2 L2 D L' U' L D' L' U' L' U L U' L' U' L U' L'"
+   ]
+  },
+  {
+   "id": "pi-56",
+   "title": "ZBLL PI 56",
+   "group": "pi",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U' R U' R' U' R U R' U' R' D' R U' R' D R2'",
+    "R2 D' R U R' D R U R U' R' U R U R' U R",
+    "R' U' R U2 F U' R' U2 R U F' U2 R' U R",
+    "L U L' U R' U L U R U R' U M x",
+    "U2 R' U' R U' R' U' R U R' U' R' D' R U' R' D R2"
+   ]
+  },
+  {
+   "id": "pi-57",
+   "title": "ZBLL PI 57",
+   "group": "pi",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U R' U' R U R2' D' R U' R' D R U' R U2' R'",
+    "U R U R' U' R U R2 D' R U' R' D R U' R U2 R'",
+    "R' U R U F R' U R U' F' U' R' U' R",
+    "F' L' U' L U L' U' L2 U F U' L' U2 L' U2 L",
+    "U' R U2 R2 U' R' U' R2 D R' U R U D' R"
+   ]
+  },
+  {
+   "id": "pi-58",
+   "title": "ZBLL PI 58",
+   "group": "pi",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "F R2' U' R U2' R U R' U R' U R2' F'",
+    "U2 R F U' R2 U2 R U R' U R2 U F' R'",
+    "U2 R2 D R' U2 R D' R' U' R' U R2 D R' U2 R D' R2",
+    "S' R U R' S R U' R2 F' U' F U' R U R' U R",
+    "R2 D' R U2 R' D R2 U R' U' R' D' R U2 R' D R2"
+   ]
+  },
+  {
+   "id": "pi-59",
+   "title": "ZBLL PI 59",
+   "group": "pi",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U2' R U' R D R' U' R D' R2' U R U' R' U R",
+    "U R U2 R' U2 R' U' F U R2 U' R' U R U' R' F'",
+    "R U D' R U R' D R2 U' R' U' R2 U2 R",
+    "U2 R' U2 R U' R D R' U' R D' R2 U R U' R' U R",
+    "U2 R F' U' R2 U' F U F' R2 U F R'"
+   ]
+  },
+  {
+   "id": "pi-60",
+   "title": "ZBLL PI 60",
+   "group": "pi",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U R' F' R U R' U R U2' R' F U R U2' R'",
+    "U' R U R' F' R U R' U R U2 R' F U R U2 R'",
+    "R' F' U' F U' R U S' R' U R S",
+    "r' U' R U' R' U R U' R' U R' F R F' U r",
+    "U2 S' R U R' S U R U' B U' B' R'"
+   ]
+  },
+  {
+   "id": "pi-61",
+   "title": "ZBLL PI 61",
+   "group": "pi",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U2' R2' U R2' U R2' U2' R'",
+    "R' U2 R2 U R2 U R2 U2 R'",
+    "U2 L' U2 L2 U L2 U L2 U2 L'"
+   ]
+  },
+  {
+   "id": "pi-62",
+   "title": "ZBLL PI 62",
+   "group": "pi",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U' R U' R' U2' R2' U2' R' U' R U' R'",
+    "U R U2 R' U' R U' R2 U' R U' R' U2 R",
+    "S' r U' r2 U r2 U r2 U' r S",
+    "U' R' U' R U' R' U2 R2 U2 R' U' R U' R'",
+    "R' U2 R U R' U R U2 R U R' U R U2 R'"
+   ]
+  },
+  {
+   "id": "pi-63",
+   "title": "ZBLL PI 63",
+   "group": "pi",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U' R' U2' R U R' U2' R U R' U2' R U2' R'",
+    "U2 R' U R U' R2 U2 R U R' U R2 U' R' U R",
+    "U' r U2 R2 F R F' R' F R F' R U2 r'",
+    "R' U2 R2 U R2 U' R2 U2 R' S R2 S'",
+    "U2 R U' R' U2 R U R' U2 R U R' U2 R U2 R'"
+   ]
+  },
+  {
+   "id": "pi-64",
+   "title": "ZBLL PI 64",
+   "group": "pi",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U R U2' R' U' R U2' R' U' R U2' R' U2' R",
+    "U2 R U' R' U R2 U2 R' U' R U' R2 U R U' R'",
+    "R U2 R2 U' R2 U R2 U2 R S R2 S'",
+    "U2 R2 U2 R U R U' R' U R' U R2 U' R' U R",
+    "U2 R' U R U2 R' U' R U2 R' U' R U2 R' U2 R"
+   ]
+  },
+  {
+   "id": "pi-65",
+   "title": "ZBLL PI 65",
+   "group": "pi",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U2' R' U2' R U' R' U2' R U' R' U2' R U R'",
+    "U' R U2 R' U2 R U' R' U2 R U' R' U2 R U R'",
+    "U2 R U R' U' R2 U R' U R' U' R U R U2 R2",
+    "U R U2 L' U R' U' R U R' U' R L U2 R'",
+    "S R2 S' R U2 R2 U R2 U' R2 U2 R"
+   ]
+  },
+  {
+   "id": "pi-66",
+   "title": "ZBLL PI 66",
+   "group": "pi",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U2' R U2' R' U R U2' R' U R U2' R' U' R",
+    "U R' U2 R U2 R' U R U2 R' U R U2 R' U' R",
+    "U2 R U R' U' R2 U R' U R U2 R2 U' R U R'",
+    "U2 S' U2 S R U2 R2 U' R2 U R2 U2 R'",
+    "U L' U2 R U' L U L' U' L U L' R' U2 L"
+   ]
+  },
+  {
+   "id": "pi-67",
+   "title": "ZBLL PI 67",
+   "group": "pi",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U2' R U R' U R2' U R' U R U2' R'",
+    "U' R' U2 R U R' U R2 U R' U R U2 R'",
+    "S' r' U r2 U' r2 U' r2 U r' S",
+    "U R U R' U R U2 R2 U2 R U R' U R",
+    "R U2 R' U' R U' R' U2 R' U' R U' R' U2 R"
+   ]
+  },
+  {
+   "id": "pi-68",
+   "title": "ZBLL PI 68",
+   "group": "pi",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U2' R2' U' R2' U' R2' U2' R",
+    "R U2 R2 U' R2 U' R2 U2 R"
+   ]
+  },
+  {
+   "id": "pi-69",
+   "title": "ZBLL PI 69",
+   "group": "pi",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U2' R2' U R' U R U2' R' U' R' U R",
+    "R U R' U R U2 R' U' R U R' U R U2 R'",
+    "R' U' R U R U2 R' U' R U' R2 U2 R",
+    "F' U' L' U L S' U' L' U L f"
+   ]
+  },
+  {
+   "id": "pi-70",
+   "title": "ZBLL PI 70",
+   "group": "pi",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U2' R2' U' R U' R' U2' R U R U' R'",
+    "R' U' R U' R' U2 R U R' U' R U' R' U2 R",
+    "R U R' U' R' U2 R U R' U R2 U2 R'",
+    "U2 F U R U' R' S U R U' R' f'",
+    "R U2 R2 U' R U' R' U2 R U R U' R'"
+   ]
+  },
+  {
+   "id": "pi-71",
+   "title": "ZBLL PI 71",
+   "group": "pi",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U2' R' U' R U' R' U' R U2' R' U' R U' R'",
+    "U R U R' U R U2 R' U R U R' U R U2 R'",
+    "R' U2 R U R' U R U R' U2 R U R' U R",
+    "U' R' U' R U' R' U2 R U' R' U' R U' R' U2 R",
+    "U R2 D' R U' R' D R U R' D' R U2 R' D R U2 R"
+   ]
+  },
+  {
+   "id": "pi-72",
+   "title": "ZBLL PI 72",
+   "group": "pi",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U2' R' U' R U R2' U2' R2' U R2' U R2' U' R'",
+    "F R U R' U' R U R' U' F' R U R' U' M' U R U' r'",
+    "R U R2 U' R2 U' R2 U2 R2 U' R' U R U2 R'",
+    "R U R' U' R' U' R U R U R' U' R' U R U' R U' R'",
+    "U' R' U2 R U R' U' R2 U2 R2 U' R2 U' R2 U R"
+   ]
+  },
+  {
+   "id": "h-1",
+   "title": "ZBLL H 1",
+   "group": "h",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U R' U R U2' R2' F' r U R U' r' F",
+    "U' R U R' U R U2 R2 F' r U R U' r' F",
+    "U' R U R' U R U2 R2 U' R' F R U R U' R' F' R",
+    "U F U R U2 R' U R U R' F' R U R' U R U2 R'",
+    "U2 R U2 R' U' R U' R' U r U R' U' r' F R F'"
+   ]
+  },
+  {
+   "id": "h-2",
+   "title": "ZBLL H 2",
+   "group": "h",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U R D R' U' R D' R2' U R U2' R' U' R U' R'",
+    "U' r' F' r U' r' F2 r2 U R' U' r' F R F'",
+    "U R' U' R U' R' U2 R U' R U R D R' U' R D' R2",
+    "R U2 R' U L' U2 R U R' U' R U' R' L",
+    "U' L' U' L U' L' U2 L r U R' U' r' F R F'"
+   ]
+  },
+  {
+   "id": "h-3",
+   "title": "ZBLL H 3",
+   "group": "h",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U' R' D' R U R' D R' U R' U R U2' R'",
+    "F R U' R' U R U R2 F' R U2 R U' R' U R U2 R'",
+    "U2 R' U' R' D' R U R' D R' U R' U R U2 R'",
+    "S R U R U' R' F U R' U' R U R' U' f'"
+   ]
+  },
+  {
+   "id": "h-4",
+   "title": "ZBLL H 4",
+   "group": "h",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U' F U' R2' U R2' U F' R2' U2' R'",
+    "U2 R U R D R' U' R D' R U' R U' R' U2 R",
+    "U' R' U' F U' R2 U R2 U F' R2 U2 R'",
+    "U' R' D R2 U2 R2 D' R U R' D R2 U R2 D' R"
+   ]
+  },
+  {
+   "id": "h-5",
+   "title": "ZBLL H 5",
+   "group": "h",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R2' F2' r U r' F R2' U2' B' R B R'",
+    "F R U R' U' R' F' R U2 R' U' R2 U' R2 U2 R",
+    "U R' U2 R' D' R U R' D F' R U R U' R' F R",
+    "U R2 F2 r U r' F R2 U2 x' U' R U l'",
+    "U' R U L' R' U2 R U2 R' U2 L U' R U2 R'"
+   ]
+  },
+  {
+   "id": "h-6",
+   "title": "ZBLL H 6",
+   "group": "h",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U2' R' U F2' R U2' R' U2' R' F2' R2' U R'",
+    "F R' F' R U2 R U2 R' U' r U R' U R U2 r'",
+    "R U R' U R' F R F' R' U' F' U F R2 U' R'",
+    "U R U R2 F' R U R U' R' F U R U' R' U R U2 R'",
+    "U R U R2 D' R U R' D R2 U2 R' U R U R' U R U2 R'"
+   ]
+  },
+  {
+   "id": "h-7",
+   "title": "ZBLL H 7",
+   "group": "h",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U2' R2' U' R U' R' U2' F R U R U' R' F'",
+    "R2 F R U R U' R' F' R U' R' U' R U R' U R",
+    "U R U2 R2 U' R U' R' U2 F R U R U' R' F'",
+    "U' R U R' U R U2 R' F U R U2 R' U R U R' F'",
+    "R U2 R2 U' R' D R' U' R D2 L F2 L' D R2"
+   ]
+  },
+  {
+   "id": "h-8",
+   "title": "ZBLL H 8",
+   "group": "h",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "F U R U' R' U R U2' R' U' R U R' F'",
+    "U F U R U' R' U R U2 R' U' R U R' F'",
+    "R' U R U R' U R U' R2 D' R U' R' D R U' R",
+    "R U y R U' R' U R U2 R' U' R U R' F'",
+    "U R' U2 R2 F' R2 F R2 U2 R' U2 F' R F U2 R2"
+   ]
+  },
+  {
+   "id": "h-9",
+   "title": "ZBLL H 9",
+   "group": "h",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U' F R' F' R U' R U R' F U R U' R' F' R",
+    "U' R F U R2 U2 R2 U R2 U R2 F' R'",
+    "U R2 D' R U' R' D R U R' D' R U R' D R U R U' R' U' R",
+    "U2 R' U R U' D' R U' R' U2 R U' R' D R' U' R",
+    "U L U L2 R U2 L2 U L2 U L2 U R' U' L'"
+   ]
+  },
+  {
+   "id": "h-10",
+   "title": "ZBLL H 10",
+   "group": "h",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U' F' R U R' U' R' F R2' U2' R' U2' R",
+    "R' U' F' R U R' U' R' F R2 U2 R' U2 R",
+    "R' U' R U' L U2 R' U' L' U2 L R U2 L'",
+    "U' B' R2 U R2 U' R2 U' S R2 F z'"
+   ]
+  },
+  {
+   "id": "h-11",
+   "title": "ZBLL H 11",
+   "group": "h",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U R' U R U' R' U' R' F' R U2' R U2' R' F",
+    "U' R U R' U R U' R' U' R' F' R U2 R U2 R' F",
+    "U F R2 U' R2 U R2 U S R2 f'",
+    "R U R' U L' U2 R U R' U2 L R U2 R'",
+    "U F R2 U' R2 U R2 U F' B U2 B'"
+   ]
+  },
+  {
+   "id": "h-12",
+   "title": "ZBLL H 12",
+   "group": "h",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "F U' R U' R' U R U R' U2' R U2' R' U F'",
+    "U' F U' R U' R' U R U R' U2 R U2 R' U F'",
+    "U R' B' U' R2 U2 R2 U' R2 U' R2 B R",
+    "U R' F' R U R U' R' F U R2 U R2 U R U' R U' R2",
+    "R U' L U' R' U L' U' R' U' R2 U' R2 U2 R"
+   ]
+  },
+  {
+   "id": "h-13",
+   "title": "ZBLL H 13",
+   "group": "h",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R2' D R' U2' R D' R2' U' R2' D R' U' R D' R2'",
+    "U' R2 D R' U2 R D' R2 U' R2 D R' U' R D' R2",
+    "U' R2 U R2 B' U' R2 U R2 B U R2 U' R2",
+    "R' U2 R2 U R2 U R2 U' R' U' R' F R2 U' R' U' R U R' F'",
+    "L U2 R' U L' U L U' L' U' L U' R U2 L'"
+   ]
+  },
+  {
+   "id": "h-14",
+   "title": "ZBLL H 14",
+   "group": "h",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U R' U R2' D R' U' R D' R2' U R U2' R'",
+    "R U R' U R2 D R' U' R D' R2 U R U2 R'",
+    "R U2 R D' R U' R' D R' U' R2 U2 R",
+    "U2 L U L' U L2 D L' U' L D' L2 U L U2 L'"
+   ]
+  },
+  {
+   "id": "h-15",
+   "title": "ZBLL H 15",
+   "group": "h",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R2' D' R U2' R' D R2' U R2' D' R U R' D R2'",
+    "U R2 D' R U2 R' D R2 U R2 D' R U R' D R2",
+    "U R2 U' R2 F U R2 U' R2 F' U' R2 U R2",
+    "U2 R' U R U' R' U R U R' U2 L' U R U' L",
+    "L' U L U' L' U L U L' U2 R' U L U' R"
+   ]
+  },
+  {
+   "id": "h-16",
+   "title": "ZBLL H 16",
+   "group": "h",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U2' R' D R' U R D' R U R2' U2' R'",
+    "R' U' R U' R2 D' R U R' D R2 U' R' U2 R",
+    "R' U2 R' D R' U R D' R U R2 U2 R'",
+    "U2 L' U2 L' D L' U L D' L U L2 U2 L'"
+   ]
+  },
+  {
+   "id": "h-17",
+   "title": "ZBLL H 17",
+   "group": "h",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "L U' R' U L' U R2' U R2' U R U' R U' R'",
+    "U R U2 R' U' R U2 R' U2 R U' R2 D' R U' R' D R",
+    "U' R' U' F' R U2 R' U' R U' R' F U R U R' U2 R",
+    "R' U2 R2 U R2 U R U' R U2 L' U R' U' L",
+    "U R' U' R U' R U R2 U R F' R U2 R' U2 R' F R"
+   ]
+  },
+  {
+   "id": "h-18",
+   "title": "ZBLL H 18",
+   "group": "h",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "L' U R U' L U' R2' U' R2' U' R' U R' U R",
+    "R' U' R U R2 F' R U R U' R' F U' R U R' U R",
+    "R' U' R U' R' U2 R U' R' U' R U' R2 D' R U2 R' D R2",
+    "R U2 R2 U' R2 U' R' U R' U2 L U' R U L'",
+    "U' R' U2 R U R' U2 R U2 R' U R2 D R' U R D' R'"
+   ]
+  },
+  {
+   "id": "h-19",
+   "title": "ZBLL H 19",
+   "group": "h",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R2' U R' U' R' U2' R' U2' R U R' D R' U R D'",
+    "U2 R U2 R' U' R U' R' U' F U R U2 R' U R U R' F'",
+    "U2 R U2 R' U' R U r' F2 r U2 R' U' r' F r",
+    "L' U2 L U L' U' R U2 R' U2 L U R U' R'",
+    "R2 U R' U' R' U2 R' U2 R U R' D R' U R D'"
+   ]
+  },
+  {
+   "id": "h-20",
+   "title": "ZBLL H 20",
+   "group": "h",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "F U R U2' R' U R U R' F' R U2' R' U' R U' R'",
+    "U' F U R U2 R' U R U R' F' R U2 R' U' R U' R'",
+    "U' R2 D R' U R D' R2 U R U2 R2 U' R U' R' U2 R",
+    "U R U2 R2 U' R2 U' R D' r U2 r' D R2",
+    "U R' U' R U' R' U2 R2 U R' U' R' F' R U2 R U2 R' F"
+   ]
+  },
+  {
+   "id": "h-21",
+   "title": "ZBLL H 21",
+   "group": "h",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "L U' R' U L' U R U R' U R",
+    "U' R U R' U F' R U2 R' U2 R' F R",
+    "R U' L' U R' U L U L' U L",
+    "l F' r' x F l' U L U L' U L",
+    "R U' r' F R' F r U r' F r"
+   ]
+  },
+  {
+   "id": "h-22",
+   "title": "ZBLL H 22",
+   "group": "h",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "L' U R U' L U' R' U' R U' R'",
+    "U2 L' U R U' L U' R' U' R U' R'",
+    "U' R U2 R' U R' D' R U2 R' D R2 U' R'",
+    "U R' U' R U' R' U R' F R U R U' R' F' R",
+    "R' U L U' R U' L' U' L U' L'"
+   ]
+  },
+  {
+   "id": "h-23",
+   "title": "ZBLL H 23",
+   "group": "h",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "r' U r U r' U' r U R2' F R F' R",
+    "r' U r U r' U' r U R2 F R F' R",
+    "r' U r U r' U' r U l' R' U R U' R",
+    "R' U' R' D' R U R' D R' U2 R' U' R U' R'",
+    "U2 L' U R U' L U R' U' R' U' R U' R' U2 R"
+   ]
+  },
+  {
+   "id": "h-24",
+   "title": "ZBLL H 24",
+   "group": "h",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "r U' r' U' r U r' U' l R U' R' U l'",
+    "r U' r' U' r U r' U' R2 B' R' B R'",
+    "r U' r' U' r U r' F R' F' R2 U' R'",
+    "R U R D R' U' R D' R U2 R U R' U R"
+   ]
+  },
+  {
+   "id": "h-25",
+   "title": "ZBLL H 25",
+   "group": "h",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "F R' U R U2' R2' U' R U2' R' U' R2' U F'",
+    "U' R U R' U y' R' U R U' R2 F R F' R",
+    "F R' U R U2 R2 U' R U2 R' U' R2 U F'",
+    "U2 f R f' U R' U R U' R2 F R F' R",
+    "U' F U F' U2 L2 U' L2 U' L2 U2 L2 F U' F'"
+   ]
+  },
+  {
+   "id": "h-26",
+   "title": "ZBLL H 26",
+   "group": "h",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U R' L' U2' R U R' U2' L R U2' R' U' R U' R'",
+    "R' U' F' U F R U' F U R U' R' U R U' R' F'",
+    "U' R' U' R U' R' U2 R U R' U' R U R' F' R U R' U' R' F R2",
+    "U R U' R2 F2 U' R2 U' R2 U F2 U R2 U R'",
+    "U R' U2 R F' r' F r U F U' R' U2 F R F'"
+   ]
+  },
+  {
+   "id": "h-27",
+   "title": "ZBLL H 27",
+   "group": "h",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "F U R U' R' U R U' R' U R U' R' F'",
+    "U F R U R' U' R U R' U' R U R' U' F'",
+    "U F U R U' R' U R U' R' U R U' R' F'",
+    "U f U R U' R' U R U' R' U R U' R' f'",
+    "U f R U R' U' R U R' U' R U R' U' f'"
+   ]
+  },
+  {
+   "id": "h-28",
+   "title": "ZBLL H 28",
+   "group": "h",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "x' U' R U' R' U R' F2' R U' R U R' U x",
+    "x' U' R U' R' U R' F2 R U' R U R' U x",
+    "R U' L' U R' U' L R U' L' U R' U' L",
+    "F R' F R F' R U2 R' F R' F' R F'",
+    "R U' r' F R' F' r R U' r' F R' F' r"
+   ]
+  },
+  {
+   "id": "h-29",
+   "title": "ZBLL H 29",
+   "group": "h",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U' R U' L U' R' U L' U2' R2' U2' R' U' R U' R'",
+    "R' U2 R U R' U R U R' U' R U R' F' R U R' U' R' F R2",
+    "R' U2 R U R' U R U' r U2 R2 F R F' R U2 r'",
+    "L' U L U' L' U' L U R' U' R U L' U' L U2 R' U' R",
+    "R U R' U R U2 R2 U2 L U' R U L' U R' U R"
+   ]
+  },
+  {
+   "id": "h-30",
+   "title": "ZBLL H 30",
+   "group": "h",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U R' U L' U R U' L U2' R2' U2' R U R' U R",
+    "R' U' R U' R' U2 R2 U2 L' U R' U' L U' R U' R'",
+    "R U' R' U R U R' U' L U L' U' R U R' U2 L U L'",
+    "R' F2 r2 U' r' F r' F2 R2 U R' U R U2 R'",
+    "R U2 R' U' R U' R' U' R U R' L' U2 R U R' U2 L"
+   ]
+  },
+  {
+   "id": "h-31",
+   "title": "ZBLL H 31",
+   "group": "h",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "L U2' R' U R U2' L' R' U R U' R' U2' R U R' U R",
+    "U R U' R2 U' F2 U' R2 U R2 U F2 R2 U R'",
+    "U r U2 R2 F R F' R U2 r' L' U2 L U L' U L",
+    "U' F R U R' U' R U R' U' F' U R' F' U' F U R",
+    "U r U2 R2 F R F' R U2 r' U2 R' U2 R U R' U R"
+   ]
+  },
+  {
+   "id": "h-32",
+   "title": "ZBLL H 32",
+   "group": "h",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' F R' F' R2' U R' U' R y U' R U' R'",
+    "F U' R2 U R U2 R' U R2 U2 R' U' R F'",
+    "U' R' U' R y U' R U' R' U R l U' R' U l'",
+    "F' U' F U' R U' R' U R l U' R' U l'",
+    "U2 R' F R' F' R2 U R' U' R U' f R' f'"
+   ]
+  },
+  {
+   "id": "h-33",
+   "title": "ZBLL H 33",
+   "group": "h",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U2' R' U' R U R' U' R U' R'",
+    "U' R U2 R' U' R U R' U' R U' R'"
+   ]
+  },
+  {
+   "id": "h-34",
+   "title": "ZBLL H 34",
+   "group": "h",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U2' R U R' U' R U R' U R",
+    "U' R' U2 R U R' U' R U R' U R",
+    "U L' U2 L U L' U' L U L' U L"
+   ]
+  },
+  {
+   "id": "h-35",
+   "title": "ZBLL H 35",
+   "group": "h",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U' R U' R' U R U' R' U2' R",
+    "R' U' R U' R' U R U' R' U2 R",
+    "U2 L' U' L U' L' U L U' L' U2 L"
+   ]
+  },
+  {
+   "id": "h-36",
+   "title": "ZBLL H 36",
+   "group": "h",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U R' U R U' R' U R U2' R'",
+    "R U R' U R U' R' U R U2 R'"
+   ]
+  },
+  {
+   "id": "h-37",
+   "title": "ZBLL H 37",
+   "group": "h",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U2' R' U' R U' R' U' R' U' R U' R' U2' R",
+    "U R U2 R' U' R U' R' U' R' U' R U' R' U2 R",
+    "U R U2 R' U' R U' R' U r' F' r U' r' F2 r",
+    "R L F2 L' R U2 R2 F U2 y' R' U2 R' U2 R' U2 R"
+   ]
+  },
+  {
+   "id": "h-38",
+   "title": "ZBLL H 38",
+   "group": "h",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U2' R U R' U R U R U R' U R U2' R'",
+    "U' R' U2 R U R' U R U R U R' U R U2 R'",
+    "U' R U2 R2 U2 R' U2 R U2 R' U2 R2 U2 R",
+    "R U R2 U' R2 U R2 U2 R2 U2 R' U R' U R",
+    "U R' U R U R' U R U R U R' U R' U' R2 U' R'"
+   ]
+  },
+  {
+   "id": "h-39",
+   "title": "ZBLL H 39",
+   "group": "h",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U' R U' R' U2' R U R U2' R' U' R U' R'",
+    "R U R' U R U2 R' U' R' U2 R U R' U R",
+    "U2 R' U' R U' R' U2 R U R U2 R' U' R U' R'",
+    "R' U' R U' R' U2 R U R U2 R' U' R U' R'",
+    "R' U' R' r2 U' R' U R' r2 U' r' U2 r"
+   ]
+  },
+  {
+   "id": "h-40",
+   "title": "ZBLL H 40",
+   "group": "h",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U' R U' R U R2' U R U' R U R' U' R U R' U' R U' R'",
+    "R U R' U R U' R' U R U' R' U R' U' R2 U' R' U R' U R",
+    "F U R' F R F' R U' R' U R' F R F' R U' R' F'",
+    "R U R' U R U' R' U R2 U R U R U' R' U' R' U R'",
+    "R' F R U R' F R U' R' F' R U' R' F R U R' F R U' R' F' R"
+   ]
+  },
+  {
+   "id": "s-1",
+   "title": "ZBLL S 1",
+   "group": "s",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "L' R U' L U R' U2' L' U2' L",
+    "U' F U R' U' R F' U' R' U2 R",
+    "U2 L' R U' L U R' U2 L' U2 L",
+    "x' M' U' R U L' U2 R' U2 R",
+    "U2 x M U' L U R' U2 L' U2 L"
+   ]
+  },
+  {
+   "id": "s-2",
+   "title": "ZBLL S 2",
+   "group": "s",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U2' R' U' R2' D R' U R D' R' U2' R'",
+    "R U R' F' R U R' U' R' F R2 U R' U' R U' R'",
+    "U' R U2 R' U' R2 D R' U R D' R' U2 R'",
+    "L R U2 R' U' R U2 L' U' R' U' R U' R'",
+    "R' U' R U' R' U2 R' F2 R U2 R U2 R' F R U R' U' R' F R2"
+   ]
+  },
+  {
+   "id": "s-3",
+   "title": "ZBLL S 3",
+   "group": "s",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R D R' U' R D' R2' U' R U2' R' U' R",
+    "R' U' F' R U R' U' R' F R2 U' R' U R",
+    "U R U R D R' U R D' R2 U' R U' R'",
+    "U R U2 R2 D' R U R' D R U2 R U' R'",
+    "U' R U' R' U2 L' U R U' L2 U' R' U L'"
+   ]
+  },
+  {
+   "id": "s-4",
+   "title": "ZBLL S 4",
+   "group": "s",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U2' R2' D' R U2' R' D R2' U' R' U R U' R'",
+    "U2 f' L F L' U2 L' U2 L U2 S",
+    "U L' R' U R U' L R' U' R U2 R' U2 R",
+    "U2 R2 U' R U' R2 D' R U R' D R U R U' R",
+    "U' R U2 R2 D' R U2 R' D R2 U' R' U R U' R'"
+   ]
+  },
+  {
+   "id": "s-5",
+   "title": "ZBLL S 5",
+   "group": "s",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "L' U R U' L U2' R' U' L' U R U' R' L",
+    "R2 D' R U' R' D F R U R U' R' F' R",
+    "F U R' U' R F' R2 D' R U R' D R2",
+    "U L' U R U' L U2 R' U' L' U R U' L R'",
+    "R U2 R' U' R U' R D r' U2 r D' R' U2 R'"
+   ]
+  },
+  {
+   "id": "s-6",
+   "title": "ZBLL S 6",
+   "group": "s",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U B' U R2' U' R2' U' B R' U R' U R",
+    "U R U R' U2 R U R' U' F' R U2 R' U' R U' R' F",
+    "U2 R2 D R' U2 R D' R U' R2 U' R' U R' U R",
+    "U' L' U R U' L U' R D R' U2 R D' R2",
+    "U R U R' U R' U' R' D R' U' R D' R U2 R"
+   ]
+  },
+  {
+   "id": "s-7",
+   "title": "ZBLL S 7",
+   "group": "s",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R2' F2' U' R F2' R' U F' R U R U' R' F' U R",
+    "U R U R' U R U' R2 F R F' r U' r' U r U r'",
+    "R U R' U' R' U2 R U R' U R2 U r' F R' F' r",
+    "R D' R U' R' D U' R' U R U R2 U' R' U R",
+    "R' U' R U' R' U2 L' U2 L U L' U2 R U' L"
+   ]
+  },
+  {
+   "id": "s-8",
+   "title": "ZBLL S 8",
+   "group": "s",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "U' R2' D r' U2' r D' R2' U' R U' R'",
+    "U2 R2 D r' U2 r D' R2 U' R U' R'"
+   ]
+  },
+  {
+   "id": "s-9",
+   "title": "ZBLL S 9",
+   "group": "s",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U' R U' R U R D R' U' R D' R U2' R",
+    "R U2 R' U' R' D' R U' R' D R2 U' R' U R U' R'",
+    "U' R' U' R U' R' F' R U R' U' R' F R U R U' R' U2 R",
+    "U' R' U' R U' R U R D R' U' R D' R U2 R",
+    "U' R' U' R U R U' R' U2 R L U' R2 U L' U2 R"
+   ]
+  },
+  {
+   "id": "s-10",
+   "title": "ZBLL S 10",
+   "group": "s",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R2' D R' U2' R D' R2' U' R U' R'",
+    "U2 R2 D R' U2 R D' R2 U' R U' R'"
+   ]
+  },
+  {
+   "id": "s-11",
+   "title": "ZBLL S 11",
+   "group": "s",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U R' F' R U2' R' U2' R' F R2' U' R'",
+    "R U' R' U2 R U' R' U R' D' R U2 R' D R",
+    "R U R' F' R U2 R' U2 R' F R2 U' R'",
+    "U F R U R2 U2 R2 U R2 U R F'"
+   ]
+  },
+  {
+   "id": "s-12",
+   "title": "ZBLL S 12",
+   "group": "s",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U2' R' U R U L U' R' U L' U R U' R'",
+    "R U2 R' U' R U' R D R' U2 R D' R' U2 R'",
+    "R U2 R' U R U L U' R' U L' U R U' R'"
+   ]
+  },
+  {
+   "id": "s-13",
+   "title": "ZBLL S 13",
+   "group": "s",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' D' R U2' R' D R2' U' R' U2' R U R' U R U R'",
+    "U' R' D' R U2 R' D R2 U' R' U2 R U R' U R U R'",
+    "U2 R' U2 R' U2 F' R U R U' R' F R' U2 R U2 R",
+    "U2 r U' r' U2 R' F R U2 F2 U' R U' R' F'",
+    "U' R U2 R U2 R' U' R' U R F' R U2 R' U2 R' F"
+   ]
+  },
+  {
+   "id": "s-14",
+   "title": "ZBLL S 14",
+   "group": "s",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "x' R U' R' D R2' U l' U R' U' R U R' U' F'",
+    "U2 R' U R U R' U R U2 R' U' R2 D R' U2 R D' R'",
+    "D R2 U' R U' R2 U R' U R2 D' R U2 R'",
+    "R' U' R U' R D' R U2 R' D R U2 R U2 R",
+    "R U R' U' R' F R U2 F' U' F U' R U R' U' F'"
+   ]
+  },
+  {
+   "id": "s-15",
+   "title": "ZBLL S 15",
+   "group": "s",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U2' F' R U R' U' R' F R2' U R' U R",
+    "U2 R' U2 F' R U R' U' R' F R2 U R' U R",
+    "R U2 R2 F2 U' R2 U' R2 U F2 U R",
+    "U2 R' U2 R U R' U' R U R' U' R' D' R U2 R' D R2",
+    "R U2 R2 F2 D' F2 U' F2 D F2 U R"
+   ]
+  },
+  {
+   "id": "s-16",
+   "title": "ZBLL S 16",
+   "group": "s",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U R' U' L' U2' R U' R' U2' L U' R U2' R'",
+    "U' R2 D R' U2 R D' R' U' R' U R U' R' U R U2 R'",
+    "U' R U R' U R' D R2 U' R' U R2 D' R' U2 R'",
+    "U' R U R' U' L' U2 R U' R' U2 L U' R U2 R'",
+    "U R U R2 F' U' F U R F R' F' R2 U2 R'"
+   ]
+  },
+  {
+   "id": "s-17",
+   "title": "ZBLL S 17",
+   "group": "s",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U2' R' L' U2' R U' R' U2' R L U2' R'",
+    "U2 R' F U' F' U' R F U' R' U' R F'",
+    "U2 R U R' U R' U' R U' R D R' U R D' U' R2 U2 R",
+    "L' R' D2 R U R' D2 R2 U' L U R'"
+   ]
+  },
+  {
+   "id": "s-18",
+   "title": "ZBLL S 18",
+   "group": "s",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U R2' D R2' D' R2' U' R2' D R2' D' R",
+    "U2 R' F U2 F' R F R' U2 R F'",
+    "U2 R' F U2 R' D' R U2 R' D R F' R",
+    "U2 x R' U B2 U' R U R' B2 R U' x'",
+    "U' R U R2 D R2 D' R2 U' R2 D R2 D' R"
+   ]
+  },
+  {
+   "id": "s-19",
+   "title": "ZBLL S 19",
+   "group": "s",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U2' R' U' R U2' R' U R U' R' U' R U R2' D' R U' R' D R",
+    "U2 R2 D r' U2 r R' U' R D' R' U R' U' R U' R'",
+    "R B' r2 R2 U2 r' U' r U2 R' r2 B R2",
+    "U R' U' R U' R' U R' D' R U' R' r U2 r' D R2",
+    "U R' F R' F' R' U2 R' U2 R2 U2 R U2 F R2 F'"
+   ]
+  },
+  {
+   "id": "s-20",
+   "title": "ZBLL S 20",
+   "group": "s",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U R' U L' U2' R U L U2' R' U L' U L",
+    "U' R U2 R' U' R2 D R' U2 R D' R' U' R' U R U R'",
+    "U2 R' U' R U' R U R' U' R' U2 F R U R U' R' F'",
+    "U' R2 U R2 U R U2 R' U2 R' U' D R' U R D'",
+    "U' R2 F' R2 U R2 D' F' U' D F' U F2 R2"
+   ]
+  },
+  {
+   "id": "s-21",
+   "title": "ZBLL S 21",
+   "group": "s",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U' R U' R' U R' D' R U' R' D R U2' R",
+    "U2 R' U' R U' R D R' U' R D' R' U R' U2 R",
+    "U2 R' U' R U' R' U R' D' R U' R' D R U2 R",
+    "U R U R D' R' U2 R D R' D' R' U2 R U' D R'",
+    "U R U R' U2 L' U2 R U2 L U L' R' U2 L"
+   ]
+  },
+  {
+   "id": "s-22",
+   "title": "ZBLL S 22",
+   "group": "s",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R2' D' R2' U2' R' F2' U F2' U R2' D R'",
+    "U R U2 R D R' U' R D' R' U R' U' R U' R'",
+    "U R U2 R' U R' D' R U' R' D R U' R U' R'",
+    "U R' U L U' R U' R' L' U L U' R U2 L'"
+   ]
+  },
+  {
+   "id": "s-23",
+   "title": "ZBLL S 23",
+   "group": "s",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R2' D R' U R D' R' U R' U' R U' R'",
+    "U2 R2 D R' U R D' R' U R' U' R U' R'",
+    "U2 L' U R U' L2 U2 R' U R U2 L' R'",
+    "U R U R' U' D R' U' R U R2 U' R U R2 D'",
+    "U2 R' F' r U R U' r' F r' F' r U' r' F2 r"
+   ]
+  },
+  {
+   "id": "s-24",
+   "title": "ZBLL S 24",
+   "group": "s",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U' R U' R' U R' D' R U R' D R2'",
+    "U R' U' R U' R' U R' D' R U R' D R2",
+    "U' r U2 R' U' R U' r' F R' F' R U R U' R'",
+    "U' R U' L' U R' U' L R' U2 R U R' U R"
+   ]
+  },
+  {
+   "id": "s-25",
+   "title": "ZBLL S 25",
+   "group": "s",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U2' R' U' R U R D R' U2' R D' R2'",
+    "U' R U2 R' U' R U R D R' U2 R D' R2"
+   ]
+  },
+  {
+   "id": "s-26",
+   "title": "ZBLL S 26",
+   "group": "s",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U2' R' F' R U R U' R' F U2' R",
+    "U2 R' U2 R' F' R U R U' R' F U2 R"
+   ]
+  },
+  {
+   "id": "s-27",
+   "title": "ZBLL S 27",
+   "group": "s",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "L U2' R' U L' U L U' R U2' L' R' U2' R",
+    "R2 D' R U2 R' D R U R U' R' U2 R",
+    "R' F' R U R' U' R' F R2 U' R' U R U' R' U2 R",
+    "U2 L' U' L U F R U2 R' U' x U2 L U r'"
+   ]
+  },
+  {
+   "id": "s-28",
+   "title": "ZBLL S 28",
+   "group": "s",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "L U2' F L' U' L U L F' L' U2' L'",
+    "U2 F U R U' R' U R U' R2 F' R U2 R U2 R'",
+    "U2 R U2 R2 D' R U' R' D R2 U R' U' R U' R'",
+    "U R U2 R D R2 U' R U' R' U2 R2 D' R2",
+    "U' L U2 F L' U' L U L F' L' U2 L'"
+   ]
+  },
+  {
+   "id": "s-29",
+   "title": "ZBLL S 29",
+   "group": "s",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "L' U R U' L U R'",
+    "U2 L' U R U' L U R'",
+    "R' U L U' R U L'",
+    "U2 r' F R F' r U R'",
+    "z D' R U R' D R U' z'"
+   ]
+  },
+  {
+   "id": "s-30",
+   "title": "ZBLL S 30",
+   "group": "s",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R2' U' R U' R U R' U R2' D' U R U R' U' R U' R' D",
+    "U F U R U' R' U R U' R' U R2 D R' U' R D' R2 F'",
+    "U' R' U2 R U R2 D' R U' R' D R2 U R' U' R U R' U R",
+    "U2 R U R' U R2 D' R U' R' D R' U' R2 U2 R",
+    "R U' R' F D U R U' R' U R U' R' D' R' F' R"
+   ]
+  },
+  {
+   "id": "s-31",
+   "title": "ZBLL S 31",
+   "group": "s",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U R' U R U L' U R' U L U L' U L",
+    "U2 R' U R U R' U' R' D' R U R' D R U R U' R' U2 R",
+    "U' L' U R' U' R L U2 R' U' R2 U2 R' U' R U' R'",
+    "U R U2 R' U' R U R D R' U R D' R' U' R' U R U R'",
+    "U2 R U R' U R U L' U R' U L U L' U L"
+   ]
+  },
+  {
+   "id": "s-32",
+   "title": "ZBLL S 32",
+   "group": "s",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "D R' U' R D' R U' R' U R2' U R' U' R2'",
+    "U R U R2 F' R U R U R' U' R U' R' F R U' R'",
+    "U2 D R' U' R D' R U' R' U R2 U R' U' R2",
+    "U R2 U' R' U R2 U R' U' R D' R U' R' D",
+    "R' U' R U' R' U' R U R' U' R' D' R U R' D R U2 R"
+   ]
+  },
+  {
+   "id": "s-33",
+   "title": "ZBLL S 33",
+   "group": "s",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U' R2' U2' R2' D U' R2' U' R2' U R2' D' R2' U' R",
+    "U R D' U R U' R' U2 D R2 U' R U R",
+    "U' L U D' L U' L' U2 D L2 U' L U L",
+    "U' F' U' f R U R2 U' R U R U' S'"
+   ]
+  },
+  {
+   "id": "s-34",
+   "title": "ZBLL S 34",
+   "group": "s",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "F R U' R' U R U R2' F' R U R U R' U' R U' R'",
+    "R2 D' r U2 r' D R U R U' R' U2 R",
+    "U2 F R U' R' U R U R2 F' R U R U R' U' R U' R'",
+    "U2 R' U' R F2 R' U R2 U2 R' U R U R' F2"
+   ]
+  },
+  {
+   "id": "s-35",
+   "title": "ZBLL S 35",
+   "group": "s",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "L' U R U' L R U R U R U' R' U' R2'",
+    "U' R U2 R' U' R U R D r' U2 r D' R2",
+    "U2 R' U2 R' D' R U R' D R U' R U R' U' R U R' U R",
+    "U2 L' U R U' L R U R U R U' R' U' R2"
+   ]
+  },
+  {
+   "id": "s-36",
+   "title": "ZBLL S 36",
+   "group": "s",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U R U' R2' D U2' R' U' R D' U R",
+    "U' R U R U' R2 D U2 R' U' R U D' R",
+    "U R U2 R' U' R U2 R F2 R' U R' U' R2 F2 R2",
+    "S U' R U R U' R2 U R F R' f'"
+   ]
+  },
+  {
+   "id": "s-37",
+   "title": "ZBLL S 37",
+   "group": "s",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U2' R' U2' L' U R U' R' L",
+    "U2 R U2 R' U2 L' U R U' R' L",
+    "U' F U2 F' U' R' F U' F' U R",
+    "U2 R U2 R' U2 r' F R F' r R'",
+    "U2 R U2 R' U2 L' U R U' M' x'"
+   ]
+  },
+  {
+   "id": "s-38",
+   "title": "ZBLL S 38",
+   "group": "s",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U' R' U2' R U' R2' D' R U' R' D R",
+    "R U' R' U2 R U' R2 D' R U' R' D R",
+    "U' L U' R' U L' U R2 U R2 U R2 U2 R'",
+    "U R' U' R U2 R D R' U R D' R2 U2 R",
+    "U R' U' R U' R2 D' R U R' D R U R"
+   ]
+  },
+  {
+   "id": "s-39",
+   "title": "ZBLL S 39",
+   "group": "s",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U2' R' D' R U R' D R2' U' R' U2' R",
+    "U' R' U2 R' D' R U R' D R2 U' R' U2 R",
+    "R' U' R U' R' U' L' U2 R U' R' U2 R L"
+   ]
+  },
+  {
+   "id": "s-40",
+   "title": "ZBLL S 40",
+   "group": "s",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "S U2' R U2' R' U2' R' F R f'",
+    "S U2 R U2 R' U2 R' F R f'",
+    "U R U2 R' U' F' R U R' U' R' F R2 U' R'",
+    "U2 R U2 R' U2 R U' R' L U' R U R' L'",
+    "U2 R U' R U F' U2 R' U2 R F U' R2"
+   ]
+  },
+  {
+   "id": "s-41",
+   "title": "ZBLL S 41",
+   "group": "s",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "L' R U' L U R' U' L' U2' R U' L U R'",
+    "U R2 D R' U R D' R2 U' r' F R F' M'",
+    "U R2 D R' U R D' R2 U' L' U R U' R' L",
+    "U2 R L' U' L U R' U' L' U2 R U' L U R'",
+    "U2 F2 D F' U F D' F2 R' F U' F' U R"
+   ]
+  },
+  {
+   "id": "s-42",
+   "title": "ZBLL S 42",
+   "group": "s",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "F R U R' F R' F' U2' R2' U R2' U R F'",
+    "U R U R' U' R U' R' F' R U R' U R U' R' U' R' F R",
+    "U R U R' U R' F U' R2 U' R2 U F' U R",
+    "U R U R' U2 R' D' R U' R' D U' R2 U' R2 U2 R",
+    "U' R' U2 R' D' r U2 r' R U' R' D R2 U' R' U2 R"
+   ]
+  },
+  {
+   "id": "s-43",
+   "title": "ZBLL S 43",
+   "group": "s",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U' R U' R2' D' r U2' r' D R2'",
+    "U2 R' U' R U' R2 D' r U2 r' D R2",
+    "R D' R U' R D R' U R2 D' R U2 D R' U2 R"
+   ]
+  },
+  {
+   "id": "s-44",
+   "title": "ZBLL S 44",
+   "group": "s",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U R' U' R2' U R U R' U' D R' U' R D' R",
+    "U2 S R U R' U' R' F R S' R U R' U' F'",
+    "U2 S R U R' U' R' F R f' F R U R' U' F'",
+    "F R' F' U2 R U F' R' U R U F R U' R'",
+    "R U' L U2 R' U R U2 R' U2 L' U' L U' L'"
+   ]
+  },
+  {
+   "id": "s-45",
+   "title": "ZBLL S 45",
+   "group": "s",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U R' U R U2' R2' L U L' U' R U2' L U2' L'",
+    "U2 R U2 R' U' R U R' U2 R' F R U R U' R' F'",
+    "U R U2 R' U' F' r U R' U' r' F R2 U' R'",
+    "U L U L' U L U2 L2 R U R' U' L U2 R U2 R'"
+   ]
+  },
+  {
+   "id": "s-46",
+   "title": "ZBLL S 46",
+   "group": "s",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U2' R' D' R U2' R' D R U' R U' R' U2' R",
+    "R' U2 R' D' R U2 R' D R U' R U' R' U2 R",
+    "U R' U' R U' R' U R U' R' U R' F' R U R U' R' F R",
+    "U R' U' R U' R' U y' R' U2 R U' R' U' R B",
+    "F R U R2 U' R U' R U R2 U R2 U' R' U F'"
+   ]
+  },
+  {
+   "id": "s-47",
+   "title": "ZBLL S 47",
+   "group": "s",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U' R U R' F R U R' U' R' F' R2'",
+    "R' U' R U R' F R U R' U' R' F' R2",
+    "U L U2 L' U2 R' U L2 U' R U L' U' L'",
+    "U R U2 R' U2 R' F R2 U' R' U' R U R' F'"
+   ]
+  },
+  {
+   "id": "s-48",
+   "title": "ZBLL S 48",
+   "group": "s",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U' R U' R2' D' R U2' R' D R2'",
+    "U2 R' U' R U' R2 D' R U2 R' D R2"
+   ]
+  },
+  {
+   "id": "s-49",
+   "title": "ZBLL S 49",
+   "group": "s",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U R' U L' U2' R U2' R' U2' R L U2' R'",
+    "U' R2 U R2 F' R U R' U R U2 R' F R2 U' R2",
+    "U R U R' U L' U2 R U2 L U2 L' R' U2 L",
+    "U' R U2 R' F' R U R' U F U F' U R' F R2 U' R'",
+    "R U' R D R2 U2 R U R' U R2 D' R' U R'"
+   ]
+  },
+  {
+   "id": "s-50",
+   "title": "ZBLL S 50",
+   "group": "s",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "L' U2' R U' R' U2' L R U R' U' R U R' U' R U' R'",
+    "U' F R U R' U' R U R' F R' F' R U' F'",
+    "U L' U2 R U' R' U2 L R U R' U' R U R' U' R U' R'"
+   ]
+  },
+  {
+   "id": "s-51",
+   "title": "ZBLL S 51",
+   "group": "s",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U' R2' D' U' R U' R' D U2' R2' U R'",
+    "U' R U' R2 D' U' R U' R' U2 D R2 U R'",
+    "U R' U R2 U2 D R' U' R D' U' R2 U' R",
+    "U L R U2 R' U' L' U2 R' U L U' R2 U R' U L'"
+   ]
+  },
+  {
+   "id": "s-52",
+   "title": "ZBLL S 52",
+   "group": "s",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U2' R L U2' R' U2' R U2' L' U R' U R",
+    "U2 R' U F' R U R' U' R' F R U2 R U2 R' U' R",
+    "U' R2 U' R2 B R' U2 R U R' U R B' R2 U R2",
+    "U2 R' U R' D' R2 U R' U R U2 R2 D R U' R",
+    "U2 R U L' U R U' L U' R U' R U R' U2 R2"
+   ]
+  },
+  {
+   "id": "s-53",
+   "title": "ZBLL S 53",
+   "group": "s",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "L' U' L U R U' L' U R' U R U' L U R'",
+    "U2 F R' F' R U R U' R2 F R U R' U' F' U R",
+    "U' L' U R U' L U L' U R' U' L U R U' R'",
+    "U' r R D R' U R U' D' L' U R' U' x'",
+    "R' U2 R' D' R U R' D F R U R U' R' F' R"
+   ]
+  },
+  {
+   "id": "s-54",
+   "title": "ZBLL S 54",
+   "group": "s",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U2' R' U2' L' U' L U' R U L' U R' U2' L",
+    "U2 F R2 U R2 U R2 U2 R' U2 R' U' R U' R' F'",
+    "F' U2 R' D R U' R' D' R f R' F R f'",
+    "R U2 R' U' F2 R U2 R' U2 R' F2 R2 U' R'",
+    "R U2 R' U' R U L' U L U2 R' U' L' U2 L"
+   ]
+  },
+  {
+   "id": "s-55",
+   "title": "ZBLL S 55",
+   "group": "s",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U2' L U' R U L' R' U R U' R' U2' R",
+    "U' F U' R' U R U F' R' U R U' R' U2 R",
+    "U R' U2 L U' R U L' R' U R U' R' U2 R",
+    "U' R U R' U R U' R' U r' F R F' r U2 R'"
+   ]
+  },
+  {
+   "id": "s-56",
+   "title": "ZBLL S 56",
+   "group": "s",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U2' R' U' R U L' R' U R U' L U2' R'",
+    "U' F R U' R' U R U2 R' U' F' R U R' U' R' F R F'",
+    "U' R U2 R' U' R U R' r' F R F' r U2 R'",
+    "U' R U2 R' U' R U R' L' U R U' L U2 R'",
+    "U R' F' U' F U R F R U R' U' R U R' U' F'"
+   ]
+  },
+  {
+   "id": "s-57",
+   "title": "ZBLL S 57",
+   "group": "s",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U2' L' U R' U' L U' R U' R'",
+    "U R U' R' F' R U R' U' R' F R2 U' R' U2 R U' R'",
+    "R U2 L' U R' U' L U' R U' R'",
+    "R U' R' U2 R U' R' U2 R' D' R U R' D R"
+   ]
+  },
+  {
+   "id": "s-58",
+   "title": "ZBLL S 58",
+   "group": "s",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U2' R2' U' R2' U' R' F U' R' U' R U F'",
+    "U' R U2 R2 U' R2 U' R' F U' R' U' R U F'",
+    "U' R U2 R2 U' R2 F' R U R' U' R' F U' R'",
+    "U' R U2 R2 U' R2 U' R' U2 R' F' R U R' U' R' F R2",
+    "U' R U2 R' D R' U' R D' R2 U R' U' R' U' R'"
+   ]
+  },
+  {
+   "id": "s-59",
+   "title": "ZBLL S 59",
+   "group": "s",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U' R U' L U' R' U L' U2' R",
+    "U2 R' U' R U' L U' R' U L' U2 R",
+    "L' U' L U' R U' L' U R' U2 L",
+    "U' R D R' U R D' R' U2 R' U' R U2 R' U' R",
+    "U2 R' F R f' U2 R U' R' U' f R' F' R"
+   ]
+  },
+  {
+   "id": "s-60",
+   "title": "ZBLL S 60",
+   "group": "s",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "F R U' R2' U' R U' R' U2' R2' U R' F'",
+    "R U R' F' R U2 R' U' R U' R' F R U' R'",
+    "U2 R' F R F' U2 R U' R' U' F R' F' R",
+    "U2 F R U' R2 U' R U' R' U2 R2 U R' F'"
+   ]
+  },
+  {
+   "id": "s-61",
+   "title": "ZBLL S 61",
+   "group": "s",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U' R' U2' R U' R' U2' R U2' R' U R U R'",
+    "U2 R U R' U R' U' R U' R' U2 R U R U' R'",
+    "R' U' R U' R' U' R' U' R' U' R' U R U R2",
+    "U R2 U' R U R U R' U2 R U R2 U R2",
+    "U' R2 F2 R' U2 R' U' R U' R F2 R2"
+   ]
+  },
+  {
+   "id": "s-62",
+   "title": "ZBLL S 62",
+   "group": "s",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R2' U' R' U R U R' U2' R' U R2' U R2'",
+    "U' R' U' R U' R U R2 U R U' R U R' U' R U' R'",
+    "U R U R' U' R U R2 U' R2 U' R' U R U' R' U R' U R",
+    "U R2 U' R' U R U R' U2 R' U R2 U R2"
+   ]
+  },
+  {
+   "id": "s-63",
+   "title": "ZBLL S 63",
+   "group": "s",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U2' R2' U2' R2' U R2' U R2' U' R'",
+    "R U2 R2 U2 R2 U R2 U R2 U' R'",
+    "R U2 R2 U' R U' R' U2 R U2 R U2 R'",
+    "R' U' R U' R' U2 R U' R U' R U R U R U' R' U' R2",
+    "U R U2 R2 U' R' U R U' R' U' R2 U R"
+   ]
+  },
+  {
+   "id": "s-64",
+   "title": "ZBLL S 64",
+   "group": "s",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U' R U' R' U2' R",
+    "R' U' R U' R' U2 R",
+    "U2 r' F' r U' r' F2 r",
+    "U R U' R' U' R U R' U R U' R' U R U2 R' U2 R U' R'"
+   ]
+  },
+  {
+   "id": "s-65",
+   "title": "ZBLL S 65",
+   "group": "s",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U' R U R U2' R' U' R U' R' U R' U R",
+    "U R' U' R U R U2 R' U' R U' R' U R' U R",
+    "U R2 U R2 U R U2 R' U R U R U' R2",
+    "U R U2 R' U' R U' R' U' R U' R U R U R U' R' U' R2",
+    "U2 S' l' U' L U' L' U2 l U2 S"
+   ]
+  },
+  {
+   "id": "s-66",
+   "title": "ZBLL S 66",
+   "group": "s",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U' R U' R' U R U' R U R2' U R U' R U' R'",
+    "U R2 U R2 U R' U2 R' U R U R' U' R2",
+    "R' U' R U' R' U R U' R U R2 U R U' R U' R'",
+    "U' F R U R' U F' U' F U' R U R' U' F'",
+    "R' U' R U' R2 U' R' U' R' U R U R U' R"
+   ]
+  },
+  {
+   "id": "s-67",
+   "title": "ZBLL S 67",
+   "group": "s",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U2' R' U' R U' R'",
+    "U R U2 R' U' R U' R'",
+    "U' L U2 L' U' L U' L'",
+    "U' M' U2 R U2 M R' U' R U' R'"
+   ]
+  },
+  {
+   "id": "s-68",
+   "title": "ZBLL S 68",
+   "group": "s",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U' R2' U R2' U R2' U2' R2' U2' R",
+    "R' U' R2 U R2 U R2 U2 R2 U2 R",
+    "U R U2 R' U' R U' R' U R U' R U R U R U' R' U' R2",
+    "U2 R U R2 U' R' U' R U R' U' R2 U2 R",
+    "U' R' U2 R U2 R U2 R' U' R U' R2 U2 R"
+   ]
+  },
+  {
+   "id": "s-69",
+   "title": "ZBLL S 69",
+   "group": "s",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R2' U R U R2' U' R' U' R2' U' R U' R'",
+    "U R' U' R U R U2 R' U' R' U R U' R U' R'",
+    "R' U' R U' R U R' U' R' U2 R U R U' R'",
+    "U R2 U R U R2 U' R' U' R2 U' R U' R'",
+    "R' U' R U' R2 U' R' U' R2 U R U R2"
+   ]
+  },
+  {
+   "id": "s-70",
+   "title": "ZBLL S 70",
+   "group": "s",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U R' U' R' U' R U R U' R' U' R' U R",
+    "U R U R' U' R' U' R U R U' R' U' R' U R",
+    "U R U2 R2 U' R' U' R' U R U R2 U' R'"
+   ]
+  },
+  {
+   "id": "s-71",
+   "title": "ZBLL S 71",
+   "group": "s",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U2' R2' U' R2' U' R' U R' U R",
+    "U2 R U R' U R' U' R2 U' R2 U2 R",
+    "U R U2 R2 U' R2 U' R' U R' U R",
+    "U2 r U R' U R' U' R2 U' r' R' U2 R",
+    "U' R U' R' U' R U' R' U R U' R' U R U R' U' R U2 R'"
+   ]
+  },
+  {
+   "id": "s-72",
+   "title": "ZBLL S 72",
+   "group": "s",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R2' D' R2' U2' L F2' L' R' D R U' R U' R'",
+    "U' R2 D' R U2 R' D R U R' F R U R U' R' F' R",
+    "R' F2 R D R' D' F2 U' R2 U R' U' R2",
+    "R2 U' S R2 S' R2 U R U' R U' R' U2 R",
+    "U R U' R U R' U R U2 R' U' R' U' R U' R' U R U' R'"
+   ]
+  },
+  {
+   "id": "as-1",
+   "title": "ZBLL AS 1",
+   "group": "as",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U2' R' U2' B' U R U R' U' B R U' R'",
+    "U2 R U2 R' U' R U R' U' R U R D R' U2 R D' R2",
+    "U2 R U2 R D R2 U' R U R2 D' R U' R U' R'",
+    "R U R' U R U2 R' U R U R' U' R' F R2 U' R' U' R U R' F'"
+   ]
+  },
+  {
+   "id": "as-2",
+   "title": "ZBLL AS 2",
+   "group": "as",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U' F2' U' R2' U R2' U F2' R2' U2' R'",
+    "U R' U' F2 U' R2 U R2 U F2 R2 U2 R'",
+    "U R' U' R U' R2 F' R U R U' R' F U2 R",
+    "U R2 D' R U2 R' D R U R U' R' U R U' R' U2 R",
+    "U R' U' R U L U2 R' U R U2 L' U R' U2 R"
+   ]
+  },
+  {
+   "id": "as-3",
+   "title": "ZBLL AS 3",
+   "group": "as",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U2' R U' L U' R2' U L' U' R2' U' R' U R",
+    "R U R' U R' F R F' R U' R' F' U F R U' R'",
+    "U F U R U' R' U l F' R U' R2 D' R U l'",
+    "f R2 f' U R2 u' R U' R2 U R' u R2",
+    "U R D R' U2 R D' R2 U R U2 R' U' R U' R' U' R"
+   ]
+  },
+  {
+   "id": "as-4",
+   "title": "ZBLL AS 4",
+   "group": "as",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "F' U2' F' R2' u' L F2' L' u R2' F2'",
+    "R U R' U' R2 U' L' U R2 U' L U' R U2 R'",
+    "U2 R U' R' U' R U' R' U2 R U R2 D' R U2 R' D R",
+    "R2 u R' U R2 U' R u' R2 U F' U2 F",
+    "D' R2 U R' U R2 U' R U' R2 D R' U2 R"
+   ]
+  },
+  {
+   "id": "as-5",
+   "title": "ZBLL AS 5",
+   "group": "as",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "F R' U2' R F' R' F U2' F' R",
+    "U' F R' U2 R F' R' F U2 F' R",
+    "R' D R2 D' R2 U R2 D R2 D' R2 U' R'",
+    "U' x U R' B2 R U' R' U B2 U' R x'",
+    "U' R' F R' D' R U2 R' D R U2 F' R"
+   ]
+  },
+  {
+   "id": "as-6",
+   "title": "ZBLL AS 6",
+   "group": "as",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "z' D U R2' U' L' U R2' z R2' U L' U' R",
+    "U' F R' U R U F' R' U F U F' R",
+    "R U' L' U R2 D2 R U' R' D2 R L",
+    "R U R' U R U2 R2 U2 R U2 R' F R U R' U' R' F' R2",
+    "R U R' U R U2 R2 U2 R' D' R U' R' D R U R U' R' U' R"
+   ]
+  },
+  {
+   "id": "as-7",
+   "title": "ZBLL AS 7",
+   "group": "as",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "F R2' F' U2' R' U2' R2' U2' R U2' R F R F' R",
+    "U' R U R' U R U' R D R' U R r' U2 r D' R2",
+    "R' F r2 R2 U2 r U r' U2 R r2 F' R2",
+    "U2 R2 D' r U2 r' R U R' D R U' R U R' U R",
+    "U2 r' U r' F' r' U' r' U2 R' F' R U2 r U r'"
+   ]
+  },
+  {
+   "id": "as-8",
+   "title": "ZBLL AS 8",
+   "group": "as",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "L' U' L U' R U2' L' U' R' U2' L U' R U' R'",
+    "R U' R' U' R U R D R' U2 R D' R2 U R U2 R'",
+    "U' F R U R' U' R' F' U2 R U R U' R' U R' U R",
+    "U R' U2 R U R2 D' R U2 R' D R U R U' R' U' R",
+    "U R2 U' R2 U' R' U2 R U2 R U D' R U' R' D"
+   ]
+  },
+  {
+   "id": "as-9",
+   "title": "ZBLL AS 9",
+   "group": "as",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "L' U2' R L U' L' U2' R' U2' L U2' R U' R'",
+    "U' R' U2 R' D' R U R' D R U' R U R' U R",
+    "U' R' U2 R U' R D R' U R D' R' U R' U R",
+    "U2 R U R' L' U2 R U2 R' U2 L U2 R U' R'",
+    "U R' B2 R U R U R' U2 R U R2 B2 R"
+   ]
+  },
+  {
+   "id": "as-10",
+   "title": "ZBLL AS 10",
+   "group": "as",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "L U2' R' U L' U' L R U R' U L' U' R",
+    "U2 R U R' U R U' R D R' U R D' R' U2 R'",
+    "R U R' f' R U R' U R U2 R' U f R U' R'",
+    "U2 R U R' U R' D' R U R' D R U' R U2 R'",
+    "U R D' R2 U' F2 U' F2 R U2 R2 D R2"
+   ]
+  },
+  {
+   "id": "as-11",
+   "title": "ZBLL AS 11",
+   "group": "as",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U R' U R U' R D R' U' R D' R2'",
+    "U' R U R' U R U' R D R' U' R D' R2",
+    "U2 L R U2 R' U' R U2 L2 U R' U' L",
+    "U' L' U R U' L U R' L U2 L' U' L U' L'"
+   ]
+  },
+  {
+   "id": "as-12",
+   "title": "ZBLL AS 12",
+   "group": "as",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R2' D' R U' R' D R U' R U R' U R",
+    "U2 R2 D' R U' R' D R U' R U R' U R",
+    "R U R' U' R' F R F' r U R' U R U2 r'",
+    "U R' U' R U' R' U2 R L' U R U' L U R'",
+    "R U' L' U R2 U2 L U' L' U2 L R"
+   ]
+  },
+  {
+   "id": "as-13",
+   "title": "ZBLL AS 13",
+   "group": "as",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' D' R U R' D R2' U R' U2' R U R'",
+    "U R' D' R U R' D R2 U R' U2 R U R'",
+    "U' R' U2 R2 D R' U' R D' R' U2 R' U R",
+    "R U2 R2 U' R2 U' R2 U' L U' R U L'"
+   ]
+  },
+  {
+   "id": "as-14",
+   "title": "ZBLL AS 14",
+   "group": "as",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U R2' F' R U R U' R' F U R U2' R'",
+    "f R' F' R U2 R U2 R' U2 S'",
+    "U R U R2 F' R U R U' R' F U R U2 R'",
+    "U' L R U' R' U L' R U R' U2 R U2 R'",
+    "U R U R' F' R U R' U' R' F R2 U' R' L U' R' U L' U' R"
+   ]
+  },
+  {
+   "id": "as-15",
+   "title": "ZBLL AS 15",
+   "group": "as",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "x M U R' U' L U2' R U2' R'",
+    "L' R U R' U' L U2 R U2 R'",
+    "M F R' F' r U2 R U2 R'",
+    "r' R F R' F' r U2 R U2 R'"
+   ]
+  },
+  {
+   "id": "as-16",
+   "title": "ZBLL AS 16",
+   "group": "as",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "L' R' U2' R U R' U2' L U R U R' U R",
+    "U R' U2 R U R2 D' R U' R' D R U2 R",
+    "F R U' R' U' R U R' U R U' R2 F' R U R U' R'",
+    "L' R' U2 R U R' U2 L U R U R' U R"
+   ]
+  },
+  {
+   "id": "as-17",
+   "title": "ZBLL AS 17",
+   "group": "as",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U' F U' R2' U R2' U F' R U' R U' R'",
+    "R' F' R U R U R' U' R U' R' F R U R' U R U' R'",
+    "U' R' U' F U' R2 U R2 U F' R U' R U' R'",
+    "U L U' R' U L' U R' D' R U2 R' D R2",
+    "U' R' U2 R2 U R2 U D' R U R' D R U2 R U' R'"
+   ]
+  },
+  {
+   "id": "as-18",
+   "title": "ZBLL AS 18",
+   "group": "as",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "L U' R' U L' U2' R U L U' R' U L' R",
+    "U R U' L' U R' U2 L U R U' L' U R' L",
+    "U' L' R U R' U' L U R2 D R' U' R D' R2",
+    "U' M F R' F' r U R2 D R' U' R D' R2",
+    "R' U2 R U R' U R' D' r U2 r' D R U2 R"
+   ]
+  },
+  {
+   "id": "as-19",
+   "title": "ZBLL AS 19",
+   "group": "as",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "L U L' U L U2' R U2' R' U' R U2' L' U R'",
+    "F U R U' R' S R' F' R U R U' R' S'",
+    "R' D R' U R D' U R U' R' U' R2 U R U' R'",
+    "R U R' U R U2 R2 U2 R U R' F' R U R' U' R' F R2 U' R' U R"
+   ]
+  },
+  {
+   "id": "as-20",
+   "title": "ZBLL AS 20",
+   "group": "as",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R2' D' r U2' r' D R2' U R' U R",
+    "U2 R2 D' r U2 r' D R2 U R' U R",
+    "U2 L U2 L' U R' U2 L U' L' R U R' U R"
+   ]
+  },
+  {
+   "id": "as-21",
+   "title": "ZBLL AS 21",
+   "group": "as",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R2' D' R U2' R' D R2' U R' U R",
+    "U2 R2 D' R U2 R' D R2 U R' U R",
+    "L2 D' L U2 L' D L2 U L' U L"
+   ]
+  },
+  {
+   "id": "as-22",
+   "title": "ZBLL AS 22",
+   "group": "as",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U R2' F' r U R U' r' F U R U2' R'",
+    "F R U R' U' R' F' R U2 R U' R' U R U2 R'",
+    "U R U R2 F' r U R U' r' F U R U2 R'",
+    "R' U2 R U R D R' U R D' R2 U R U' R' U R",
+    "R' U2 R U2 R2 D' R U R' D R2 U' R' U R"
+   ]
+  },
+  {
+   "id": "as-23",
+   "title": "ZBLL AS 23",
+   "group": "as",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' F' R U R' U' R' F R U' R U R' U' R U R' U R",
+    "R' U2 R U R' U R' D' R U2 R' D R U2 R",
+    "R U R' U R U2 R' U2 R U R' U' R' F R2 U' R' U' R U R' F'",
+    "R U R' U R U2 R' L' U' L U L F' L2 U L U L' U' L F",
+    "U R U' L U' R2 D' F2 D R2 U2 L' R'"
+   ]
+  },
+  {
+   "id": "as-24",
+   "title": "ZBLL AS 24",
+   "group": "as",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R2' F R U R U' R' F' R U' R' U R",
+    "R2 F R U R U' R' F' R U' R' U R",
+    "R U R' U' R' F R2 U' R' U' R U R' F' R U R' U R U2 R'",
+    "R' U R U R' U' R' D' R U R' D R2 U R' U R"
+   ]
+  },
+  {
+   "id": "as-25",
+   "title": "ZBLL AS 25",
+   "group": "as",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R2' D R' U2' R D' R' U' R' U R U2' R'",
+    "R2 D R' U2 R D' R' U' R' U R U2 R'",
+    "R U R' U' F' L' U2 L U x U2 R' U' l"
+   ]
+  },
+  {
+   "id": "as-26",
+   "title": "ZBLL AS 26",
+   "group": "as",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U2' F' R U R' U' R' F R U2' R",
+    "U' R' U2 F' R U R' U' R' F R U2 R"
+   ]
+  },
+  {
+   "id": "as-27",
+   "title": "ZBLL AS 27",
+   "group": "as",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U2' R U R' U' R' D' R U2' R' D R2'",
+    "U R' U2 R U R' U' R' D' R U2 R' D R2",
+    "R' U2 R U R' U' R U R2 F' R U R U' R' F R",
+    "R' U2 R L U2 R' U L' U' L U' R U2 L'"
+   ]
+  },
+  {
+   "id": "as-28",
+   "title": "ZBLL AS 28",
+   "group": "as",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R2' D R2' U2' R U R' U R2' D' R' U2' R'",
+    "U R U R' U R U' R2 D' R U R' D R2 U2 R'",
+    "U R U2 R' U2 R' F R2 U R' U' R U R' U' F'",
+    "L U2 L F L' U' L' U L F' U2 L'"
+   ]
+  },
+  {
+   "id": "as-29",
+   "title": "ZBLL AS 29",
+   "group": "as",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U2' R2' U R D' R U R' D R2' U' R U' R'",
+    "U' R' U2 R2 U R D' R U R' D R2 U' R U' R'",
+    "F R2 D R' U R D' R2 U' R U R' U' R U R' U' F'",
+    "U2 R' U' R U' R' U R U' R2 D' R U R' D R2 U' R' U2 R",
+    "R U R' U R U' R' U' D R2 U' R U' R' U R' U R2 D'"
+   ]
+  },
+  {
+   "id": "as-30",
+   "title": "ZBLL AS 30",
+   "group": "as",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "L U' R' U L' U' R",
+    "R U' L' U R' U' L",
+    "R U' r' F R' F' r",
+    "U2 L U' R' U L' U' R"
+   ]
+  },
+  {
+   "id": "as-31",
+   "title": "ZBLL AS 31",
+   "group": "as",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "L' U' L U' L' U' R U' L U' R' U' R U' R'",
+    "U' R U R' U R U2 R2 U R U2 L' R' U R U' L",
+    "R U' R' U R U' R' F R' F' R U' F' U F",
+    "U' R U R' U R U2 R2 U R U2 R' L' U R U' L"
+   ]
+  },
+  {
+   "id": "as-32",
+   "title": "ZBLL AS 32",
+   "group": "as",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U2' R' D' R U' R' D R U R U' R' U R U R' U R",
+    "U2 R U R' F' R U R' U R U' R' U' R' F R2 U' R'",
+    "U' D' R2 U R U' R2 U' R U R' D R' U R",
+    "R U R' U R U R' U' R U R D R' U' R D' R' U2 R'"
+   ]
+  },
+  {
+   "id": "as-33",
+   "title": "ZBLL AS 33",
+   "group": "as",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R2' U R U R' U' R' U' R' L' U R' U' L",
+    "R2 D r' U2 r D' R' U' R' U R U2 R'",
+    "U R' U' R U' R' U R U' R D R' U' R D' R' U R' U2 R",
+    "R2 U R U R' U' R' U' R' L' U R' U' L"
+   ]
+  },
+  {
+   "id": "as-34",
+   "title": "ZBLL AS 34",
+   "group": "as",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R2' F2' R2' U R U' R F2' R' U2' R' U R U2' R'",
+    "U' R' U' D R' U R D' U2 R2 U R' U' R'",
+    "U' R' U' D R' U R U2 D' R2 U R' U' R'",
+    "U2 R U' R' y' U' R' U2 R U' R' U' R y R U2 R'",
+    "U2 R U' R' U' y' R' U2 R U' R' U' R y R U2 R'"
+   ]
+  },
+  {
+   "id": "as-35",
+   "title": "ZBLL AS 35",
+   "group": "as",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "L' U' L' U L2' D' U2' L U L' D U' L'",
+    "U R' U' R' U R2 D' U2 R U R' U' D R'",
+    "R' L' U2 R L2 U' R' U L2 U2 R U' L",
+    "U' R' U2 R y R U' R' U' R U2 R' U' y' R' U' R",
+    "U R' U' R' U R2 U2 D' R U R' U' D R'"
+   ]
+  },
+  {
+   "id": "as-36",
+   "title": "ZBLL AS 36",
+   "group": "as",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "F2' R U' R' U' R U2' R2' U' R F2' R' U R",
+    "U2 L U' R' U L' R' U' R' U' R' U R U R2",
+    "U R' U2 R U R' U' R' D' r U2 r' D R2",
+    "U R' D' L D R' D' L' D' F2 R2 B2 U R2 F2 L2 D' R2",
+    "R U R' U R U' R' U' R' F R2 U' R' U' R U R' F'"
+   ]
+  },
+  {
+   "id": "as-37",
+   "title": "ZBLL AS 37",
+   "group": "as",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U R' U R U L U2' R' U R U2' R' L'",
+    "R U R' U R U' R2 F' R U R U' R' F R U' R'",
+    "U R U2 R D R' U' R D' R2 U R U2 R'",
+    "R U R' U R U L U2 R' U R U2 R' L'"
+   ]
+  },
+  {
+   "id": "as-38",
+   "title": "ZBLL AS 38",
+   "group": "as",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U R' U' R U R2' D' R U2' R' D R2' U2' R'",
+    "U2 S' U2 L' U2 L U2 L F' L' f",
+    "R' U2 R D R D' R' U' R D R' D' U2 R' U R",
+    "U2 R' U2 R U2 R' U R L' U R' U' R L",
+    "U L' U2 L U F L' U' L U L F' L2 U L"
+   ]
+  },
+  {
+   "id": "as-39",
+   "title": "ZBLL AS 39",
+   "group": "as",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U2' R U2' L U' R' U M x",
+    "U2 R' U2 R U F R' U R U' F'",
+    "L' U2 L U2 R U' L' U R' L"
+   ]
+  },
+  {
+   "id": "as-40",
+   "title": "ZBLL AS 40",
+   "group": "as",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U R U2' R' U R2' D R' U R D' R'",
+    "R' U R U2 R' U R2 D R' U R D' R'",
+    "U' R U R' U R2 D R' U' R D' R' U' R'",
+    "U' R' U' R U R2 F' R U R U' R' F U R",
+    "U' R U R' U2 R' D' R U' R' D R2 U2 R'"
+   ]
+  },
+  {
+   "id": "as-41",
+   "title": "ZBLL AS 41",
+   "group": "as",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U2' R' D R' U R D' R U R U' R U' R'",
+    "F' R U R' U R U2 R' F U R U' R' U2 R U' R'",
+    "U' R U' R2 U2 R2 U R' D' U R U R' D U' R' U R",
+    "U' R' U2 R' D R' U R D' R U R U' R U' R'",
+    "F' U' F U' F R' D R2 U R2 D' R U' F'"
+   ]
+  },
+  {
+   "id": "as-42",
+   "title": "ZBLL AS 42",
+   "group": "as",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R L' U R' U' L U R U2' L' U R' U' L",
+    "U R' F R U R' U' R' F' D' R U R' D R2",
+    "U' R2 D' R U' R' D R2 F R' U R U' F'",
+    "U2 R U R' U' R U R2 D' r U2 r' D R2 U2 R'"
+   ]
+  },
+  {
+   "id": "as-43",
+   "title": "ZBLL AS 43",
+   "group": "as",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U R' U R2' D r' U2' r D' R2'",
+    "U2 R U R' U R2 D r' U2 r D' R2",
+    "U2 F R U R2 U' R2 U' R2 U2 R U R U R' F'"
+   ]
+  },
+  {
+   "id": "as-44",
+   "title": "ZBLL AS 44",
+   "group": "as",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "L' U R' U2' L U' L' U2' L U2' R U R' U R",
+    "U' R' U' R U R2 U' R' U' R U D' R U R' D R'",
+    "U' R' U2 R U R' U R2 U R' F' R U R' U' R' F R2 U' R'",
+    "R' U L' U2 R U' R' U2 R U2 L U L' U L",
+    "S' r' F' r U r U' r' S L' U' L U F"
+   ]
+  },
+  {
+   "id": "as-45",
+   "title": "ZBLL AS 45",
+   "group": "as",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U R' U' L U' R U L' U' R' U' R U2' R'",
+    "R U2 R D R' U2 R D' R' U R' U R U2 R'",
+    "R U R' U' L U' R U L' U' R' U' R U2 R'"
+   ]
+  },
+  {
+   "id": "as-46",
+   "title": "ZBLL AS 46",
+   "group": "as",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U2' L U' R2' U L' R' U2' R U R' U' R' U R",
+    "U R U R' U' R U R2 D' R U R' D R U R U2 R'",
+    "U' R' U2 R' D R' U R D' R' U' R' U R' U R",
+    "U' R' U2 R U R' U' R' F' R U R U' R' F R U R' U R"
+   ]
+  },
+  {
+   "id": "as-47",
+   "title": "ZBLL AS 47",
+   "group": "as",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U R' U R2' D R' U2' R D' R2'",
+    "U2 R U R' U R2 D R' U2 R D' R2"
+   ]
+  },
+  {
+   "id": "as-48",
+   "title": "ZBLL AS 48",
+   "group": "as",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "F R' U' R2' U' R2' U2' R2' U' R' F'",
+    "U' R' D' R U2 R' D R U' R U R' U2 R U R'",
+    "R U R2 F' R U2 R U2 R' F R U' R'",
+    "F R' U' R2 U' R2 U2 R2 U' R' F'"
+   ]
+  },
+  {
+   "id": "as-49",
+   "title": "ZBLL AS 49",
+   "group": "as",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U R' U L' U R U' L U2' R'",
+    "U2 R U R' U L' U R U' L U2 R'",
+    "U2 R U R' U r' F R F' r U2 R'",
+    "F' R U2 R' U2 R' F2 R U R U' R' F'",
+    "U2 R U R' F' r U R' U R U2 r' F R U' R'"
+   ]
+  },
+  {
+   "id": "as-50",
+   "title": "ZBLL AS 50",
+   "group": "as",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "F U' R' U R U F' R U R2' U R2' U2' R'",
+    "F U' R' U R U F' R U R2 U R2 U2 R'",
+    "R U R' D' R2 U R U' R2 D R' U R2 U2 R'",
+    "R U R U R U' R2 D R' U R D' R U2 R'",
+    "R U R' U R U' R' U R U R' F' R U R' U' R' F R2 U' R' U2 R U' R'"
+   ]
+  },
+  {
+   "id": "as-51",
+   "title": "ZBLL AS 51",
+   "group": "as",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "F R U' R2' U2' R U R' U R2' U R' F'",
+    "F R U' R2 U2 R U R' U R2 U R' F'",
+    "R' F R F' U R U R' U2 F R' F' R",
+    "U2 R U R' F' R U R' U R U2 R' F R U' R'"
+   ]
+  },
+  {
+   "id": "as-52",
+   "title": "ZBLL AS 52",
+   "group": "as",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U2' L U' R U L' U R' U R",
+    "R' U2 L U' R U L' U R' U R",
+    "R' U R U2 R' U R U2 R D R' U' R D' R'",
+    "U2 r' F2 R F' r U R' U r' F r",
+    "U2 L' U2 R U' L U R' U L' U L"
+   ]
+  },
+  {
+   "id": "as-53",
+   "title": "ZBLL AS 53",
+   "group": "as",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U2' L R2' U2' R' U' R U2' L' U R2' U R",
+    "U' R' U2 R2 U R' F' R U R' U' R' F R2 U' R2 U R",
+    "U' R' U' F U R U' R' F' R2 U R' U' R' F R F'",
+    "U' R U' L' U R' U' R U' L U R' U' L' U L",
+    "R U R' U' L' U R U' L U' L' U R' U' L"
+   ]
+  },
+  {
+   "id": "as-54",
+   "title": "ZBLL AS 54",
+   "group": "as",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "L' U2' L U R U2' L' U' L U' R' U R U2' R'",
+    "F R U R' U R U2 R U2 R2 U' R2 U' R2 F'",
+    "R' U2 R U R' U' L U' L' U2 R U L U2 L'",
+    "R U R2 F2 R U2 R U2 R' F2 U R U2 R'",
+    "U' f R' F' R f' R' D R U R' D' R U2 F"
+   ]
+  },
+  {
+   "id": "as-55",
+   "title": "ZBLL AS 55",
+   "group": "as",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U2' R U R' U' R L U' R' U L' U2' R",
+    "R' U2 R U R' U' R F U' R' U' R U F'",
+    "R U R' U R U2 R' F R U' R' U' R U R' F' R U R' U' R' F R F'",
+    "U' R U2 R' U' R U R' U' F' R U2 R' U' R U' R' F R U' R'",
+    "U R' U2 R U R' U' R L U' R' U L' U2 R"
+   ]
+  },
+  {
+   "id": "as-56",
+   "title": "ZBLL AS 56",
+   "group": "as",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U2' L' U R' U' L R U' R' U R U2' R'",
+    "L' U2 R U' R' U2 L U R U' R' U R U2 R'",
+    "U2 r F' U2 F r' U2 R' U' R' U R' U R2",
+    "U' R' U' R f R' U R U' F' R U R' U' R' F R f'",
+    "F R' F' R U R U' R' F U R U2 R' U' R U R' F'"
+   ]
+  },
+  {
+   "id": "as-57",
+   "title": "ZBLL AS 57",
+   "group": "as",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "L' U2' R L U2' L' U2' R' U2' L U' R U' R'",
+    "U R2 U R2 F' R U2 R' U' R U' R' F R2 U' R2",
+    "U2 R U' R D R2 U' R U' R' U2 R2 D' R' U R'",
+    "U2 R U' R' U' R U' R' U2 R U R' U R' D' R U R' D R",
+    "U' z R' U' R' U R U R F' R' U2 R U R' U' R U F z'"
+   ]
+  },
+  {
+   "id": "as-58",
+   "title": "ZBLL AS 58",
+   "group": "as",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "F U R' F R F' R U' R' U R U' R' F'",
+    "U F U R' F R F' R U' R' U R U' R' F'",
+    "U' F' L' U' L U L' U' L F' L F L' U F",
+    "U' R U R' U R U' R' U R U' R' L' U2 R U R' U2 L"
+   ]
+  },
+  {
+   "id": "as-59",
+   "title": "ZBLL AS 59",
+   "group": "as",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R2' U2' R U' R' U R' U L' U R' U' L U' R'",
+    "U F' R U R' D R U R' U' D' R U' R' F",
+    "R' U R U2 R' U2 R' F' R U R U' R' F U' R",
+    "R' U R' D' R2 U2 R' U' R U' R2 D R U' R",
+    "U R2 U' R2 B R' U' R U' R' U2 R B' R2 U R2"
+   ]
+  },
+  {
+   "id": "as-60",
+   "title": "ZBLL AS 60",
+   "group": "as",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "L U' R U' R2' U L' U' R U2' L U R U2' R' L'",
+    "U' R U' R2 U2 D' R U R' U D R2 U R'",
+    "U R' U R2 U D R' U R D' U2 R2 U' R",
+    "U2 R' U' R U R' F' R U R' U' R' F R U2 R U R' U R",
+    "U' R U' R2 U2 R F' U R' U' R F R' U2 R2 U R'"
+   ]
+  },
+  {
+   "id": "as-61",
+   "title": "ZBLL AS 61",
+   "group": "as",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R2' U' R2' U' R U R2' U' R2' U R' U R2'",
+    "R U R2 F' R U2 R U' R' U' R' F R2 U' R'",
+    "U R U R' U R' U' R2 U' R' U R' U' R U R' U R",
+    "U' R' U2 R U R' U R2 U' R U R U R U' R' U' R2",
+    "U' R2 U R U' R' U' R U2 R U' R2 U' R2"
+   ]
+  },
+  {
+   "id": "as-62",
+   "title": "ZBLL AS 62",
+   "group": "as",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U2' R U R U R U R' U' R U R U' R U' R'",
+    "R U R' U R U R U R U R U' R' U' R2",
+    "U' R2 U R' U' R' U' R U2 R' U' R2 U' R2",
+    "U2 R' U' R U' R U R' U R U2 R' U' R' U R",
+    "R U' R' U R U R2 U' R U' R U R2 U R"
+   ]
+  },
+  {
+   "id": "as-63",
+   "title": "ZBLL AS 63",
+   "group": "as",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R2' U' R' U' R U R U R U R U R' U R",
+    "U' R U R' U' R' U2 R U R' U R U' R U' R'",
+    "U L' R u R2 u' R2 U R U' L",
+    "S r U R' U R U2 r' U2 S'"
+   ]
+  },
+  {
+   "id": "as-64",
+   "title": "ZBLL AS 64",
+   "group": "as",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U' R U' R U R' U' R U R2' U R2' U' R' U R U' R'",
+    "R U R' U R U' R' U R' U' R2 U' R' U R' U R",
+    "U' R2 U' R2 U' R U2 R U' R' U' R U R2",
+    "R U R' U R U' R' U' L' U' L U2 R U' R' U' L' U L",
+    "R U R' U R U2 R U' R' U' R U R U R U' R"
+   ]
+  },
+  {
+   "id": "as-65",
+   "title": "ZBLL AS 65",
+   "group": "as",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U2' R2' U2' R2' U' R2' U' R2' U R",
+    "R' U2 R2 U2 R2 U' R2 U' R2 U R",
+    "R' U2 R2 U R' U R U2 R' U2 R' U2 R",
+    "U' R' U2 R2 U R U' R' U R U R2 U' R'"
+   ]
+  },
+  {
+   "id": "as-66",
+   "title": "ZBLL AS 66",
+   "group": "as",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U R' U R U2' R'",
+    "R U R' U R U2 R'",
+    "R U R2 U' R2 U R' S R2 S'"
+   ]
+  },
+  {
+   "id": "as-67",
+   "title": "ZBLL AS 67",
+   "group": "as",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R U R2' U' R2' U' R2' U2' R2' U2' R'",
+    "R U R2 U' R2 U' R2 U2 R2 U2 R'",
+    "U R U2 R' U2 R' U2 R U R' U R2 U2 R'",
+    "U2 R' U' R2 U R U R' U' R U R2 U2 R'"
+   ]
+  },
+  {
+   "id": "as-68",
+   "title": "ZBLL AS 68",
+   "group": "as",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U2' R U R' U R",
+    "U' R' U2 R U R' U R",
+    "U L' U2 L U L' U L"
+   ]
+  },
+  {
+   "id": "as-69",
+   "title": "ZBLL AS 69",
+   "group": "as",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U' R U R U R' U' R' U R U R U' R'",
+    "U' R' U' R U R U R' U' R' U R U R U' R'",
+    "R' F' U' F U R F U R U' R' F'",
+    "U F' L' U' L U F U' F U R U' R' F'",
+    "U' R' U2 R2 U R U R U' R' U' R2 U R"
+   ]
+  },
+  {
+   "id": "as-70",
+   "title": "ZBLL AS 70",
+   "group": "as",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R2' U' R' U' R2' U R U R2' U R' U R",
+    "U' R U R' U' R' U2 R U R U' R' U R' U R",
+    "R U R' U R2 U R U R2 U' R' U' R2",
+    "U' R2 U' R' U' R2 U R U R2 U R' U R",
+    "R U R' U R U' R' U' R' U2 R U R U' R2 U2 R"
+   ]
+  },
+  {
+   "id": "as-71",
+   "title": "ZBLL AS 71",
+   "group": "as",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R' U2' R2' U R2' U R U' R U' R'",
+    "U' R' U2 R2 U R2 U R U' R U' R'",
+    "U2 R' U' R U' R U R2 U R2 U2 R'",
+    "U L' U2 L2 U L2 U L U' L U' L'"
+   ]
+  },
+  {
+   "id": "as-72",
+   "title": "ZBLL AS 72",
+   "group": "as",
+   "goal": "zbll",
+   "setup": "",
+   "algs": [
+    "R2' U R' U R U2' R U2' R U R' U R2' U R'",
+    "R U R' U' R U R' U R U R U2 R' U' R U' R' U R'",
+    "U' R' F R U R' U' R' F' R U' R' D' R U2 R' D R2",
+    "R U R' U R U2 R' U R U R' U R' U' R2 U' R' U R' U R",
+    "R U R' U R U2 R' U' M2 U M U2 M' U M2"
+   ]
+  }
+ ]
+}

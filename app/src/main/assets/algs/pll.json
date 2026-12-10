@@ -1,0 +1,288 @@
+{
+ "id": "pll",
+ "title": "PLL",
+ "method": "cfop",
+ "puzzle": "cube3",
+ "source": "SpeedCubeDB",
+ "cases": [
+  {
+   "id": "PLL Aa",
+   "title": "Aa",
+   "group": "Adj Swap",
+   "goal": "pll",
+   "setup": "R2 B2 R F R' B2 R F' R",
+   "algs": [
+    "x R' U R' D2 R U' R' D2 R2 x'",
+    "y' x L2 D2 L' U' L D2 L' U L'",
+    "l' U R' D2 R U' R' D2 R2 x'",
+    "y x' R2 D2 R' U' R D2 R' U R' x"
+   ]
+  },
+  {
+   "id": "PLL Ab",
+   "title": "Ab",
+   "group": "Adj Swap",
+   "goal": "pll",
+   "setup": "R' F R' B2 R F' R' B2 R2",
+   "algs": [
+    "x R2 D2 R U R' D2 R U' R x'",
+    "y' x L U' L D2 L' U L D2 L2",
+    "y x' R U' R D2 R' U R D2 R2 x",
+    "R' B' R U' R D R' U R D' R2 B R"
+   ]
+  },
+  {
+   "id": "PLL E",
+   "title": "E",
+   "group": "Opp Swap",
+   "goal": "pll",
+   "setup": "F R B R' F' R B' R' F R B' R' F' R B R'",
+   "algs": [
+    "x' R U' R' D R U R' D' R U R' D R U' R' D' x",
+    "y U x' R U' R' D R U R' D' R U R' D R U' R' D' x",
+    "y U R' U' R' D' R U' R' D R U R' D' R U R' D R2",
+    "U R2 U F' R' U R U' R' U R U' R' U R U' F U' R2",
+    "y U x' L' U L D' L' U' L D L' U' L D' L' U L D"
+   ]
+  },
+  {
+   "id": "PLL F",
+   "title": "F",
+   "group": "Adj Swap",
+   "goal": "pll",
+   "setup": "R' U' R U' R' U R U R2 F' R U R U' R' F U R",
+   "algs": [
+    "R' U' F' R U R' U' R' F R2 U' R' U' R U R' U R",
+    "y U' R' U' F' R U R' U' R' F R2 U' R' U' R U R' U R",
+    "y U' R' F R f' R' F R2 U R' U' R' F' R2 U R' S",
+    "U' R' U R U' R2 F' U' F U R F R' F' R2",
+    "y U' R2 F R F' R' U' F' U F R2 U R' U' R"
+   ]
+  },
+  {
+   "id": "PLL Ga",
+   "title": "Ga",
+   "group": "Adj Swap",
+   "goal": "pll",
+   "setup": "R' U' R D' U R2 U R' U R U' R U' R2 D",
+   "algs": [
+    "R2 U R' U R' U' R U' R2 D U' R' U R D'",
+    "R2 u R' U R' U' R u' R2 F' U F",
+    "L2 F2 L' U2 L' U2 L F' L' U' L U L F' L2"
+   ]
+  },
+  {
+   "id": "PLL Gb",
+   "title": "Gb",
+   "group": "Adj Swap",
+   "goal": "pll",
+   "setup": "R2 U R' U R' U' R U' R2 D U' R' U R D'",
+   "algs": [
+    "R' U' R U D' R2 U R' U R U' R U' R2 D",
+    "D R' U' R U D' R2 U R' U R U' R U' R2",
+    "y F' U' F R2 u R' U R U' R u' R2",
+    "R' d' F R2 u R' U R U' R u' R2"
+   ]
+  },
+  {
+   "id": "PLL Gc",
+   "title": "Gc",
+   "group": "Adj Swap",
+   "goal": "pll",
+   "setup": "D' R U R' U' D R2 U' R U' R' U R' U R2",
+   "algs": [
+    "R2 U' R U' R U R' U R2 D' U R U' R' D",
+    "y2 R2 F2 R U2 R U2 R' F R U R' U' R' F R2",
+    "D R2 U' R U' R U R' U R2 D' U R U' R'",
+    "R2 u' R U' R U R' u R2 f R' f'"
+   ]
+  },
+  {
+   "id": "PLL Gd",
+   "title": "Gd",
+   "group": "Adj Swap",
+   "goal": "pll",
+   "setup": "R2 U' R U' R U R' U R2 D' U R U' R' D",
+   "algs": [
+    "R U R' U' D R2 U' R U' R' U R' U R2 D'",
+    "D' R U R' U' D R2 U' R U' R' U R' U R2",
+    "R U R' y' R2 u' R U' R' U R' u R2",
+    "y R2 F' R U R U' R' F' R U2 R' U2 R' F2 R2"
+   ]
+  },
+  {
+   "id": "PLL H",
+   "title": "H",
+   "group": "EPLL",
+   "goal": "pll",
+   "setup": "R2 L2 D' R2 L2 U2 R2 L2 D' R2 L2",
+   "algs": [
+    "M2 U' M2 U2 M2 U' M2",
+    "M2 U M2 U2 M2 U M2",
+    "R2 S2 R2 U' R2 S2 R2",
+    "M2 U2 M2 U M2 U2 M2"
+   ]
+  },
+  {
+   "id": "PLL Ja",
+   "title": "Ja",
+   "group": "Adj Swap",
+   "goal": "pll",
+   "setup": "L' R' U2 R U R' U2 L U' R",
+   "algs": [
+    "R' U L' U2 R U' R' U2 R L",
+    "y U' R' U L' U2 R U' R' U2 R L",
+    "y2 U' x R2 F R F' R U2 r' U r U2 x'",
+    "U' L' U' L F L' U' L U L F' L2 U L",
+    "U' R U' L' U R' U2 L U' L' U2 L"
+   ]
+  },
+  {
+   "id": "PLL Jb",
+   "title": "Jb",
+   "group": "Adj Swap",
+   "goal": "pll",
+   "setup": "R U R2 F' R U R U' R' F R U' R'",
+   "algs": [
+    "R U R' F' R U R' U' R' F R2 U' R'",
+    "R U2 R' U' R U2 L' U R' U' L",
+    "r' F R F' r U2 R' U R U2 R'",
+    "L' U R U' L U2 R' U R U2 R'"
+   ]
+  },
+  {
+   "id": "PLL Na",
+   "title": "Na",
+   "group": "Opp Swap",
+   "goal": "pll",
+   "setup": "R U R' U2 R U R2 F' R U R U' R' F R U' R' U' R U' R'",
+   "algs": [
+    "R U R' U R U R' F' R U R' U' R' F R2 U' R' U2 R U' R'",
+    "F' R U R' U' R' F R2 F U' R' U' R U F' R'",
+    "R F U' R' U R U F' R2 F' R U R U' R' F",
+    "r' D r U2 r' D r U2 r' D r U2 r' D r U2 r' D r"
+   ]
+  },
+  {
+   "id": "PLL Nb",
+   "title": "Nb",
+   "group": "Opp Swap",
+   "goal": "pll",
+   "setup": "F L' U' L U L F' L2 F' U L U L' U' F L",
+   "algs": [
+    "F r' F' r U r U' r2 D' F r U r' F' D r",
+    "R' U R U' R' F' U' F R U R' F R' F' R U' R",
+    "r' D' F r U' r' F' D r2 U r' U' r' F r F'",
+    "R' U L' U2 R U' L R' U L' U2 R U' L",
+    "R' U R U' R' F' U' F R U R' U' R U' f R f'"
+   ]
+  },
+  {
+   "id": "PLL Ra",
+   "title": "Ra",
+   "group": "Adj Swap",
+   "goal": "pll",
+   "setup": "R U2 R D R' U R D' R' U' R' U R U R'",
+   "algs": [
+    "R U' R' U' R U R D R' U' R D' R' U2 R'",
+    "y U' R U' R' U' R U R D R' U' R D' R' U2 R'",
+    "y U' R U R' F' R U2 R' U2 R' F R U R U2 R'",
+    "U' L U2 L' U2 L F' L' U' L U L F L2",
+    "y U' R U' R' U' R U R' U R' D' R U' R' D R2 U R'"
+   ]
+  },
+  {
+   "id": "PLL Rb",
+   "title": "Rb",
+   "group": "Adj Swap",
+   "goal": "pll",
+   "setup": "R' U R U R' U' R' D' R U R' D R U2 R",
+   "algs": [
+    "R' U2 R U2 R' F R U R' U' R' F' R2",
+    "y R2 F R U R U' R' F' R U2 R' U2 R",
+    "R' U2 R' D' R U' R' D R U R U' R' U' R",
+    "y R' U R U R' U' R' D' R U R' D R U2 R"
+   ]
+  },
+  {
+   "id": "PLL T",
+   "title": "T",
+   "group": "Adj Swap",
+   "goal": "pll",
+   "setup": "F R U' R' U R U R2 F' R U R U' R'",
+   "algs": [
+    "R U R' U' R' F R2 U' R' U' R U R' F'",
+    "l b d' L' U' F U2 L' U' L' U L U' f' S M r u E U' R'",
+    "R U R' U' R' F R2 U' R' U F' L' U L",
+    "R2 u R2 u' R2 F2 u' F2 u F2"
+   ]
+  },
+  {
+   "id": "PLL Ua",
+   "title": "Ua",
+   "group": "EPLL",
+   "goal": "pll",
+   "setup": "R2 L2 D' R' L B2 R L' D' R2 L2",
+   "algs": [
+    "M2 U M' U2 M U M2",
+    "y2 M2 U M U2 M' U M2",
+    "R U R' U R' U' R2 U' R' U R' U R",
+    "y R2 U' S' U2 S U' R2",
+    "y2 R U' R U R U R U' R' U' R2"
+   ]
+  },
+  {
+   "id": "PLL Ub",
+   "title": "Ub",
+   "group": "EPLL",
+   "goal": "pll",
+   "setup": "R2 L2 D R' L B2 R L' D R2 L2",
+   "algs": [
+    "M2 U' M' U2 M U' M2",
+    "y2 M2 U' M U2 M' U' M2",
+    "R' U R' U' R' U' R' U R U R2",
+    "y2 R2 U R U R' U' R' U' R' U R'"
+   ]
+  },
+  {
+   "id": "PLL V",
+   "title": "V",
+   "group": "Opp Swap",
+   "goal": "pll",
+   "setup": "D2 R' U R D' R2 U' R' U R' U R' D' R U2 R'",
+   "algs": [
+    "R' U R' U' y R' F' R2 U' R' U R' F R F",
+    "R' U R' U' R D' R' D R' U D' R2 U' R2 D R2",
+    "R' U R U' R' f' U' R U2 R' U' R U' R' f R",
+    "y R U' R U R' D R D' R U' D R2 U R2 D' R2"
+   ]
+  },
+  {
+   "id": "PLL Y",
+   "title": "Y",
+   "group": "Opp Swap",
+   "goal": "pll",
+   "setup": "F R' F' R U R U' R' F R U' R' U R U R' F'",
+   "algs": [
+    "F R U' R' U' R U R' F' R U R' U' R' F R F'",
+    "F R' F R2 U' R' U' R U R' F' R U R' U' F'",
+    "R2 U' R2 U' R2 U F U F' R2 F U' F'",
+    "F R' F' R U R U' R2 U' R U R f' U' f"
+   ]
+  },
+  {
+   "id": "PLL Z",
+   "title": "Z",
+   "group": "EPLL",
+   "goal": "pll",
+   "setup": "R L' B2 R2 L2 F2 R L' U' R2 L2 D' R2 L2",
+   "algs": [
+    "M2 U M2 U M' U2 M2 U2 M' U2",
+    "M2 U M2 U M' U2 M2 U2 M'",
+    "M' U' M2 U' M2 U' M' U2 M2",
+    "y M2 U' M2 U' M' U2 M2 U2 M'",
+    "y M' U M2 U M2 U M' U2 M2"
+   ]
+  }
+ ]
+}

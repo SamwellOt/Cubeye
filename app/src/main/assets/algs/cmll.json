@@ -1,0 +1,558 @@
+{
+ "id": "cmll",
+ "title": "CMLL",
+ "method": "roux",
+ "puzzle": "cube3",
+ "source": "SpeedCubeDB + Bradley K. Hobbs",
+ "cases": [
+  {
+   "id": "O Adjacent",
+   "title": "O Adjacent",
+   "group": "Solved",
+   "goal": "cmll",
+   "setup": "R U R2 F' R U R U' R' F R U' R'",
+   "algs": [
+    "R U R' F' R U R' U' R' F R2 U' R'",
+    "R U R' U' R' F R2 U' R' U' R U R' F'",
+    "r U R' F' R U R' U' R' F R2 U' r'",
+    "R U2 R' U' R U2 r' F R' F' r"
+   ]
+  },
+  {
+   "id": "O Diagonal",
+   "title": "O Diagonal",
+   "group": "Solved",
+   "goal": "cmll",
+   "setup": "F R' F' R U R U' R' F R U' R' U R U R' F'",
+   "algs": [
+    "F R U' R' U' R U R' F' R U R' U' R' F R F'",
+    "R U' R2 F R F' R U' B U2 B' R'",
+    "F R' F R2 U' R' U' R U R' F' R U R' U' F'",
+    "r2 D' r U' r' D r2 F' r' U r F"
+   ]
+  },
+  {
+   "id": "H Columns",
+   "title": "H Columns",
+   "group": "H",
+   "goal": "cmll",
+   "setup": "R U R' U R U' R' U R U2 R'",
+   "algs": [
+    "U R U R' U R U' R' U R U2 R'",
+    "R U2 R' U' R U R' U' R U' R'",
+    "r U' r' U' r U r' U r U r'",
+    "r U' r' U' r U' r' U r U r'"
+   ]
+  },
+  {
+   "id": "H Rows",
+   "title": "H Rows",
+   "group": "H",
+   "goal": "cmll",
+   "setup": "F U R U' R' U R U' R' U R U' R' F'",
+   "algs": [
+    "F R U R' U' R U R' U' R U R' U' F'",
+    "F U R U' R' U R U' R' U R U' R' F'",
+    "F U' R2 D R' U2 R D' R2 U F'",
+    "F R U r' U' R U R' U' R U R' M' U' F'"
+   ]
+  },
+  {
+   "id": "H Column",
+   "title": "H Column",
+   "group": "H",
+   "goal": "cmll",
+   "setup": "F U R U' R' U R U2 R' U' R U R' F' U'",
+   "algs": [
+    "R' F2 D R2 U R2 D' F2 R",
+    "U R U2 R2 F R F' U2 R' F R F'",
+    "U' F R U R' U' R U' R' U R U R' F'",
+    "U F R U R' U' F' R U R' U' R' F R F'"
+   ]
+  },
+  {
+   "id": "H Row",
+   "title": "H Row",
+   "group": "H",
+   "goal": "cmll",
+   "setup": "R' M F R F' R M' U' R' U' R U' R' U",
+   "algs": [
+    "U2 r U' r2 D' r U' r' D r2 U r'",
+    "U' R U R' U R U r' F R' F' r",
+    "U' R U R' U R U L' U R' U' L",
+    "U2 R U' R2 D' r U' r' D R2 U R'"
+   ]
+  },
+  {
+   "id": "Pi Right Bar",
+   "title": "Pi Right Bar",
+   "group": "Pi",
+   "goal": "cmll",
+   "setup": "F U R U' R' U R U' R' F'",
+   "algs": [
+    "F R U R' U' R U R' U' F'",
+    "r' U r2 U' r2 U' r2 U r'",
+    "U2 F U R U' R' U R U' R' F'",
+    "R U2 R2 U' R2 U' R2 U2 R"
+   ]
+  },
+  {
+   "id": "Pi Down Slash",
+   "title": "Pi Down Slash",
+   "group": "Pi",
+   "goal": "cmll",
+   "setup": "R U2 R' U' R U R' U2 R' F R F' U'",
+   "algs": [
+    "U2 L' U2 L U L' U' L U2 L F' L' F",
+    "U F R' F' R U2 R U' R' U R U2 R'",
+    "U F U R U' R2 F' R U2 R U2 R'",
+    "U M F R' F' r U2 R U' R' U R U2 R'",
+    "R' U2 R U R' U' R U2 R f' U' f"
+   ]
+  },
+  {
+   "id": "Pi X",
+   "title": "Pi X",
+   "group": "Pi",
+   "goal": "cmll",
+   "setup": "F U R U' R' U F' U' R' F' R U",
+   "algs": [
+    "R' F2 D R2 U' R2 D' F2 R",
+    "U' R' F R U F U' R U R' U' F'",
+    "r' F2 D R2 U' R2 D' F2 r",
+    "U' F R U' R' U' R U R' U R U' R' F'"
+   ]
+  },
+  {
+   "id": "Pi Up Slash",
+   "title": "Pi Up Slash",
+   "group": "Pi",
+   "goal": "cmll",
+   "setup": "F R' F' R U2 R U' R' U R U2 R'",
+   "algs": [
+    "R U2 R' U' R U R' U2 R' F R F'",
+    "R U2 R' U2 R' F R2 U R' U' F'",
+    "R U2 R' U' R U R' U2 r' F R F' M'",
+    "R U R' U' R' F R2 U R' U' R U R' U' F'"
+   ]
+  },
+  {
+   "id": "Pi Columns",
+   "title": "Pi Columns",
+   "group": "Pi",
+   "goal": "cmll",
+   "setup": "R M' U' R2 M2 D' R M' U' R' M D R2 M2 U R' M U",
+   "algs": [
+    "U' r U' r2 D' r U r' D r2 U r'",
+    "U2 R' F R F' r U' r' U' R U' R'",
+    "U2 R' F R F' r U' R' U' R U' r'",
+    "U2 L' U R U' L U' R' U' R U' R'"
+   ]
+  },
+  {
+   "id": "Pi Left Bar",
+   "title": "Pi Left Bar",
+   "group": "Pi",
+   "goal": "cmll",
+   "setup": "R' U2 R U R' F R' F' R U R U",
+   "algs": [
+    "U' R' U' R' F R F' R U' R' U2 R",
+    "R' F' U' F U' R U R' U R",
+    "U2 R U R' U R U' B U' B' R'",
+    "U' r U R' U R' F R F' R U' R' U R U2 r'"
+   ]
+  },
+  {
+   "id": "U Up Slash",
+   "title": "U Up Slash",
+   "group": "U",
+   "goal": "cmll",
+   "setup": "R U2 R D R' U2 R D' R2 U2",
+   "algs": [
+    "U2 R2 D R' U2 R D' R' U2 R'",
+    "U2 R r D r' U2 r D' r' U2 R'",
+    "F R' F' U2 R U R U' R' U R' U R",
+    "L2 D L' U2 L D' L' U2 L'"
+   ]
+  },
+  {
+   "id": "U Down Slash",
+   "title": "U Down Slash",
+   "group": "U",
+   "goal": "cmll",
+   "setup": "R' U2 R' D' R U2 R' D R2",
+   "algs": [
+    "R2 D' R U2 R' D R U2 R",
+    "R' F R U R' F R U F U2 F'",
+    "U2 L2 D' L U2 L' D L U2 L",
+    "l' U l U l' U l U F U2 F'"
+   ]
+  },
+  {
+   "id": "U Bottom Row",
+   "title": "U Bottom Row",
+   "group": "U",
+   "goal": "cmll",
+   "setup": "R' F' R U R2 F2 U' F' U F' R2",
+   "algs": [
+    "R' U' R U' R' U2 R2 U R' U R U2 R'",
+    "U' R2 F2 r U r' F R2 U2 r' U' r",
+    "R2 F U' F U F2 R2 U' R' F R",
+    "U2 R U R' U R U2 R2 U' R U' R' U2 R"
+   ]
+  },
+  {
+   "id": "U Rows",
+   "title": "U Rows",
+   "group": "U",
+   "goal": "cmll",
+   "setup": "F U R2 D R' U' R D' R2 F' U",
+   "algs": [
+    "U' F R2 D R' U R D' R2 U' F'",
+    "F U R2 D R' U' R D' R2 F'",
+    "U' R' U' R F R2 D' R U R' D R2 U' F'",
+    "R' F R U' R' U' R U R' F' R U R' U' R' F R F' R"
+   ]
+  },
+  {
+   "id": "U X",
+   "title": "U X",
+   "group": "U",
+   "goal": "cmll",
+   "setup": "R' M D' R M' U R' M D R M' U' R M' U R' M U2",
+   "algs": [
+    "U' R' D R U' R U' R' U R' D' R U",
+    "U2 r U' r' U r' D' r U' r' D r",
+    "F R U' R' U R U R' U R U' R' F'",
+    "r' U r' D' r U r' D r U' r",
+    "U' R' D R U' R U' R' U R' D' R"
+   ]
+  },
+  {
+   "id": "U Upper Row",
+   "title": "U Upper Row",
+   "group": "U",
+   "goal": "cmll",
+   "setup": "F U R U' R' F' U",
+   "algs": [
+    "U' F R U R' U' F'",
+    "U F U R U' R' F'",
+    "U' F U' R' U R U F' R' U2 R",
+    "R' F' U' F U R"
+   ]
+  },
+  {
+   "id": "T Left Bar",
+   "title": "T Left Bar",
+   "group": "T",
+   "goal": "cmll",
+   "setup": "F R' F' R M' U R U' R' M U",
+   "algs": [
+    "U' R U R' U' R' F R F'",
+    "U' r U R' U' r' F R F'",
+    "y' R U R' U' R' F R F'",
+    "U L U L' U' L' f U f'"
+   ]
+  },
+  {
+   "id": "T Right Bar",
+   "title": "T Right Bar",
+   "group": "T",
+   "goal": "cmll",
+   "setup": "F' L F L' M' U' L' U L M U'",
+   "algs": [
+    "U L' U' L U L F' L' F",
+    "U r' F' r U r U' r' F",
+    "U' F R U' R' U R U R' F'",
+    "U2 R' U' R' D' R U R' D R2"
+   ]
+  },
+  {
+   "id": "T Rows",
+   "title": "T Rows",
+   "group": "T",
+   "goal": "cmll",
+   "setup": "F2 R U' R' U R U R2 F' R F'",
+   "algs": [
+    "R U2 R' U' R U' R2 U2 R U R' U R",
+    "F R' F R2 U' R' U' R U R' F2",
+    "r' U r U2 R2 F' r U' r' F2 R2",
+    "U' R U R' U R U2 R2 F' r U' r' F2 R"
+   ]
+  },
+  {
+   "id": "T Bottom Row",
+   "title": "T Bottom Row",
+   "group": "T",
+   "goal": "cmll",
+   "setup": "R' F R' F' R2 U2 R' M U' R M'",
+   "algs": [
+    "R' U R U2 L' R' U R U' L",
+    "r' U r U2 R2 F R F' R",
+    "R U R2 F R F' U r U r'",
+    "U2 r U' r' U' F R' F' R2 U' R'",
+    "R' U r U2 R2 F R F' r"
+   ]
+  },
+  {
+   "id": "T Top Row",
+   "title": "T Top Row",
+   "group": "T",
+   "goal": "cmll",
+   "setup": "R M' U' R' M U R' M D' R M' U' R' M D R M'",
+   "algs": [
+    "r' D' r U r' D r U' r U r'",
+    "U R' D R U' R U R' U R' D' R",
+    "U2 F R U R' U' R U' R' U' R U R' F'",
+    "R F R' U' R F' R' U R' F' R"
+   ]
+  },
+  {
+   "id": "T Columns",
+   "title": "T Columns",
+   "group": "T",
+   "goal": "cmll",
+   "setup": "R' U R2 D R' M U2 R M' D' R2 U' R",
+   "algs": [
+    "R' U R2 D r' U2 r D' R2 U' R",
+    "U2 r U' r2 D' r U2 r' D r2 U r'",
+    "U2 r2 D' r U r' D r2 U' r' U' r",
+    "U2 R' F R2 F R' U2 R F' R2 F' R"
+   ]
+  },
+  {
+   "id": "Sune Left Bar",
+   "title": "Sune Left Bar",
+   "group": "Sune",
+   "goal": "cmll",
+   "setup": "R U2 R' U' R U' R' U'",
+   "algs": [
+    "U R U R' U R U2 R'",
+    "R' U2 R U R' U R",
+    "U r U R' U R U2 r'",
+    "U' L U L' U L U2 L'"
+   ]
+  },
+  {
+   "id": "Sune X",
+   "title": "Sune X",
+   "group": "Sune",
+   "goal": "cmll",
+   "setup": "F' L F L' U2 L' U2 L U'",
+   "algs": [
+    "U L' U2 L U2 r U' r' F",
+    "U r' F2 r U2 r U' r' F",
+    "U L' U2 L U2 L F' L' F",
+    "U R' F2 R U2 R U' r' F M'"
+   ]
+  },
+  {
+   "id": "Sune Up Slash",
+   "title": "Sune Up Slash",
+   "group": "Sune",
+   "goal": "cmll",
+   "setup": "R U2 R' U2 R' F R F' U'",
+   "algs": [
+    "U F R' F' R U2 R U2 R'",
+    "U M F R' F' R U2 R U2 r'",
+    "U M F R' F' r U2 R U2 R'",
+    "U F U R U' R2 F' R U R U' R'"
+   ]
+  },
+  {
+   "id": "Sune Columns",
+   "title": "Sune Columns",
+   "group": "Sune",
+   "goal": "cmll",
+   "setup": "R2 D R' U R D' R' U R' U' R U' R'",
+   "algs": [
+    "U R U R' U' R' F R F' R U R' U R U2 R'",
+    "R U R' U R U' R D R' U' R D' R2",
+    "U2 r' F' r2 U R' F' r' F R2 U' R'",
+    "F R' U2 R F' R' F U2 F' R"
+   ]
+  },
+  {
+   "id": "Sune Right Bar",
+   "title": "Sune Right Bar",
+   "group": "Sune",
+   "goal": "cmll",
+   "setup": "R U2 R' F R' F' R U' R U' R' U",
+   "algs": [
+    "U' R U R' U R' F R F' R U2 R'",
+    "U' R U R' U r' F R F' r U2 R'",
+    "U' R U R' F' R U R' U R U2 R' F R U' R'",
+    "U L U L' U z' U' L D L' U z U2 L'"
+   ]
+  },
+  {
+   "id": "Sune Down Slash",
+   "title": "Sune Down Slash",
+   "group": "Sune",
+   "goal": "cmll",
+   "setup": "L' U R U' L U R' U'",
+   "algs": [
+    "U R U' L' U R' U' L",
+    "U r U' r' F R' F' R",
+    "U R U' r' F R' F' r",
+    "U' L U' R' U L' U' R"
+   ]
+  },
+  {
+   "id": "Anti Sune Right Bar",
+   "title": "Anti Sune Right Bar",
+   "group": "Anti Sune",
+   "goal": "cmll",
+   "setup": "R' U2 R U R' U R U'",
+   "algs": [
+    "U R' U' R U' R' U2 R",
+    "U2 R U2 R' U' R U' R'",
+    "U' L' U' L U' L' U2 L",
+    "U r' U' R U' R' U2 r"
+   ]
+  },
+  {
+   "id": "Anti Sune Columns",
+   "title": "Anti Sune Columns",
+   "group": "Anti Sune",
+   "goal": "cmll",
+   "setup": "R U R' U R U' R D R' U' R D' R2 U",
+   "algs": [
+    "U2 R U R2 F' r F R U' r2 F r",
+    "U' R2 D R' U R D' R' U R' U' R U' R'",
+    "U2 R' U' R U' R' U R' D' R U R' D R2",
+    "U' R' F U2 F' R F R' U2 R F'"
+   ]
+  },
+  {
+   "id": "Anti Sune Down Slash",
+   "title": "Anti Sune Down Slash",
+   "group": "Anti Sune",
+   "goal": "cmll",
+   "setup": "L' U2 L U2 L F' L' F U",
+   "algs": [
+    "U' F' L F L' U2 L' U2 L",
+    "U' F' r U r' U2 r' F2 r",
+    "U' F' r U r' U2 L' U2 L",
+    "U2 F R U' R' U R U2 R' U' F'"
+   ]
+  },
+  {
+   "id": "Anti Sune X",
+   "title": "Anti Sune X",
+   "group": "Anti Sune",
+   "goal": "cmll",
+   "setup": "F R' F' R U2 R U2 R' U",
+   "algs": [
+    "U' R U2 R' U2 R' F R F'",
+    "U' R U2 R' U2 r' F R F' M'",
+    "U' R U R' U' R' F R2 U R' U' F'",
+    "U' r U2 R' U2 R' F R F' M'"
+   ]
+  },
+  {
+   "id": "Anti Sune Up Slash",
+   "title": "Anti Sune Up Slash",
+   "group": "Anti Sune",
+   "goal": "cmll",
+   "setup": "R U' L' U R' U' L U",
+   "algs": [
+    "U' R' F R F' r U r'",
+    "U' r' F R F' r U R'",
+    "U' L' U R U' L U R'",
+    "U R' U L U' R U L'"
+   ]
+  },
+  {
+   "id": "Anti Sune Left Bar",
+   "title": "Anti Sune Left Bar",
+   "group": "Anti Sune",
+   "goal": "cmll",
+   "setup": "R' U' F R' F' R U' R U R' U R",
+   "algs": [
+    "U R U2 R' F R' F' R U' R U' R'",
+    "R' U' R U' R' U R' F R F' U R",
+    "U R U2 r' F R' F' r U' R U' R'",
+    "U L' U' L U' L F' L' F L' U2 L"
+   ]
+  },
+  {
+   "id": "L Best",
+   "title": "L Best",
+   "group": "L",
+   "goal": "cmll",
+   "setup": "R' U' R' D' R U R' D R2",
+   "algs": [
+    "U' F' r U r' U' r' F r",
+    "U2 F R U' R' U' R U R' F'",
+    "R2 D' R U' R' D R U R",
+    "U' F' L F L' U' L' U L"
+   ]
+  },
+  {
+   "id": "L Good",
+   "title": "L Good",
+   "group": "L",
+   "goal": "cmll",
+   "setup": "R M' U R' U' R' M F R F' U2",
+   "algs": [
+    "U2 F R' F' R U R U' R'",
+    "U2 F R' F' r U R U' r'",
+    "U2 R U R' U' R' F R F' R U R' U' R' F R F'",
+    "U' r U' r' U' F' U F"
+   ]
+  },
+  {
+   "id": "L Pure",
+   "title": "L Pure",
+   "group": "L",
+   "goal": "cmll",
+   "setup": "R U R' U R U' R' U R U' R' U R U2 R'",
+   "algs": [
+    "R U2 R' U' R U R' U' R U R' U' R U' R'",
+    "R U R' U R U' R' U R U' R' U R U2 R'",
+    "U' R' U2 R U R' U' R U R' U' R U R' U R",
+    "R U R' U r U' R' U R U' R' U R U2 r'"
+   ]
+  },
+  {
+   "id": "L Front Commutator",
+   "title": "L Front Commutator",
+   "group": "L",
+   "goal": "cmll",
+   "setup": "F R' F' R U2 F R' F' R U' R U' R'",
+   "algs": [
+    "U2 R U2 R D R' U2 R D' R2",
+    "U2 R U2 r D r' U2 r D' r' R'",
+    "R U R' U R' F R F' U2 R' F R F'",
+    "U r' D' r U2 r' D r U2 r U r'"
+   ]
+  },
+  {
+   "id": "L Diagonal",
+   "title": "L Diagonal",
+   "group": "L",
+   "goal": "cmll",
+   "setup": "R2 F' R U R U' R' F R U' R' U R",
+   "algs": [
+    "R' U' R U R' F' R U R' U' R' F R2",
+    "U2 R U2 R2 F R F' R U2 R'",
+    "U2 r U2 R2 F R F' R U2 r'",
+    "U R U2 R' F R' F' R2 U2 R'"
+   ]
+  },
+  {
+   "id": "L Back Commutator",
+   "title": "L Back Commutator",
+   "group": "L",
+   "goal": "cmll",
+   "setup": "R2 D' R U2 R' D R U2 R U'",
+   "algs": [
+    "U R' U2 R' D' R U2 R' D R2",
+    "U2 R U R' U' R' F R2 U' R' U R U R' F'",
+    "U2 r D r' U2 r D' r' U2 r' U' r",
+    "U R' U2 r' D' r U2 r' D r R"
+   ]
+  }
+ ]
+}

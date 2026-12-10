@@ -1,0 +1,87 @@
+{
+ "id": "pbl",
+ "title": "Ortega PBL",
+ "method": "cube2",
+ "puzzle": "cube2",
+ "source": "SpeedCubeDB",
+ "cases": [
+  {
+   "id": "PBL Adj",
+   "title": "Adj",
+   "group": "",
+   "goal": "pbl",
+   "setup": "R U R2 F' R U R U' R' F R U' R' U' D",
+   "algs": [
+    "y R U R' F' R U R' U' R' F R2 U' R'",
+    "y R' F R F' R U2 R' U R U2 R'",
+    "y R U R' U' R' F R2 U' R' U' R U R' F'",
+    "y2 R' F R' F2 R U' R' F2 R2"
+   ]
+  },
+  {
+   "id": "PBL Opp",
+   "title": "Opp",
+   "group": "",
+   "goal": "pbl",
+   "setup": "F2 U' R U' R' U F2 U R U R'",
+   "algs": [
+    "R U' R' U' F2 U' R U R' U F2",
+    "F R U' R' U' R U R' F' R U R' U' R' F R F'",
+    "R U' R' U' F2 U' R U R' D R2",
+    "F R' F R2 U' R' U' R U R' F' R U R' U' F'"
+   ]
+  },
+  {
+   "id": "PBL Opp Opp",
+   "title": "Opp Opp",
+   "group": "",
+   "goal": "pbl",
+   "setup": "R2 F2 R2",
+   "algs": [
+    "R2 F2 R2",
+    "R2 B2 R2",
+    "x R2 U2 R2",
+    "x' R2 U2 R2"
+   ]
+  },
+  {
+   "id": "PBL Adj Adj",
+   "title": "Adj Adj",
+   "group": "",
+   "goal": "pbl",
+   "setup": "R2 U R2 U2 B2 U R2",
+   "algs": [
+    "R2 U' B2 U2 R2 U' R2",
+    "y2 R2 U' R2 U2 F2 U' R2",
+    "R2 U R2 U2 F2 U F2",
+    "R2 U' F2 U2 R2 U' B2"
+   ]
+  },
+  {
+   "id": "PBL Adj Opp",
+   "title": "Adj Opp",
+   "group": "",
+   "goal": "pbl",
+   "setup": "R U' R F2 R' U R'",
+   "algs": [
+    "R U' R F2 R' U R'",
+    "R' F R' F2 R U' R",
+    "y2 R' U R' F2 R F' R",
+    "y2 R' U L' U2 R U' L"
+   ]
+  },
+  {
+   "id": "PBL Opp Adj",
+   "title": "Opp Adj",
+   "group": "",
+   "goal": "pbl",
+   "setup": "R2 U R2 U' R2 U R2 U' R2 U' D",
+   "algs": [
+    "y R2 U R2 U' R2 U R2 U' R2",
+    "R' D R' F2 R D' R",
+    "y R2 U' R2 U R2 U' R2 U R2",
+    "z2 R U' R F2 R' U R'"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,527 @@
+{
+ "id": "cll",
+ "title": "CLL",
+ "method": "cube2",
+ "puzzle": "cube2",
+ "source": "SpeedCubeDB",
+ "cases": [
+  {
+   "id": "CLL AS 1",
+   "title": "AS 1",
+   "group": "AS",
+   "goal": "cll",
+   "setup": "R U R' U R U2 R' U' D",
+   "algs": [
+    "y R U2 R' U' R U' R'",
+    "R' U' R U' R' U2 R",
+    "y2 L' U' L U' L' U2 L",
+    "U2 L' U' L U' L' U2 L"
+   ]
+  },
+  {
+   "id": "CLL AS 2",
+   "title": "AS 2",
+   "group": "AS",
+   "goal": "cll",
+   "setup": "R U R' U R' F R F' R U2 R'",
+   "algs": [
+    "R U2 R' F R' F' R U' R U' R'",
+    "y2 R' U R U' R2 F R F' R U R' U' R",
+    "L' U' L U' L F' L' F L' U2 L",
+    "y' R' U' R U' R' U R' F R F' U R"
+   ]
+  },
+  {
+   "id": "CLL AS 3",
+   "title": "AS 3",
+   "group": "AS",
+   "goal": "cll",
+   "setup": "L' U2 L U2 L F' L' F U2 D2",
+   "algs": [
+    "y2 F' L F L' U2 L' U2 L",
+    "y2 F' R U R' U2 R' F2 R",
+    "y R' F R F' R U2 R' U' R' F R F'"
+   ]
+  },
+  {
+   "id": "CLL AS 4",
+   "title": "AS 4",
+   "group": "AS",
+   "goal": "cll",
+   "setup": "R U' R' F R' F' R U2 D2",
+   "algs": [
+    "y2 R' F R F' R U R'",
+    "U2 L' U R U' L U R'",
+    "y2 L' U L F' R U R'",
+    "x' R' F R U' R U R'"
+   ]
+  },
+  {
+   "id": "CLL AS 5",
+   "title": "AS 5",
+   "group": "AS",
+   "goal": "cll",
+   "setup": "F R' F' R U2 R U2 R' U2 D2",
+   "algs": [
+    "y2 R U2 R' U2 R' F R F'",
+    "L U2 L' U2 x' L' U L U'",
+    "x' R U2 R' F2 R' F R U'",
+    "y' z F R2 F' R' U' R' U z' y' R U' R'"
+   ]
+  },
+  {
+   "id": "CLL AS 6",
+   "title": "AS 6",
+   "group": "AS",
+   "goal": "cll",
+   "setup": "U R U R' U' R' F R F' R U R' U R U2 R' U D'",
+   "algs": [
+    "y' R U2 R' U' R U' R' F R' F' R U R U' R' U'",
+    "R2 F' U' R2 F' R2 U F R2",
+    "R2 F R U2 R U' R' U2 F' R",
+    "y R U R2 F' R F R U' R2 F R"
+   ]
+  },
+  {
+   "id": "CLL H 1",
+   "title": "H 1",
+   "group": "H",
+   "goal": "cll",
+   "setup": "F R2 U' R2 U R2 U R2 F'",
+   "algs": [
+    "F R2 U' R2 U' R2 U R2 F'",
+    "F R U' R' U R U2 R' U' R U R' U' F'",
+    "y' R' U2 R y R' U R' U' R U' R",
+    "y2 F R U R' U' R F' R U R' U' R'"
+   ]
+  },
+  {
+   "id": "CLL H 2",
+   "title": "H 2",
+   "group": "H",
+   "goal": "cll",
+   "setup": "R' F R F' R U' R' U' R U' R'",
+   "algs": [
+    "R U R' U R U R' F R' F' R",
+    "y2 R' F' R U' R' F' R F' R U R'",
+    "R U R' U R U L' U R' U' L",
+    "y R U' R' F U2 R2 F R U' R"
+   ]
+  },
+  {
+   "id": "CLL H 3",
+   "title": "H 3",
+   "group": "H",
+   "goal": "cll",
+   "setup": "F U R U' R' U R U' R' U R U' R' F' U' D",
+   "algs": [
+    "y F R U R' U' R U R' U' R U R' U' F'",
+    "y x' U2 R U2 R2 F2 R U2 x",
+    "R U' R' F R' F' R2 U' R' F R' F' R",
+    "R2 F' U2 F2 R2 F' R2"
+   ]
+  },
+  {
+   "id": "CLL H 4",
+   "title": "H 4",
+   "group": "H",
+   "goal": "cll",
+   "setup": "R2 U2 R U2 R2 U' D",
+   "algs": [
+    "y R2 U2 R' U2 R2",
+    "y R2 U2 R U2 R2",
+    "R U R' U R U' R' U R U2 R'",
+    "y' R U2 R' U' R U R' U' R U' R'"
+   ]
+  },
+  {
+   "id": "CLL L 1",
+   "title": "L 1",
+   "group": "L",
+   "goal": "cll",
+   "setup": "R' F2 R U' R U2 R' F R U2 R' U' D",
+   "algs": [
+    "y R U2 R' F' R U2 R' U R' F2 R",
+    "y R' U' R U2 R' F R' F' R U' R",
+    "R' F' R U R' U' R' F R2 U' R' U2 R",
+    "U' R U R' U R' F R F' U2 R' F R F'"
+   ]
+  },
+  {
+   "id": "CLL L 2",
+   "title": "L 2",
+   "group": "L",
+   "goal": "cll",
+   "setup": "F R' F2 R U' R' F2 R2 U2 R' U2 D2",
+   "algs": [
+    "y2 R U2 R2 F2 R U R' F2 R F'",
+    "R U' R' U R U' R' F R' F' R2 U R'",
+    "R' U2 R' U' F R2 F' U R2",
+    "y2 R' F2 R2 U2 R' U R' F2 R F'"
+   ]
+  },
+  {
+   "id": "CLL L 3",
+   "title": "L 3",
+   "group": "L",
+   "goal": "cll",
+   "setup": "R2 U R' U' R U R' U2 R U' R U2 D2",
+   "algs": [
+    "y2 R' U R' U2 R U' R' U R U' R2",
+    "y2 R2 U' R U2 R' U2 R U' R2",
+    "y' R U R' U R U' R' U R U' R' U R U2 R'",
+    "y R U' R U' R U2 R' U R' U R'"
+   ]
+  },
+  {
+   "id": "CLL L 4",
+   "title": "L 4",
+   "group": "L",
+   "goal": "cll",
+   "setup": "R U2 R' F R' F' R2 U2 R' U' D",
+   "algs": [
+    "y R U2 R2 F R F' R U2 R'",
+    "R U2 R' F R' F' R2 U2 R'",
+    "y2 R U R' L' U2 R U R' U2 L",
+    "y' R' U' R U R' F' R U R' U' R' F R2"
+   ]
+  },
+  {
+   "id": "CLL L 5",
+   "title": "L 5",
+   "group": "L",
+   "goal": "cll",
+   "setup": "R U R' U' R' F R F' U' D",
+   "algs": [
+    "y F R' F' R U R U' R'",
+    "y F R' F' U' R' U R",
+    "y F' U R U' R' F2 R U' R'",
+    "y' R' F' L' F R F' L F"
+   ]
+  },
+  {
+   "id": "CLL L 6",
+   "title": "L 6",
+   "group": "L",
+   "goal": "cll",
+   "setup": "R' F' R U R U' R' F U2 D2",
+   "algs": [
+    "y2 F' R U R' U' R' F R",
+    "y F R U' R' U' R U R' F'",
+    "R U R U' R' F R' F'",
+    "y R' F R U F U' F'"
+   ]
+  },
+  {
+   "id": "CLL Pi 1",
+   "title": "Pi 1",
+   "group": "Pi",
+   "goal": "cll",
+   "setup": "R U2 R' U' R U R' U2 R' F R F' U' D",
+   "algs": [
+    "y F R' F' R U2 R U' R' U R U2 R'",
+    "R' F2 R F' U2 R U' R' U' F",
+    "U F U R U' R' U R U' R2 F' R U R U' R'",
+    "y2 L' U2 L U L' U' L U2 L F' L' F"
+   ]
+  },
+  {
+   "id": "CLL Pi 2",
+   "title": "Pi 2",
+   "group": "Pi",
+   "goal": "cll",
+   "setup": "F R' F' R U2 R U' R' U R U2 R'",
+   "algs": [
+    "R U2 R' U' R U R' U2 R' F R F'",
+    "y F' R U R' U2 R' F R U' R' F2 R",
+    "R U R' U' R' F R2 U R' U' R U R' U' F'",
+    "R2 U' R' U' F R2 U2 F' R2 F"
+   ]
+  },
+  {
+   "id": "CLL Pi 3",
+   "title": "Pi 3",
+   "group": "Pi",
+   "goal": "cll",
+   "setup": "F R2 U' R2 U' R2 U R2 F' U' D",
+   "algs": [
+    "y F R2 U' R2 U R2 U R2 F'",
+    "y' R U' R U' R' U R' F R2 F'",
+    "y2 F R' F' R U2 F R' F' R2 U2 R'",
+    "U' R' F R U F U' R U R' U' F'"
+   ]
+  },
+  {
+   "id": "CLL Pi 4",
+   "title": "Pi 4",
+   "group": "Pi",
+   "goal": "cll",
+   "setup": "R U R' U R U R' F R' F' R U2 D2",
+   "algs": [
+    "y2 R' F R F' R U' R' U' R U' R'",
+    "R U' R' F R' F R U R' F R",
+    "R U' R' F L' U L U L' U L",
+    "y' R U' R2 D' R U R' D R2 U R'"
+   ]
+  },
+  {
+   "id": "CLL Pi 5",
+   "title": "Pi 5",
+   "group": "Pi",
+   "goal": "cll",
+   "setup": "R' U2 R U R' F R' F' R U R U D'",
+   "algs": [
+    "y' R' U' R' F R F' R U' R' U2 R",
+    "R2 U R' U' F R F' R U' R2",
+    "U' R' U' R' F R F' R U' R' U2 R",
+    "y' R U R' U R' F R F' R U' R' U R U2 R'"
+   ]
+  },
+  {
+   "id": "CLL Pi 6",
+   "title": "Pi 6",
+   "group": "Pi",
+   "goal": "cll",
+   "setup": "F U R U' R' U R U' R' F'",
+   "algs": [
+    "F R U R' U' R U R' U' F'",
+    "R U' R2 U R2 U R2 U' R",
+    "R' U R2 U' R2 U' R2 U R'",
+    "R U2 R2 U' R2 U' R2 U2 R"
+   ]
+  },
+  {
+   "id": "CLL Sune 1",
+   "title": "Sune 1",
+   "group": "Sune",
+   "goal": "cll",
+   "setup": "F' L F L' U2 L' U2 L",
+   "algs": [
+    "L' U2 L U2 L F' L' F",
+    "y2 R' U2 R U2 R B' R' B",
+    "R' F2 R U2 R U' R' F",
+    "R' F2 R U2 L F' L' F"
+   ]
+  },
+  {
+   "id": "CLL Sune 2",
+   "title": "Sune 2",
+   "group": "Sune",
+   "goal": "cll",
+   "setup": "R U2 R' U' R U' R' F R' F' R U R U' R'",
+   "algs": [
+    "R U R' U' R' F R F' R U R' U R U2 R'",
+    "R U2 R' F R U2 R' U R U' R' F",
+    "y2 R U' R U' R' U R' U' y R U' R'",
+    "R2 F' U' R2 F R2 U F R2"
+   ]
+  },
+  {
+   "id": "CLL Sune 3",
+   "title": "Sune 3",
+   "group": "Sune",
+   "goal": "cll",
+   "setup": "R' F R F' R U R'",
+   "algs": [
+    "R U' R' F R' F' R",
+    "R U' R' F L' U' L",
+    "L F' L' F L' U' L",
+    "R U' L' U R' U' L"
+   ]
+  },
+  {
+   "id": "CLL Sune 4",
+   "title": "Sune 4",
+   "group": "Sune",
+   "goal": "cll",
+   "setup": "R U2 R' U2 R' F R F'",
+   "algs": [
+    "F R' F' R U2 R U2 R'",
+    "y2 x' U R' F' R F2 R U2 R'",
+    "y R U' R' F R' F2 R U R U' R' F",
+    "y' x' R U' R' U R' F2 R F R U' R' U x"
+   ]
+  },
+  {
+   "id": "CLL Sune 5",
+   "title": "Sune 5",
+   "group": "Sune",
+   "goal": "cll",
+   "setup": "R U2 R' F R' F' R U' R U' R' U2 D2",
+   "algs": [
+    "y2 R U R' U R' F R F' R U2 R'",
+    "U2 R U R' U R' F R F' R U2 R'",
+    "R U R' U' R' F R F' R U' R' F R' F' R",
+    "y' R' F R2 F' U' R' U' R2 U R'"
+   ]
+  },
+  {
+   "id": "CLL Sune 6",
+   "title": "Sune 6",
+   "group": "Sune",
+   "goal": "cll",
+   "setup": "R U2 R' U' R U' R'",
+   "algs": [
+    "R U R' U R U2 R'",
+    "R U R2 U' R2 U R",
+    "y' R' U2 R U R' U R",
+    "y L' U2 L U L' U L"
+   ]
+  },
+  {
+   "id": "CLL T 1",
+   "title": "T 1",
+   "group": "T",
+   "goal": "cll",
+   "setup": "F R' F' R U R U' R' U D'",
+   "algs": [
+    "y' R U R' U' R' F R F'",
+    "y2 R' U' R U F R F'",
+    "U' x L U R' U' L' U R U' x'",
+    "y R B R' U' R' U R F' z"
+   ]
+  },
+  {
+   "id": "CLL T 2",
+   "title": "T 2",
+   "group": "T",
+   "goal": "cll",
+   "setup": "F' L F L' U' L' U L U' D",
+   "algs": [
+    "y L' U' L U L F' L' F",
+    "y R' F' R U R U' R' F",
+    "R U R' U' y L' U' L",
+    "y' F R U' R' U R U R' F'"
+   ]
+  },
+  {
+   "id": "CLL T 3",
+   "title": "T 3",
+   "group": "T",
+   "goal": "cll",
+   "setup": "R U' R' F2 U R U2 R' U F'",
+   "algs": [
+    "F U' R U2 R' U' F2 R U R'",
+    "y R U2 R2 F R F' R U' R' U R U2 R'",
+    "y2 R U F R' F' R U2 R U2 R2",
+    "y' R U' B U2 B' U' R2 F R F'"
+   ]
+  },
+  {
+   "id": "CLL T 4",
+   "title": "T 4",
+   "group": "T",
+   "goal": "cll",
+   "setup": "R2 F2 R U R' F R2 U2 R' U' R",
+   "algs": [
+    "R' U R U2 R2 F' R U' R' F2 R2",
+    "y R' U R' F U' R U F2 R2",
+    "y2 R' U R' U2 R U2 R' U R2 U' R'"
+   ]
+  },
+  {
+   "id": "CLL T 5",
+   "title": "T 5",
+   "group": "T",
+   "goal": "cll",
+   "setup": "F R U' R' U R U R' U R U' R' F' U2 D2",
+   "algs": [
+    "y2 F R U R' U' R U' R' U' R U R' F'",
+    "y' R U R' U' R U' R' F' U' F R U R'",
+    "y R U R' U2 R U R' U R' F R F'",
+    "y R2 F' R U' R' F2 R F R' F' R2"
+   ]
+  },
+  {
+   "id": "CLL T 6",
+   "title": "T 6",
+   "group": "T",
+   "goal": "cll",
+   "setup": "R' F R' F' R2 U2 R' U' R",
+   "algs": [
+    "R' U R U2 R2 F R F' R",
+    "U2 y z R U R' U' R' F R2 U' R' U' R U R' F'",
+    "y2 R U' R' U2 L2 F' L' U L'",
+    "y2 R' F R U2 R2 F R U' R"
+   ]
+  },
+  {
+   "id": "CLL U 1",
+   "title": "U 1",
+   "group": "U",
+   "goal": "cll",
+   "setup": "F U R U' R' F' U D'",
+   "algs": [
+    "y' F R U R' U' F'",
+    "y F U R U' R' F'",
+    "R' F' U' F U R",
+    "y' R' U' F R' F' R U R"
+   ]
+  },
+  {
+   "id": "CLL U 2",
+   "title": "U 2",
+   "group": "U",
+   "goal": "cll",
+   "setup": "R U' R U2 R' U2 R U' R2 U R",
+   "algs": [
+    "R' U' R2 U R' U2 R U2 R' U R'",
+    "y' R2 F2 R U R' F R2 U2 R' U' R",
+    "R' F U' R U' R' U2 F2 R",
+    "y2 R2 F2 R U R' F U' R U R2"
+   ]
+  },
+  {
+   "id": "CLL U 3",
+   "title": "U 3",
+   "group": "U",
+   "goal": "cll",
+   "setup": "F' R U R' F U2 R U' R' F' U2 D2",
+   "algs": [
+    "y2 F R U R' U2 F' R U' R' F",
+    "R' F R U' R' U' R U R' F' R U R' U' R' F R F' R",
+    "y' R U2 R U' R' F R' F2 U' F",
+    "y' z' U2 R' U' R2 U' R' U' R U' R' U' x2"
+   ]
+  },
+  {
+   "id": "CLL U 4",
+   "title": "U 4",
+   "group": "U",
+   "goal": "cll",
+   "setup": "R U R' U2 R U R' U R' F R F' U D'",
+   "algs": [
+    "y' F R' F' R U' R U' R' U2 R U' R'",
+    "F R U' R' U R U R' U R U' R' F'",
+    "y F' R U R' U' R' F R2 U R' U R U2 R'",
+    "R2 F R F' R' F2 R U R' F R2"
+   ]
+  },
+  {
+   "id": "CLL U 5",
+   "title": "U 5",
+   "group": "U",
+   "goal": "cll",
+   "setup": "R U' R' U R U' R' F R' F' R2 U R'",
+   "algs": [
+    "R U' R2 F R F' R U R' U' R U R'",
+    "y2 R U2 R' U R' F2 R F' R' F2 R",
+    "R2 D' R U2 R' D R U2 R",
+    "y2 R2 U R2 F' R U R U' R' F R U' R2"
+   ]
+  },
+  {
+   "id": "CLL U 6",
+   "title": "U 6",
+   "group": "U",
+   "goal": "cll",
+   "setup": "R' U' R U2 R' F R' F' R U' R",
+   "algs": [
+    "R' U R' F R F' R U2 R' U R",
+    "L' U L2 F' L' F L' U' L U L' U' L",
+    "R' F R2 U' R' F R' F' R U R' F' R",
+    "y' R' U' R2 U' R' U2 R B' R2 F z'"
+   ]
+  }
+ ]
+}

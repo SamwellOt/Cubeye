@@ -1,0 +1,86 @@
+{
+ "id": "pll2",
+ "title": "2-Look PLL",
+ "method": "cfop",
+ "puzzle": "cube3",
+ "source": "SpeedCubeDB",
+ "cases": [
+  {
+   "id": "2LPLL T",
+   "title": "T",
+   "group": "Corners",
+   "goal": "pll",
+   "setup": "F R U' R' U R U R2 F' R U R U' R'",
+   "algs": [
+    "R U R' U' R' F R2 U' R' U' R U R' F'",
+    "l b d' L' U' F U2 L' U' L' U L U' f' S M r u E U' R'",
+    "R U R' U' R' F R2 U' R' U F' L' U L",
+    "R2 u R2 u' R2 F2 u' F2 u F2"
+   ]
+  },
+  {
+   "id": "2LPLL Y",
+   "title": "Y",
+   "group": "Corners",
+   "goal": "pll",
+   "setup": "F R' F' R U R U' R' F R U' R' U R U R' F'",
+   "algs": [
+    "F R U' R' U' R U R' F' R U R' U' R' F R F'",
+    "F R' F R2 U' R' U' R U R' F' R U R' U' F'",
+    "R2 U' R2 U' R2 U F U F' R2 F U' F'",
+    "F R' F' R U R U' R2 U' R U R f' U' f"
+   ]
+  },
+  {
+   "id": "2LPLL Ua",
+   "title": "Ua",
+   "group": "Edges",
+   "goal": "pll",
+   "setup": "R2 L2 D' R' L B2 R L' D' R2 L2",
+   "algs": [
+    "y2 M2 U M U2 M' U M2",
+    "R U R' U R' U' R2 U' R' U R' U R",
+    "y R2 U' S' U2 S U' R2",
+    "y2 R U' R U R U R U' R' U' R2"
+   ]
+  },
+  {
+   "id": "2LPLL Ub",
+   "title": "Ub",
+   "group": "Edges",
+   "goal": "pll",
+   "setup": "R2 L2 D R' L B2 R L' D R2 L2",
+   "algs": [
+    "y2 M2 U' M U2 M' U' M2",
+    "R' U R' U' R' U' R' U R U R2",
+    "y2 R2 U R U R' U' R' U' R' U R'"
+   ]
+  },
+  {
+   "id": "2LPLL H",
+   "title": "H",
+   "group": "Edges",
+   "goal": "pll",
+   "setup": "R2 L2 D' R2 L2 U2 R2 L2 D' R2 L2",
+   "algs": [
+    "M2 U' M2 U2 M2 U' M2",
+    "M2 U M2 U2 M2 U M2",
+    "R2 S2 R2 U' R2 S2 R2",
+    "M2 U2 M2 U M2 U2 M2"
+   ]
+  },
+  {
+   "id": "2LPLL Z",
+   "title": "Z",
+   "group": "Edges",
+   "goal": "pll",
+   "setup": "R L' B2 R2 L2 F2 R L' U' R2 L2 D' R2 L2",
+   "algs": [
+    "M2 U M2 U M' U2 M2 U2 M'",
+    "M' U' M2 U' M2 U' M' U2 M2",
+    "y M2 U' M2 U' M' U2 M2 U2 M'",
+    "y M' U M2 U M2 U M' U2 M2"
+   ]
+  }
+ ]
+}

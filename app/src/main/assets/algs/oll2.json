@@ -1,0 +1,140 @@
+{
+ "id": "oll2",
+ "title": "2-Look OLL",
+ "method": "cfop",
+ "puzzle": "cube3",
+ "source": "SpeedCubeDB",
+ "cases": [
+  {
+   "id": "2LOLL EO Dot",
+   "title": "Dot",
+   "group": "EO",
+   "goal": "eo",
+   "setup": "B L U L' U' B' F U R U' R' F'",
+   "algs": [
+    "F R U R' U' F' f R U R' U' f'",
+    "y' R U' R2 D' r U r' D R2 U R'",
+    "F R U R' U' S R U R' U' f'",
+    "y r U r' U2 R U2 R' U2 r U' r'"
+   ]
+  },
+  {
+   "id": "2LOLL H",
+   "title": "H",
+   "group": "OCLL",
+   "goal": "ocll",
+   "setup": "R U R' U R U' R' U R U2 R'",
+   "algs": [
+    "U R U R' U R U' R' U R U2 R'",
+    "y U R U2 R' U' R U R' U' R U' R'",
+    "y U F R U R' U' R U R' U' R U R' U' F'",
+    "U R' U' R U' R' U R U' R' U2 R"
+   ]
+  },
+  {
+   "id": "2LOLL Pi",
+   "title": "Pi",
+   "group": "OCLL",
+   "goal": "ocll",
+   "setup": "R' U2 R2 U R2 U R2 U2 R'",
+   "algs": [
+    "R U2 R2 U' R2 U' R2 U' U' R",
+    "R U2 R2 U' R2 U' R2 U2 R",
+    "R' U2 R2 U R2 U R2 U2 R'",
+    "f R U R' U' S' R U R' U' F'",
+    "f R U R' U' f' F R U R' U' F'"
+   ]
+  },
+  {
+   "id": "2LOLL U",
+   "title": "U",
+   "group": "OCLL",
+   "goal": "ocll",
+   "setup": "R U2 R D R' U2 R D' R2",
+   "algs": [
+    "R2 D R' U2 R D' R' U2 R'",
+    "y2 R2 D' R U2 R' D R U2 R",
+    "R U R' U R U2 R2 U' R U' R' U2 R",
+    "y R U R' U' R U' R' U2 R U' R' U2 R U R'"
+   ]
+  },
+  {
+   "id": "2LOLL T",
+   "title": "T",
+   "group": "OCLL",
+   "goal": "ocll",
+   "setup": "F R' F' L F R F' L'",
+   "algs": [
+    "r U R' U' r' F R F'",
+    "y2 R' F' r U R U' r' F",
+    "y R U R D R' U' R D' R2",
+    "y' x' R U R' D R U' R' D' x"
+   ]
+  },
+  {
+   "id": "2LOLL L",
+   "title": "L",
+   "group": "OCLL",
+   "goal": "ocll",
+   "setup": "R' F' L F R F' L' F",
+   "algs": [
+    "y U' F' r U R' U' r' F R",
+    "U' R U2 R D R' U2 R D' R2",
+    "U' F R' F' r U R U' r'",
+    "U' x R' U R D' R' U' R D x'"
+   ]
+  },
+  {
+   "id": "2LOLL Antisune",
+   "title": "Antisune",
+   "group": "OCLL",
+   "goal": "ocll",
+   "setup": "R U R' U R U2 R'",
+   "algs": [
+    "y U' R U2 R' U' R U' R'",
+    "U' R' U' R U' R' U2 R",
+    "y2 U' L' U' L U' L' U2 L",
+    "y2 U' L' U R U' L U R'"
+   ]
+  },
+  {
+   "id": "2LOLL Sune",
+   "title": "Sune",
+   "group": "OCLL",
+   "goal": "ocll",
+   "setup": "R U2 R' U' R U' R'",
+   "algs": [
+    "R U R' U R U2 R'",
+    "y' R' U2 R U R' U R",
+    "y L' U2 L U L' U L",
+    "y2 L U L' U L U2 L'"
+   ]
+  },
+  {
+   "id": "2LOLL EO L",
+   "title": "L",
+   "group": "EO",
+   "goal": "eo",
+   "setup": "B L U L' U' B'",
+   "algs": [
+    "f R U R' U' f'",
+    "y2 F U R U' R' F'",
+    "y R U B U' B' R'",
+    "y' L U F U' F' L'"
+   ]
+  },
+  {
+   "id": "2LOLL EO Line",
+   "title": "Line",
+   "group": "EO",
+   "goal": "eo",
+   "setup": "F U R U' R' F'",
+   "algs": [
+    "F R U R' U' F'",
+    "y R' F' U' F U R",
+    "y2 f U R U' R' f'",
+    "y2 F' L' U' L U F"
+   ]
+  }
+ ]
+}

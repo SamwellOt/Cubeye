@@ -1,0 +1,542 @@
+{
+ "id": "f2l",
+ "title": "F2L",
+ "method": "cfop",
+ "puzzle": "cube3",
+ "source": "SpeedCubeDB",
+ "cases": [
+  {
+   "id": "F2L 1",
+   "title": "F2L 1",
+   "group": "Free Pairs",
+   "goal": "f2l",
+   "setup": "F R' F' R",
+   "algs": [
+    "U R U' R'",
+    "R' F R F'",
+    "y' r' U' R U M'",
+    "y U F' L F L2 U L"
+   ]
+  },
+  {
+   "id": "F2L 2",
+   "title": "F2L 2",
+   "group": "Free Pairs",
+   "goal": "f2l",
+   "setup": "R' F R F'",
+   "algs": [
+    "y' U' R' U R",
+    "F R' F' R",
+    "U' F' U F",
+    "y U' L' U L"
+   ]
+  },
+  {
+   "id": "F2L 3",
+   "title": "F2L 3",
+   "group": "Free Pairs",
+   "goal": "f2l",
+   "setup": "F' U F",
+   "algs": [
+    "F' U' F",
+    "y' R' U' R",
+    "y L' U' L",
+    "S U R U' R' S'"
+   ]
+  },
+  {
+   "id": "F2L 4",
+   "title": "F2L 4",
+   "group": "Free Pairs",
+   "goal": "f2l",
+   "setup": "R U' R'",
+   "algs": [
+    "R U R'",
+    "y' f R f'",
+    "y F U F'",
+    "y2 L U L'"
+   ]
+  },
+  {
+   "id": "F2L 5",
+   "title": "F2L 5",
+   "group": "Disconnected Pairs",
+   "goal": "f2l",
+   "setup": "R U R' U2 R U' R' U",
+   "algs": [
+    "U' R U R' U2 R U' R'",
+    "F2 L' U' L U F2",
+    "U' R U R' U' R U2 R'",
+    "U' R U R' U R' F R F'"
+   ]
+  },
+  {
+   "id": "F2L 6",
+   "title": "F2L 6",
+   "group": "Disconnected Pairs",
+   "goal": "f2l",
+   "setup": "F' U' F U2 F' U F U'",
+   "algs": [
+    "U' r U' R' U R U r'",
+    "y' U R' U' R U2 R' U R",
+    "d R' U' R U2 R' U R",
+    "y U L' U' L U2 L' U L"
+   ]
+  },
+  {
+   "id": "F2L 7",
+   "title": "F2L 7",
+   "group": "Disconnected Pairs",
+   "goal": "f2l",
+   "setup": "R U R' U2 R U2 R' U",
+   "algs": [
+    "U' R U2 R' U' R U2 R'",
+    "M' U' M U2 r U' r'",
+    "U' R U2 R' U2 R U' R'",
+    "U' R U2 R' U R' F R F'"
+   ]
+  },
+  {
+   "id": "F2L 8",
+   "title": "F2L 8",
+   "group": "Disconnected Pairs",
+   "goal": "f2l",
+   "setup": "L' B' R2 B' R2 B2 L",
+   "algs": [
+    "r' U2 R2 U R2 U r",
+    "d R' U2 R U R' U2 R",
+    "y' U R' U2 R U2 R' U R",
+    "y U L' U2 L U2 L' U L"
+   ]
+  },
+  {
+   "id": "F2L 9",
+   "title": "F2L 9",
+   "group": "Disconnected Pairs",
+   "goal": "f2l",
+   "setup": "F' U F U' R U R' U",
+   "algs": [
+    "U' R U' R' U F' U' F",
+    "F R U R' U' F' R U' R'",
+    "U' R U' R' d R' U' R",
+    "d R' U' R U' R' U' R"
+   ]
+  },
+  {
+   "id": "F2L 10",
+   "title": "F2L 10",
+   "group": "Disconnected Pairs",
+   "goal": "f2l",
+   "setup": "R U' R' U' R U' R' U",
+   "algs": [
+    "U' R U R' U R U R'",
+    "U2 R U' R' U' R U R'",
+    "d R' U R d' R U R'",
+    "y' U R' U R U' f R f'"
+   ]
+  },
+  {
+   "id": "F2L 11",
+   "title": "F2L 11",
+   "group": "Connected Pairs",
+   "goal": "f2l",
+   "setup": "F' U F U' R U2 R' U",
+   "algs": [
+    "U' R U2 R' U F' U' F",
+    "y' R U2 R2 U' R2 U' R'",
+    "U' R U2 R' d R' U' R",
+    "F' U L' U2 L U2 F"
+   ]
+  },
+  {
+   "id": "F2L 12",
+   "title": "F2L 12",
+   "group": "Connected Pairs",
+   "goal": "f2l",
+   "setup": "R U R' U2 R U R' U' R U R'",
+   "algs": [
+    "R U' R' U R U' R' U2 R U' R'",
+    "R' U2 R2 U R2 U R",
+    "U F' U2 F U' R U R'",
+    "U R U' R' U' R U R' U' R U R'"
+   ]
+  },
+  {
+   "id": "F2L 13",
+   "title": "F2L 13",
+   "group": "Connected Pairs",
+   "goal": "f2l",
+   "setup": "L F2 R' F R F' R' F R L'",
+   "algs": [
+    "y' U R' U R U' R' U' R",
+    "M' U' R U R' U2 R U' r'",
+    "R U' R' U R' F R F' R U' R'",
+    "d R' U R U' R' U' R"
+   ]
+  },
+  {
+   "id": "F2L 14",
+   "title": "F2L 14",
+   "group": "Connected Pairs",
+   "goal": "f2l",
+   "setup": "R U' R' U' R U R' U",
+   "algs": [
+    "U' R U' R' U R U R'",
+    "R U2 R' U2 R U R' U2 R U' R'",
+    "U' R2 D R' U R D' R2",
+    "U2 R2 U R' U R U2 R2"
+   ]
+  },
+  {
+   "id": "F2L 15",
+   "title": "F2L 15",
+   "group": "Connected Pairs",
+   "goal": "f2l",
+   "setup": "R U R' U' R U R' U2 R U' R'",
+   "algs": [
+    "R U R' U2 R U' R' U R U' R'",
+    "M U r U' r' U' M'",
+    "R' D' R U' R' D R U R U' R'",
+    "F' U F U2 R U R'"
+   ]
+  },
+  {
+   "id": "F2L 16",
+   "title": "F2L 16",
+   "group": "Connected Pairs",
+   "goal": "f2l",
+   "setup": "F' U F U2 R U R'",
+   "algs": [
+    "R U' R' U2 F' U' F",
+    "R U' R' U2 y' R' U' R",
+    "U M' U R U' r' U' R U R'",
+    "U F U R U' R' F' R U R'"
+   ]
+  },
+  {
+   "id": "F2L 17",
+   "title": "F2L 17",
+   "group": "Connected Pairs",
+   "goal": "f2l",
+   "setup": "R U' R' U R U2 R'",
+   "algs": [
+    "R U2 R' U' R U R'",
+    "y2 L U2 L' U' L U L'",
+    "R U R' U' R U2 R' U2 R U R'",
+    "y L F' L' F L' U L U' L' U L"
+   ]
+  },
+  {
+   "id": "F2L 18",
+   "title": "F2L 18",
+   "group": "Connected Pairs",
+   "goal": "f2l",
+   "setup": "R U R' U' R U R' F R' F' R",
+   "algs": [
+    "F' U2 F U F' U' F",
+    "y' R' U2 R U R' U' R",
+    "y L' U2 L U L' U' L",
+    "R' F R F' R U' R' U R U' R'"
+   ]
+  },
+  {
+   "id": "F2L 19",
+   "title": "F2L 19",
+   "group": "Disconnected Pairs",
+   "goal": "f2l",
+   "setup": "R U R' U' R U2 R' U'",
+   "algs": [
+    "U R U2 R' U R U' R'",
+    "U R U2 R2 F R F'",
+    "d f R2 f' U f R' f'",
+    "R U' R' U R U' R' U R U R'"
+   ]
+  },
+  {
+   "id": "F2L 20",
+   "title": "F2L 20",
+   "group": "Disconnected Pairs",
+   "goal": "f2l",
+   "setup": "R U R' F R' F' R2 U R' U",
+   "algs": [
+    "U' R U' R2 F R F' R U' R'",
+    "y' U' R' U2 R U' R' U R",
+    "y U' L' U2 L U' L' U L",
+    "U' F' U2 F U' F' U F"
+   ]
+  },
+  {
+   "id": "F2L 21",
+   "title": "F2L 21",
+   "group": "Disconnected Pairs",
+   "goal": "f2l",
+   "setup": "R U' R' U2 R U R'",
+   "algs": [
+    "R U' R' U2 R U R'",
+    "U2 R U R' U R U' R'",
+    "R B U2 B' R'",
+    "y' f R' f' U2 f R f'"
+   ]
+  },
+  {
+   "id": "F2L 22",
+   "title": "F2L 22",
+   "group": "Disconnected Pairs",
+   "goal": "f2l",
+   "setup": "F' L' U2 L F",
+   "algs": [
+    "F' L' U2 L F",
+    "r U' r' U2 r U r'",
+    "y' U2 R' U' R U' R' U R",
+    "y U2 L' U' L U' L' U L"
+   ]
+  },
+  {
+   "id": "F2L 23",
+   "title": "F2L 23",
+   "group": "Connected Pairs",
+   "goal": "f2l",
+   "setup": "R U' R' U R U' R' U2 R U' R'",
+   "algs": [
+    "R U R' U2 R U R' U' R U R'",
+    "U R U' R' U' R U' R' U R U' R'",
+    "U2 R2 U2 R' U' R U' R2",
+    "R U' R2 D' R U2 R' D R"
+   ]
+  },
+  {
+   "id": "F2L 24",
+   "title": "F2L 24",
+   "group": "Connected Pairs",
+   "goal": "f2l",
+   "setup": "R U R' F R U R' U' F'",
+   "algs": [
+    "F U R U' R' F' R U' R'",
+    "U' R U R2 F R F' R U' R'",
+    "y' R' U' R U2 R' U' R U R' U' R",
+    "U F' L' U L F R U R'"
+   ]
+  },
+  {
+   "id": "F2L 25",
+   "title": "F2L 25",
+   "group": "Corner In Slot",
+   "goal": "f2l",
+   "setup": "F' R U R' U' R' F R",
+   "algs": [
+    "U' R' F R F' R U R'",
+    "R' F' R U R U' R' F",
+    "U' F' U F U R U' R'",
+    "l' U' l U l F' l' F"
+   ]
+  },
+  {
+   "id": "F2L 26",
+   "title": "F2L 26",
+   "group": "Corner In Slot",
+   "goal": "f2l",
+   "setup": "F' U' F U R U R' U'",
+   "algs": [
+    "U R U' R' F R' F' R",
+    "R S' R' U R S R'",
+    "U R U R' U' y L' U' L",
+    "U R U' R' U' F' U F"
+   ]
+  },
+  {
+   "id": "F2L 27",
+   "title": "F2L 27",
+   "group": "Corner In Slot",
+   "goal": "f2l",
+   "setup": "R U R' U' R U R'",
+   "algs": [
+    "R U' R' U R U' R'",
+    "F' U' F U2 R U' R'",
+    "y' f R' f' U f R' f'",
+    "y' f R' f' r' U' R U M'"
+   ]
+  },
+  {
+   "id": "F2L 28",
+   "title": "F2L 28",
+   "group": "Corner In Slot",
+   "goal": "f2l",
+   "setup": "R' F R F' U R U' R'",
+   "algs": [
+    "R U R' U' F R' F' R",
+    "y L' U L U' L' U L",
+    "F' U F U' F' U F",
+    "y' R' U R U' R' U R"
+   ]
+  },
+  {
+   "id": "F2L 29",
+   "title": "F2L 29",
+   "group": "Corner In Slot",
+   "goal": "f2l",
+   "setup": "F R' F' R F R' F' R",
+   "algs": [
+    "R' F R F' U R U' R'",
+    "y L' U' L U L' U' L",
+    "y' R' U' R U R' U' R",
+    "R' F R F' R' F R F'"
+   ]
+  },
+  {
+   "id": "F2L 30",
+   "title": "F2L 30",
+   "group": "Corner In Slot",
+   "goal": "f2l",
+   "setup": "R U' R' U R U' R'",
+   "algs": [
+    "R U R' U' R U R'",
+    "U' R U2 R' U2 R U R'",
+    "U' F R' F' R2 U R'",
+    "U2 F' U F R U R'"
+   ]
+  },
+  {
+   "id": "F2L 31",
+   "title": "F2L 31",
+   "group": "Edge In Slot",
+   "goal": "f2l",
+   "setup": "R U R' F R' F' R U",
+   "algs": [
+    "U' R' F R F' R U' R'",
+    "R U' R' U y' R' U R",
+    "F' U F R U2 R'",
+    "R U' R' U y L' U L"
+   ]
+  },
+  {
+   "id": "F2L 32",
+   "title": "F2L 32",
+   "group": "Edge In Slot",
+   "goal": "f2l",
+   "setup": "R U' R' U R U' R' U R U' R'",
+   "algs": [
+    "R U R' U' R U R' U' R U R'",
+    "U R U' R' U R U' R' U R U' R'",
+    "R2 U R2 U R2 U2 R2",
+    "U' F R' F' R U' R U R'"
+   ]
+  },
+  {
+   "id": "F2L 33",
+   "title": "F2L 33",
+   "group": "Edge In Slot",
+   "goal": "f2l",
+   "setup": "R U R' U2 R U R' U",
+   "algs": [
+    "U' R U' R' U2 R U' R'",
+    "y R' D R U' R' D' R",
+    "R U R' U' R U' R' U R U' R'",
+    "U' R U' R' U' R U2 R'"
+   ]
+  },
+  {
+   "id": "F2L 34",
+   "title": "F2L 34",
+   "group": "Edge In Slot",
+   "goal": "f2l",
+   "setup": "R U' R' U2 R U' R' U'",
+   "algs": [
+    "U R U R' U2 R U R'",
+    "U' R U2 R' U R U R'",
+    "U R' D' R U' R' D R",
+    "y U L' U L U2 L' U L"
+   ]
+  },
+  {
+   "id": "F2L 35",
+   "title": "F2L 35",
+   "group": "Edge In Slot",
+   "goal": "f2l",
+   "setup": "F' U F U' R U' R' U",
+   "algs": [
+    "U' R U R' U F' U' F",
+    "U' R U R' d R' U' R",
+    "U2 R U R' F R' F' R",
+    "U' R U R' U y' R' U' R"
+   ]
+  },
+  {
+   "id": "F2L 36",
+   "title": "F2L 36",
+   "group": "Edge In Slot",
+   "goal": "f2l",
+   "setup": "R U' R' U2 F R' F' R U2",
+   "algs": [
+    "U F' U' F U' R U R'",
+    "U2 R' F R F' U2 R U R'",
+    "R U R' U R U R' U' F' U' F",
+    "R2 u R U R' U' u' R' U R'"
+   ]
+  },
+  {
+   "id": "F2L 37",
+   "title": "F2L 37",
+   "group": "Pieces In Slot",
+   "goal": "f2l",
+   "setup": "R U' R U2 F R2 F' U2 R2",
+   "algs": [
+    "R2 U2 F R2 F' U2 R' U R'",
+    "R' F R F' R U' R' U R U' R' U2 R U' R'",
+    "R U2 R' U R U2 R' U F' U' F",
+    "R U R' U2 R U2 R' U y' R' U' R"
+   ]
+  },
+  {
+   "id": "F2L 38",
+   "title": "F2L 38",
+   "group": "Pieces In Slot",
+   "goal": "f2l",
+   "setup": "R U' R' U R U2 R' U R U' R'",
+   "algs": [
+    "R U' R' U' R U R' U2 R U' R'",
+    "R U R' U' R U2 R' U' R U R'",
+    "R2 U2 R' U' R U' R' U2 R'",
+    "R U' R' U' R U R' U' R U2 R'"
+   ]
+  },
+  {
+   "id": "F2L 39",
+   "title": "F2L 39",
+   "group": "Pieces In Slot",
+   "goal": "f2l",
+   "setup": "R U' R' U' R U R' U2 R U' R'",
+   "algs": [
+    "R U' R' U R U2 R' U R U' R'",
+    "R U2 R U R' U R U2 R2",
+    "R U R' U2 R U' R' U R U R'",
+    "R U2 R' U R U' R' U R U R'"
+   ]
+  },
+  {
+   "id": "F2L 40",
+   "title": "F2L 40",
+   "group": "Pieces In Slot",
+   "goal": "f2l",
+   "setup": "R U R' F U R U' R' F' R U R'",
+   "algs": [
+    "F' L' U2 L F R U R'",
+    "r U' r' U2 r U r' R U R'",
+    "R U' R' F R U R' U' F' R U' R'",
+    "R U' R' U' R U' R' U y' R' U' R"
+   ]
+  },
+  {
+   "id": "F2L 41",
+   "title": "F2L 41",
+   "group": "Pieces In Slot",
+   "goal": "f2l",
+   "setup": "R F U R U' R' F' U' R'",
+   "algs": [
+    "R U' R' r U' r' U2 r U r'",
+    "R U' R' F' L' U2 L F",
+    "R U R' U' y M U' R' F R U M'",
+    "R U R' U' R U' R' U2 y' R' U' R"
+   ]
+  }
+ ]
+}

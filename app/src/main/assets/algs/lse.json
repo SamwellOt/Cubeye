@@ -1,0 +1,159 @@
+{
+ "id": "lse",
+ "title": "LSE",
+ "method": "roux",
+ "puzzle": "cube3",
+ "source": "Kian Mansour (Roux)",
+ "cases": [
+  {
+   "id": "EO Front Arrow",
+   "title": "EO Front Arrow",
+   "group": "EO",
+   "goal": "lseEo",
+   "setup": "M' U' M",
+   "algs": [
+    "M' U M"
+   ]
+  },
+  {
+   "id": "EO Back Arrow",
+   "title": "EO Back Arrow",
+   "group": "EO",
+   "goal": "lseEo",
+   "setup": "M U' M'",
+   "algs": [
+    "M U M'"
+   ]
+  },
+  {
+   "id": "EO Front 1/1",
+   "title": "EO Front 1/1",
+   "group": "EO",
+   "goal": "lseEo",
+   "setup": "M U M' U M U M'",
+   "algs": [
+    "M U' M' U' M U' M'"
+   ]
+  },
+  {
+   "id": "EO Back 1/1",
+   "title": "EO Back 1/1",
+   "group": "EO",
+   "goal": "lseEo",
+   "setup": "M U M U M' U M",
+   "algs": [
+    "M' U' M U' M' U' M'"
+   ]
+  },
+  {
+   "id": "EO 2 Adj / 2",
+   "title": "EO 2 Adj / 2",
+   "group": "EO",
+   "goal": "lseEo",
+   "setup": "M U M U M2",
+   "algs": [
+    "M2 U' M' U' M'"
+   ]
+  },
+  {
+   "id": "EO 2 Adj / 0",
+   "title": "EO 2 Adj / 0",
+   "group": "EO",
+   "goal": "lseEo",
+   "setup": "M U M U2 M U M",
+   "algs": [
+    "M' U' M' U2 M' U' M'"
+   ]
+  },
+  {
+   "id": "EO 2 Opp / 2",
+   "title": "EO 2 Opp / 2",
+   "group": "EO",
+   "goal": "lseEo",
+   "setup": "M U M' U2 M U2 M",
+   "algs": [
+    "M' U2 M' U2 M U' M'"
+   ]
+  },
+  {
+   "id": "EO 2 Opp / 0",
+   "title": "EO 2 Opp / 0",
+   "group": "EO",
+   "goal": "lseEo",
+   "setup": "M U M U' M' U M",
+   "algs": [
+    "M' U' M U M' U' M'"
+   ]
+  },
+  {
+   "id": "EO 0 / 2",
+   "title": "EO 0 / 2",
+   "group": "EO",
+   "goal": "lseEo",
+   "setup": "M U M' U' M U M",
+   "algs": [
+    "M' U' M' U M U' M'"
+   ]
+  },
+  {
+   "id": "EO 4 / 0",
+   "title": "EO 4 / 0",
+   "group": "EO",
+   "goal": "lseEo",
+   "setup": "M U M U2 M U2 M",
+   "algs": [
+    "M' U2 M' U2 M' U' M'"
+   ]
+  },
+  {
+   "id": "EO All 6",
+   "title": "EO All 6",
+   "group": "EO",
+   "goal": "lseEo",
+   "setup": "M U M U M' U M U2 M U M",
+   "algs": [
+    "M' U' M' U2 M' U' M U' M' U' M'"
+   ]
+  },
+  {
+   "id": "EP Ua",
+   "title": "EP Ua",
+   "group": "EP",
+   "goal": "lseEp",
+   "setup": "M2 U' M U2 M' U' M2",
+   "algs": [
+    "M2 U M U2 M' U M2"
+   ]
+  },
+  {
+   "id": "EP Ub",
+   "title": "EP Ub",
+   "group": "EP",
+   "goal": "lseEp",
+   "setup": "M2 U M U2 M' U M2",
+   "algs": [
+    "M2 U' M U2 M' U' M2"
+   ]
+  },
+  {
+   "id": "EP Z",
+   "title": "EP Z",
+   "group": "EP",
+   "goal": "lseEp",
+   "setup": "M U2 M2 U2 M U' M2 U' M2",
+   "algs": [
+    "M2 U M2 U M' U2 M2 U2 M'"
+   ]
+  },
+  {
+   "id": "EP H",
+   "title": "EP H",
+   "group": "EP",
+   "goal": "lseEp",
+   "setup": "M2 U M2 U2 M2 U M2",
+   "algs": [
+    "M2 U' M2 U2 M2 U' M2"
+   ]
+  }
+ ]
+}
