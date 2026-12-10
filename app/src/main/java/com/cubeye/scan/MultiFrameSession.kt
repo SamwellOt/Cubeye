@@ -13,8 +13,10 @@ import com.cubeye.cube.Face
  * captures plus physical validation of the side order.
  */
 class MultiFrameSession(
+    /** Chromaticity distance below which two centres are the same face. */
     private val centreThreshold: Double = 20.0,
-    private val patternThreshold: Double = 34.0,
+    /** Median chromaticity distance below which two patterns are the same face. */
+    private val patternThreshold: Double = 26.0,
     private val maxObservations: Int = 8,
     private val maxFaces: Int = 6,
 ) {
@@ -40,20 +42,35 @@ class MultiFrameSession(
     fun observe(samples: Array<Lab>): Int? {
         require(samples.size == 9)
         val centre = samples[4]
-        val existing = faces.indexOfFirst { face ->
-            val merged = face.merged()
-            merged[4].distance(centre) <= centreThreshold &&
-                maxCellDistance(merged, samples) <= patternThreshold
+
+        // Find the closest existing face by centre hue only: exposure between
+        // frames changes lightness but not the colour identity.
+        var nearest = -1
+        var nearestHue = Double.MAX_VALUE
+        for (i in faces.indices) {
+            val d = faces[i].merged()[4].hueDistance(centre)
+            if (d < nearestHue) {
+                nearestHue = d
+                nearest = i
+            }
         }
-        if (existing >= 0) {
-            val old = faces[existing]
-            if (old.observations.size < maxObservations) {
+
+        if (nearest >= 0 && nearestHue <= centreThreshold) {
+            val old = faces[nearest]
+            val merged = old.merged()
+            // Same face and same upright pattern: merge the observation.
+            // Same face but a tilted/rotated pattern: ignore it instead of
+            // starting a duplicate with the same centre.
+            if (medianHueDistance(merged, samples) <= patternThreshold &&
+                old.observations.size < maxObservations
+            ) {
                 val observations = old.observations + listOf(samples.copyOf())
                 val mergedCentre = ColorMath.robustAverage(observations.map { it[4] })
-                faces[existing] = Face(mergedCentre, observations)
+                faces[nearest] = Face(mergedCentre, observations)
             }
-            return existing
+            return nearest
         }
+
         if (faces.size >= maxFaces) return null
         faces += Face(centre, listOf(samples.copyOf()))
         return faces.size - 1
@@ -61,20 +78,18 @@ class MultiFrameSession(
 
     fun reset() = faces.clear()
 
-    private fun maxCellDistance(a: Array<Lab>, b: Array<Lab>): Double {
-        var max = 0.0
-        for (i in 0..8) {
-            val d = a[i].distance(b[i])
-            if (d > max) max = d
-        }
-        return max
+    /** Median per-cell chromaticity distance; one glare spot cannot block a face. */
+    private fun medianHueDistance(a: Array<Lab>, b: Array<Lab>): Double {
+        val d = DoubleArray(9) { a[it].hueDistance(b[it]) }
+        d.sort()
+        return d[4]
     }
 }
 
 /** Stability gate: only accept a face after a few similar frames. */
 class FaceStabilizer(
-    private val needed: Int = 3,
-    private val threshold: Double = 12.0,
+    private val needed: Int = 2,
+    private val threshold: Double = 14.0,
 ) {
     private var previous: Array<Lab>? = null
     private var stable = 0
@@ -86,12 +101,11 @@ class FaceStabilizer(
             stable = 0
             return false
         }
-        var max = 0.0
-        for (i in 0..8) {
-            val d = before[i].distance(samples[i])
-            if (d > max) max = d
-        }
-        stable = if (max <= threshold) stable + 1 else 0
+        // Compare hue, not full LAB: auto-exposure can shift lightness between
+        // frames while the sticker colour stays the same.
+        val d = DoubleArray(9) { before[it].hueDistance(samples[it]) }
+        d.sort()
+        stable = if (d[4] <= threshold) stable + 1 else 0
         return stable >= needed
     }
 
@@ -159,33 +173,79 @@ object MultiFrameAssembler {
     ): Assembly {
         require(sideFaces.size == 4)
         val preferred = if (preferLeft) listOf(0, 1, 2, 3) else listOf(0, 3, 2, 1)
+        val orders = listOf(preferred) + permutations4().filter { it != preferred }
 
-        fun attempt(p: List<Int>): Assembly {
+        var first: Assembly? = null
+
+        fun attempt(p: List<Int>, upTurns: Int, downTurns: Int): Assembly {
             // p[0]=F source, p[1]=R source, p[2]=B source, p[3]=L source.
             val ordered = listOf(
-                up,
+                rotateFace(up, upTurns),
                 sideFaces[p[1]],
                 sideFaces[p[0]],
-                down,
+                rotateFace(down, downTurns),
                 sideFaces[p[3]],
                 sideFaces[p[2]],
             )
             val session = ScanSession()
             ordered.forEach { session.addFace(it) }
-            return Assembly(ordered, captureLetters(p), session.build(), adjusted = p != preferred)
+            return Assembly(
+                ordered,
+                captureLetters(p),
+                session.build(),
+                adjusted = p != preferred || upTurns != 0 || downTurns != 0,
+            )
         }
 
-        val first = attempt(preferred)
-        if (first.result.cube != null && first.result.errors.isEmpty()) return first
+        // The instructed sweep is by far the most likely, so exhaust it with all
+        // in-plane rotations of the two pole photos before trying exotic side
+        // orders. This also guarantees that a valid answer found this way is the
+        // one the user actually captured, not an accidental mirror arrangement.
+        for (upTurns in 0..3) {
+            for (downTurns in 0..3) {
+                val a = attempt(preferred, upTurns, downTurns)
+                if (first == null) first = a
+                if (a.result.cube != null && a.result.errors.isEmpty()) return a
+            }
+        }
 
-        for (p in permutations4()) {
+        // The user may have started on another face or rotated the other way.
+        for (p in orders) {
             if (p == preferred) continue
-            val candidate = attempt(p)
-            if (candidate.result.cube != null && candidate.result.errors.isEmpty()) return candidate
+            val a = attempt(p, 0, 0)
+            if (a.result.cube != null && a.result.errors.isEmpty()) return a
         }
+
+        // Last resort: combine the remaining side orders with pole rotations.
+        for (upTurns in 0..3) {
+            for (downTurns in 0..3) {
+                if (upTurns == 0 && downTurns == 0) continue
+                for (p in orders) {
+                    if (p == preferred) continue
+                    val a = attempt(p, upTurns, downTurns)
+                    if (a.result.cube != null && a.result.errors.isEmpty()) return a
+                }
+            }
+        }
+
         // No assignment produced a clean cube. Preserve the instructed frame;
         // the review screen can fix the remaining cells.
-        return first
+        return first!!
+    }
+
+    /** Rotates a 3x3 face sample by [quarters] x 90 degrees clockwise. */
+    fun rotateFace(samples: Array<Lab>, quarters: Int): Array<Lab> {
+        var current = samples
+        repeat(((quarters % 4) + 4) % 4) {
+            val next = Array(9) { Lab(0.0, 0.0, 0.0) }
+            for (r in 0..2) {
+                for (c in 0..2) {
+                    next[r * 3 + c] = current[(2 - c) * 3 + r]
+                }
+            }
+            current = next
+        }
+        return current
     }
 
     /** Face letters in the capture order, for the UI. */

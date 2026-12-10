@@ -64,10 +64,38 @@ movimentos”).
 
 APK assinado da versão mais recente (Android 8.0+, `minSdk 26`):
 
-[**⬇️ Baixar CubeEye 0.2.0 (APK)**](https://github.com/SamwellOt/Cubeye/releases/latest/download/CubeEye-0.2.0.apk)
+[**⬇️ Baixar CubeEye 0.2.1 (APK)**](https://github.com/SamwellOt/Cubeye/releases/latest/download/CubeEye-0.2.1.apk)
 
 Página de releases com notas e checksums:
 <https://github.com/SamwellOt/Cubeye/releases>
+
+### 🆕 Novidades da 0.2.1
+
+- **Reconhecimento OLL/PLL reescrito de verdade.** Em vez de confiar na cor de
+  cada adesivo, o app agora enumera **todos os estados fisicamente válidos** da
+  última camada e escolhe o que menos discorda das 15 células visíveis. Isso
+  resolve os três motivos reais das falhas anteriores:
+  - uma ou duas células com reflexo/vinheta não invalidam mais o caso;
+  - o espelhamento **L ↔ B** (que fazia PLL F virar Rb, Gc virar Gd, etc.) é
+    decidido pelo custo de cor, não por um limiar fixo;
+  - a foto de **U pode estar girada** em qualquer um dos 4 sentidos: o app testa
+    as quatro rotações e escolhe a que fecha com F e R.
+- **Câmera alinhada com o quadrado-guia.** A prévia usava `FILL_CENTER` e a
+  análise lia o quadro inteiro, então o app amostrava uma região **~30% maior**
+  do que o quadrado que você via. Agora prévia e análise usam a mesma proporção
+  4:3 e o quadro é recortado exatamente como a prévia. O guia e as células
+  amostradas passaram a coincidir.
+- **Grade 3×3 mais tolerante.** O detector usa o tamanho esperado do guia como
+  prior e não exige mais que as bordas externas da face apareçam como linhas
+  escuras (coisa que quase nunca acontece em cubo real). O recorte fixo virou
+  apenas fallback.
+- **Vídeo 360° menos frágil.** A fusão de faces agora compara **matiz** (não
+  luminosidade), ignora uma segunda leitura da mesma face em vez de criar uma
+  face duplicada, aceita um quadro com uma célula ruim e testa as **4 rotações
+  dos polos U e D** (além das ordens de giro) antes de montar o cubo.
+- **Testes**: 59 testes JVM, incluindo stress de exposição 0,7–1,3×, ruído,
+  vazamento de cor entre adesivos, esquema de cores permutado e foto de U girada
+  em 0°/90°/180°/270°.
 
 ### 🆕 Novidades da 0.2.0
 
@@ -108,12 +136,12 @@ Release (APK sem assinatura, depois alinhado e assinado com a keystore de releas
 
 ```bash
 ./gradlew :app:assembleRelease -x lintVitalAnalyzeRelease -x lintVitalRelease
-zipalign -p 4 app/build/outputs/apk/release/app-release-unsigned.apk CubeEye-0.2.0-aligned.apk
+zipalign -p 4 app/build/outputs/apk/release/app-release-unsigned.apk CubeEye-0.2.1-aligned.apk
 apksigner sign --ks cubeye-release.jks --ks-key-alias cubeye \
-  --out CubeEye-0.2.0.apk CubeEye-0.2.0-aligned.apk
+  --out CubeEye-0.2.1.apk CubeEye-0.2.1-aligned.apk
 ```
 
-Testes (54 testes JVM):
+Testes (59 testes JVM):
 
 ```bash
 ./gradlew testDebugUnitTest
@@ -166,7 +194,7 @@ captura → 54 pontos Lab → k-means + Hungarian → FaceletCube
 - O modo de 3 faces enumera as 288 permutações compatíveis da última camada e
   valida a fórmula em todas elas; o modo vídeo funde observações por adesivo.
 - 3D e net desenhados em Compose Canvas.
-- 54 testes cobrindo geometria, solver, etapas, F2L, reconhecimento, coach,
+- 59 testes cobrindo geometria, solver, etapas, F2L, reconhecimento, coach,
   scanner, vídeo e métricas.
 
 Detalhes em [`docs/ARQUITETURA.md`](docs/ARQUITETURA.md).

@@ -143,7 +143,11 @@ object FaceGrid {
      * regularly spaced. Returns null when the frame has no clear 3x3 grid
      * (mid-turn, background, too far, too close, or a partial face).
      */
-    fun internalLines(profile: DoubleArray): Lines? {
+    fun internalLines(
+        profile: DoubleArray,
+        expectedCell: Double = -1.0,
+        requireOuter: Boolean = true,
+    ): Lines? {
         val n = profile.size
         if (n < 18) return null
         // A groove is a few pixels wide; the ±1 average keeps it while killing
@@ -177,7 +181,7 @@ object FaceGrid {
                 i++
             }
         }
-        if (minima.size < 4) return null
+        if (minima.size < if (requireOuter) 4 else 2) return null
 
         var best: Lines? = null
         var bestScore = 0.0
@@ -189,15 +193,23 @@ object FaceGrid {
                 val frac = cell / n
                 // One cell is roughly a sixth to a third of the window.
                 if (frac < 0.10 || frac > 0.40) continue
+                // When the guide already tells us roughly how wide one cell is,
+                // reject pairs that would mean a very different cube distance.
+                if (expectedCell > 0 && (cell < expectedCell * 0.55 || cell > expectedCell * 1.80)) {
+                    continue
+                }
                 // The two internal grooves imply the face borders one cell
-                // outwards; both must also be visible as dark lines, otherwise
-                // the pair may be a groove plus a cube-edge shadow.
+                // outwards. When those borders are required they must also be
+                // visible as dark lines; otherwise the pair may be a groove plus
+                // a cube-edge shadow.
                 val outerLeft = a - cell
                 val outerRight = b + cell
                 if (outerLeft < 0.0 || outerRight > n - 1.0) continue
-                val tolerance = cell * 0.15
-                if (!hasLine(minima, outerLeft, tolerance)) continue
-                if (!hasLine(minima, outerRight, tolerance)) continue
+                if (requireOuter) {
+                    val tolerance = cell * 0.15
+                    if (!hasLine(minima, outerLeft, tolerance)) continue
+                    if (!hasLine(minima, outerRight, tolerance)) continue
+                }
                 // The guide keeps the face roughly centred.
                 if (kotlin.math.abs((a + b) / 2.0 - (n - 1) / 2.0) > 0.20 * n) continue
                 val pa = prominence(smooth, a)
@@ -278,8 +290,13 @@ object FaceSampler {
             row[i] = sy / ySteps
         }
 
-        val xLines = FaceGrid.internalLines(column)
-        val yLines = FaceGrid.internalLines(row)
+        // The guide square is 62% of the short side; inside the 90% window one
+        // cell is about 0.2296 of the window. Using that as a prior lets the
+        // detector find the two internal grooves even when the outer face
+        // borders are not dark enough to be seen as lines.
+        val expectedCell = window * (0.62 / 0.90) / 3.0
+        val xLines = FaceGrid.internalLines(column, expectedCell, requireOuter = false)
+        val yLines = FaceGrid.internalLines(row, expectedCell, requireOuter = false)
         if (xLines != null && yLines != null) {
             val xc = xLines.centres()
             val yc = yLines.centres()
@@ -350,11 +367,11 @@ object FaceSampler {
                 if (points.size < 8) return null
                 val colour = ColorMath.robustAverage(points)
                 if (strict) {
-                    // 16 is below half the red/orange distance, so a patch that
-                    // straddles the boundary between two similar stickers is
-                    // rejected instead of producing a colour between them.
-                    val inliers = points.count { it.distance(colour) <= 16.0 }
-                    if (inliers.toDouble() / points.size < 0.55) return null
+                    // Keep patches that are mostly one sticker; the threshold is
+                    // still below the red/orange distance, so a cell straddling
+                    // two similar stickers is rejected instead of averaging them.
+                    val inliers = points.count { it.distance(colour) <= 20.0 }
+                    if (inliers.toDouble() / points.size < 0.50) return null
                 }
                 out[r * 3 + c] = colour
             }

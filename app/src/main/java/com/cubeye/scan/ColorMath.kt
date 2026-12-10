@@ -2,6 +2,7 @@ package com.cubeye.scan
 
 import kotlin.math.abs
 import kotlin.math.cbrt
+import kotlin.math.hypot
 import kotlin.math.pow
 import kotlin.math.sqrt
 
@@ -12,6 +13,9 @@ data class Lab(val l: Double, val a: Double, val b: Double) {
         val db = b - o.b
         return sqrt(dl * dl + da * da + db * db)
     }
+
+    /** Distance in the a,b (chromaticity) plane, ignoring exposure. */
+    fun hueDistance(o: Lab): Double = hypot(a - o.a, b - o.b)
 
     fun mix(o: Lab, w: Double = 0.5): Lab = Lab(
         l * (1 - w) + o.l * w,

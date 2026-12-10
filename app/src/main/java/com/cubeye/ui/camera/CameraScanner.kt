@@ -10,6 +10,8 @@ import androidx.camera.core.CameraSelector
 import androidx.camera.core.ImageAnalysis
 import androidx.camera.core.ImageProxy
 import androidx.camera.core.Preview
+import androidx.camera.core.resolutionselector.AspectRatioStrategy
+import androidx.camera.core.resolutionselector.ResolutionSelector
 import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.camera.view.PreviewView
 import androidx.compose.foundation.background
@@ -32,6 +34,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.ui.unit.dp
@@ -48,6 +51,11 @@ import kotlin.coroutines.resume
 class CaptureController {
     @Volatile var requested: Boolean = false
     fun capture() { requested = true }
+}
+
+/** Aspect ratio of the on-screen preview, shared with the analysis thread. */
+private class PreviewGeometry {
+    @Volatile var aspect: Float = 0f
 }
 
 @Composable
@@ -104,6 +112,7 @@ fun CameraScanner(
     }
 
     val executor = remember { Executors.newSingleThreadExecutor() }
+    val geometry = remember { PreviewGeometry() }
     var previewView by remember { mutableStateOf<PreviewView?>(null) }
     var provider by remember { mutableStateOf<ProcessCameraProvider?>(null) }
     var cameraError by remember { mutableStateOf(false) }
@@ -130,8 +139,17 @@ fun CameraScanner(
             return@LaunchedEffect
         }
         provider = cameraProvider
-        val preview = Preview.Builder().build().also { it.setSurfaceProvider(view.surfaceProvider) }
+        // Preview and analysis must share a field of view, otherwise the square
+        // guide the user aligns to is not the region that gets sampled.
+        val resolution = ResolutionSelector.Builder()
+            .setAspectRatioStrategy(AspectRatioStrategy.RATIO_4_3_FALLBACK_AUTO_STRATEGY)
+            .build()
+        val preview = Preview.Builder()
+            .setResolutionSelector(resolution)
+            .build()
+            .also { it.setSurfaceProvider(view.surfaceProvider) }
         val analysis = ImageAnalysis.Builder()
+            .setResolutionSelector(resolution)
             .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
             .setOutputImageFormat(ImageAnalysis.OUTPUT_IMAGE_FORMAT_RGBA_8888)
             .build()
@@ -140,21 +158,17 @@ fun CameraScanner(
             try {
                 if (controller.requested) {
                     controller.requested = false
-                    val bmp = image.toBitmap()
-                    val rotated = rotateBitmap(bmp, image.imageInfo.rotationDegrees)
-                    if (rotated !== bmp) bmp.recycle()
-                    ContextCompat.getMainExecutor(context).execute { currentOnCaptured(rotated) }
+                    val framed = prepareFrame(image, geometry.aspect)
+                    ContextCompat.getMainExecutor(context).execute { currentOnCaptured(framed) }
                 }
                 val frame = currentOnFrame
                 if (frame != null) {
                     val now = System.currentTimeMillis()
                     if (now - lastFrameAt >= frameIntervalMs) {
                         lastFrameAt = now
-                        val bmp = image.toBitmap()
-                        val rotated = rotateBitmap(bmp, image.imageInfo.rotationDegrees)
-                        if (rotated !== bmp) bmp.recycle()
-                        val samples = currentFrameSampler(rotated)
-                        rotated.recycle()
+                        val framed = prepareFrame(image, geometry.aspect)
+                        val samples = currentFrameSampler(framed)
+                        framed.recycle()
                         if (samples != null) {
                             ContextCompat.getMainExecutor(context).execute { frame(samples) }
                         }
@@ -207,13 +221,52 @@ fun CameraScanner(
                     previewView = v
                 }
             },
-            modifier = modifier,
+            modifier = modifier.onSizeChanged { size ->
+                if (size.width > 0 && size.height > 0) {
+                    geometry.aspect = size.width.toFloat() / size.height
+                }
+            },
         )
     }
+}
+
+private fun prepareFrame(image: ImageProxy, aspect: Float): Bitmap {
+    val raw = image.toBitmap()
+    val upright = rotateBitmap(raw, image.imageInfo.rotationDegrees)
+    if (upright !== raw) raw.recycle()
+    val framed = cropToAspect(upright, aspect)
+    if (framed !== upright) upright.recycle()
+    return framed
 }
 
 private fun rotateBitmap(bitmap: Bitmap, degrees: Int): Bitmap {
     if (degrees == 0) return bitmap
     val matrix = Matrix().apply { postRotate(degrees.toFloat()) }
     return Bitmap.createBitmap(bitmap, 0, 0, bitmap.width, bitmap.height, matrix, true)
+}
+
+/**
+ * Center-crops to the on-screen aspect ratio.
+ *
+ * [PreviewView] uses FILL_CENTER, so it shows the middle slice of the sensor
+ * image. Sampling the full sensor image (or a fixed fraction of it) therefore
+ * reads a different region than the square guide the user sees. Cropping the
+ * analysis frame the same way makes the guide and the sampled cells coincide.
+ */
+private fun cropToAspect(bitmap: Bitmap, aspect: Float): Bitmap {
+    if (aspect <= 0f || bitmap.width <= 0 || bitmap.height <= 0) return bitmap
+    val current = bitmap.width.toFloat() / bitmap.height
+    if (kotlin.math.abs(current - aspect) < 0.01f) return bitmap
+    val cropW: Int
+    val cropH: Int
+    if (current > aspect) {
+        cropH = bitmap.height
+        cropW = (cropH * aspect).toInt().coerceIn(1, bitmap.width)
+    } else {
+        cropW = bitmap.width
+        cropH = (cropW / aspect).toInt().coerceIn(1, bitmap.height)
+    }
+    val x = (bitmap.width - cropW) / 2
+    val y = (bitmap.height - cropH) / 2
+    return Bitmap.createBitmap(bitmap, x, y, cropW, cropH)
 }

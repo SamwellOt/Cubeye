@@ -331,7 +331,9 @@ class CubeEyeViewModel(app: Application) : AndroidViewModel(app) {
 
     private fun isNewPole(samples: Array<Lab>, excluded: List<Array<Lab>>): Boolean {
         val centre = samples[4]
-        return excluded.all { it[4].distance(centre) > 18.0 }
+        // Compare colour identity (hue), not lightness: the pole capture can be
+        // exposed differently from a side capture.
+        return excluded.all { it[4].hueDistance(centre) > 22.0 }
     }
 
     fun setMultiDirection(left: Boolean) {

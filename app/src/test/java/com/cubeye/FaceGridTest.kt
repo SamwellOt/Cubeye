@@ -57,6 +57,31 @@ class FaceGridTest {
     }
 
     @Test
+    fun findsInternalGroovesWithoutOuterBordersWhenAGuidePriorIsGiven() {
+        // On a real cube the black grooves are visible but the outer face
+        // borders often are not. The guide prior supplies the scale.
+        val lines = FaceGrid.internalLines(
+            profile(grooves = intArrayOf(41, 61)),
+            expectedCell = 20.0,
+            requireOuter = false,
+        )
+        assertNotNull(lines)
+        assertEquals(41.0, lines!!.first, 1.0)
+        assertEquals(61.0, lines.second, 1.0)
+    }
+
+    @Test
+    fun rejectsAGridWhoseScaleIsFarFromTheGuide() {
+        assertNull(
+            FaceGrid.internalLines(
+                profile(grooves = intArrayOf(20, 100)),
+                expectedCell = 20.0,
+                requireOuter = false,
+            )
+        )
+    }
+
+    @Test
     fun prefersTheStrongestCompleteGrid() {
         // A weak groove far away must not win over the real four-line grid.
         val grid = face(41, 61)

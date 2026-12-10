@@ -123,6 +123,23 @@ class MultiFrameTest {
     }
 
     @Test
+    fun recoversWhenThePoleCapturesAreTurnedInPlane() {
+        val rng = Random(13)
+        val state = FaceletCube.solved().apply(Scrambles.randomMoveScramble(20, rng))
+        val faces = Face.entries.associateWith { face(state, it, rng) }
+        // The user showed U and D, but did not keep the front edge exactly where
+        // the hint asked; each pole photo is turned by a different amount.
+        val up = MultiFrameAssembler.rotateFace(faces.getValue(Face.U), 1)
+        val down = MultiFrameAssembler.rotateFace(faces.getValue(Face.D), 3)
+        val sides = listOf(Face.F, Face.R, Face.B, Face.L).map { faces.getValue(it) }
+        val asm = MultiFrameAssembler.assemble(sides, up, down, preferLeft = true)
+        assertEquals(asm.result.errors.toString(), 0, asm.result.errors.size)
+        assertNotNull(asm.result.cube)
+        assertTrue(asm.result.cube!!.validate().ok)
+        assertEquals(state.toFaceletString(), asm.result.cube!!.toFaceletString())
+    }
+
+    @Test
     fun keepsInstructedOrderWhenNoPermutationIsValid() {
         val rng = Random(10)
         val state = FaceletCube.solved()

@@ -7,6 +7,7 @@ import com.cubeye.cube.FaceletCube
 import com.cubeye.cube.Moves
 import com.cubeye.cube.Notation
 import com.cubeye.method.Predicates
+import kotlin.math.hypot
 
 /**
  * Three-face scan of the last layer: U (top), F (front) and R (right).
@@ -20,10 +21,13 @@ import com.cubeye.method.Predicates
  *    visible on the top rows of F and R, which reveals the corner twist;
  *  - the remaining twist (ULB) is fixed by the corner-orientation sum.
  *
- * The permutation is then found by enumerating the 4! x 4! possible U-layer
- * permutations (288 after the parity constraint) and keeping the ones whose
- * visible stickers match the scan. This is small enough to run on the phone
- * and avoids fragile hard-coded "2-sided PLL" lookup tables.
+ * Instead of trusting each sampled sticker as an exact colour, every sticker is
+ * turned into the *set* of colours it could be (with a generous hue radius for
+ * the three measured face centres and "L or B" for anything else). The
+ * recogniser then enumerates every physically valid last-layer state and keeps
+ * the ones that disagree with the fewest stickers. This is what makes the scan
+ * survive glare, colour spill and even one or two misread cells: the cube
+ * geometry decides, not a single noisy pixel.
  */
 data class LastLayerCapture(
     val u: Array<Lab>,
@@ -69,65 +73,106 @@ class LastLayerRecognizer(private val repo: AlgRepository) {
         const val L = 4
         const val B = 5
 
-        /** Hue (a,b) radius that still means the same sticker colour. */
-        const val HUE_MERGE = 18.0
+        /**
+         * A sticker whose normalised hue is farther than this from the best
+         * state's predicted colour counts as a disagreement.
+         */
+        const val CONFIDENT_DISTANCE = 36.0
+
+        /** How many of the 15 visible cells may disagree before we give up. */
+        const val MAX_MISMATCH = 4
+
+        /** States within this total cost of the best one are also considered. */
+        const val COST_MARGIN = 24.0
+
+        /** Best-scoring states kept for case identification. */
+        const val MAX_STATES = 96
+
+        /** How many of those are run through the catalogue lookup. */
+        const val MAX_RECOGNIZED = 96
+
+        /** Hard cap on materialised states inside the cost margin. */
+        const val MAX_CANDIDATES = 4096
     }
 
-    /** A visible sticker: model facelet index. */
-    private data class Cell(val facelet: Int)
-
-    private val cells: List<Cell> = buildList(15) {
-        for (i in 0..8) add(Cell(i))
-        for (i in 0..2) add(Cell(18 + i))
-        for (i in 0..2) add(Cell(9 + i))
+    /** Canonical sRGB anchors in the standard U/R/F/D/L/B order. */
+    private val canonicalLab: Array<Lab> by lazy {
+        arrayOf(
+            ColorMath.rgbToLab(244, 247, 251), // U branco
+            ColorMath.rgbToLab(239, 68, 68),   // R vermelho
+            ColorMath.rgbToLab(34, 197, 94),   // F verde
+            ColorMath.rgbToLab(250, 204, 21),  // D amarelo
+            ColorMath.rgbToLab(249, 115, 22),  // L laranja
+            ColorMath.rgbToLab(59, 130, 246),  // B azul
+        )
     }
 
     fun recognize(capture: LastLayerCapture): LastLayerResult {
-        val assignments = classify(capture)
-        if (assignments.isEmpty()) {
-            return LastLayerResult(
-                LastLayerStage.UNKNOWN,
-                errors = listOf("Não consegui separar as cores das três faces. Tente outra iluminação."),
-            )
-        }
-
-        val isU = BooleanArray(15) { assignments.first()[it] == U }
-        val orientation = orientation(isU)
-            ?: return LastLayerResult(
-                LastLayerStage.UNKNOWN,
-                errors = listOf(
-                    "As orientações não fecham. Confirme que o F2L está resolvido e que " +
-                        "U foi capturada com a frente para baixo, e F/R com a última camada " +
-                        "para cima.",
-                ),
-            )
-        val (co, eo) = orientation
-        val solvedOrientation = co.all { it == 0 } && eo.all { it == 0 }
-
-        // Build every last-layer permutation compatible with the scan.
-        val candidates = LinkedHashMap<String, CubieCube>()
-        for (assignment in assignments) {
-            for (cube in permutationCandidates(co, eo, assignment)) {
-                candidates.putIfAbsent(cube.toFacelets().joinToString(","), cube)
+        // The U photo is the only one where the four in-plane orientations
+        // matter. Try them all: if the user faced the top with the front at the
+        // top instead of the bottom, the right rotation still recovers the case.
+        var costs: Array<DoubleArray>? = null
+        var search: Search? = null
+        var doubtCount = MAX_MISMATCH + 1
+        var bestScore = Double.MAX_VALUE
+        for (turn in 0..3) {
+            val candidate = if (turn == 0) {
+                capture
+            } else {
+                LastLayerCapture(
+                    MultiFrameAssembler.rotateFace(capture.u, turn),
+                    capture.f,
+                    capture.r,
+                )
+            }
+            val candidateCosts = stickerCosts(candidate)
+            val candidateSearch = searchStates(candidateCosts)
+            val best = candidateSearch.best ?: continue
+            val details = visibleCostDetails(best, candidateCosts)
+            val doubts = details.count { it > CONFIDENT_DISTANCE }
+            val score = doubts * 10_000.0 + details.sum()
+            if (score < bestScore) {
+                bestScore = score
+                costs = candidateCosts
+                search = candidateSearch
+                doubtCount = doubts
             }
         }
-        if (candidates.isEmpty()) {
+        val chosenCosts = costs ?: return LastLayerResult(
+            LastLayerStage.UNKNOWN,
+            errors = listOf("Não encontrei nenhum estado possível para o que foi lido."),
+        )
+        val chosenSearch = search ?: return LastLayerResult(
+            LastLayerStage.UNKNOWN,
+            errors = listOf("Não encontrei nenhum estado possível para o que foi lido."),
+        )
+        val doubts = doubtCount
+        if (doubts > MAX_MISMATCH) {
             return LastLayerResult(
                 LastLayerStage.UNKNOWN,
+                candidates = chosenSearch.states.size,
                 errors = listOf(
-                    "Nenhum estado da última camada bate com as cores lidas. " +
-                        "Confira a orientação: U com a frente para baixo na imagem, e F/R " +
-                        "com a última camada para cima. O F2L precisa estar resolvido.",
+                    "Não consegui ler a última camada com segurança: $doubts " +
+                        "células não batem com nenhum estado possível. Confirme que o F2L " +
+                        "está resolvido, que U foi capturada com a frente para baixo e que " +
+                        "F/R foram capturadas com a última camada para cima. Aproxime o " +
+                        "cubo, evite reflexos e capture de novo.",
                 ),
             )
         }
 
-        if (solvedOrientation && candidates.values.all { isSolvedUpToAuf(it) }) {
-            val needsAuf = candidates.values.any { !it.isSolved() }
+        val bestCube = chosenSearch.best
+            ?: return LastLayerResult(
+                LastLayerStage.UNKNOWN,
+                errors = listOf("Não encontrei nenhum estado possível para o que foi lido."),
+            )
+
+        if (isSolvedUpToAuf(bestCube)) {
+            val needsAuf = !bestCube.isSolved()
             return LastLayerResult(
                 LastLayerStage.SOLVED,
                 caseTitle = "Última camada resolvida",
-                candidates = candidates.size,
+                candidates = chosenSearch.states.size,
                 verified = true,
                 note = if (needsAuf) {
                     "OLL e PLL já estão concluídos; falta só o AUF (gire a face de cima)."
@@ -137,42 +182,46 @@ class LastLayerRecognizer(private val repo: AlgRepository) {
             )
         }
 
-        val setId = if (solvedOrientation) "pll" else "oll"
-        val stage = if (solvedOrientation) LastLayerStage.PLL else LastLayerStage.OLL
+        val pllStage = isOriented(bestCube)
+        val setId = if (pllStage) "pll" else "oll"
+        val stage = if (pllStage) LastLayerStage.PLL else LastLayerStage.OLL
 
-        val recognised = candidates.values.mapNotNull { c ->
-            runCatching { recognizer.recognize(c, setId) }.getOrNull()
+        // Cheapest first: the geometry itself decides which mirror case is right.
+        val ordered = chosenSearch.states
+            .sortedBy { visibleCost(it, chosenCosts) }
+            .filter { isOriented(it) == pllStage }
+            .ifEmpty { listOf(bestCube) }
+
+        val recognised = ordered.take(MAX_RECOGNIZED).mapNotNull { cube ->
+            runCatching { recognizer.recognize(cube, setId) }.getOrNull()?.let { cube to it }
         }
         if (recognised.isEmpty()) {
             return LastLayerResult(
                 stage,
-                candidates = candidates.size,
+                candidates = ordered.size,
                 errors = listOf(
-                    "As orientações foram lidas, mas o caso não está no catálogo " +
-                        "($setId). Confira a última camada no modo de 6 faces.",
+                    "As cores foram lidas, mas o estado não está no catálogo ($setId). " +
+                        "Confira a última camada no modo de 6 faces.",
                 ),
             )
         }
 
-        val caseIds = recognised.map { it.case.id }.distinct()
-        if (caseIds.size > 1) {
-            return LastLayerResult(
-                stage,
-                candidates = candidates.size,
-                errors = listOf("Leitura ambígua: " + caseIds.joinToString()),
-                note = "Gire levemente o cubo e capture de novo para desempatar.",
-            )
-        }
+        // Keep the case of the cheapest state; use the others only to warn when
+        // a second case is practically as plausible.
+        val case = recognised.first().second
+        val chosenCubes = recognised
+            .filter { it.second.case.id == case.case.id }
+            .map { it.first }
+        val runnerUp = recognised.firstOrNull { it.second.case.id != case.case.id }
+            ?.second?.case?.title
 
-        val case = recognised.first()
-        val formulas = recognised.map { it.formula }.distinct()
-        val chosen = chooseFormula(formulas, candidates.values.toList(), solvedOrientation)
-            ?: formulas.firstOrNull()
-        val verified = chosen != null &&
-            candidates.values.all { verifies(it, chosen, solvedOrientation) }
+        val formulas = recognised.filter { it.second.case.id == case.case.id }
+            .map { it.second.formula }.distinct()
+        val chosen = chooseFormula(formulas, chosenCubes, pllStage) ?: formulas.firstOrNull()
+        val verified = chosen != null && chosenCubes.all { verifies(it, chosen, pllStage) }
 
-        val predicted = if (!solvedOrientation && chosen != null) {
-            predictPll(candidates.values.toList(), chosen)
+        val predicted = if (!pllStage && chosen != null) {
+            predictPll(ordered, chosen)
         } else {
             emptyList()
         }
@@ -186,13 +235,17 @@ class LastLayerRecognizer(private val repo: AlgRepository) {
             learnSetId = setId,
             learnCaseId = case.case.id,
             predicted = predicted,
-            candidates = candidates.size,
+            candidates = ordered.size,
             verified = verified,
             note = when {
+                doubts > 0 -> "$doubts célula(s) em dúvida; a leitura veio da " +
+                    "geometria do cubo. Se o caso parecer errado, capture de novo."
                 !verified -> "A fórmula foi identificada, mas não pôde ser verificada em " +
                     "todas as leituras. Confira o estado no modo de 6 faces se algo não encaixar."
-                candidates.size > 1 -> "${candidates.size} permutações compatíveis com as 3 faces; " +
-                    "a fórmula vale para todas."
+                runnerUp != null -> "Também compatível com $runnerUp; capture de novo se " +
+                    "a fórmula não resolver."
+                ordered.size > 1 -> "${ordered.size} estados compatíveis com as 3 faces; " +
+                    "a fórmula vale para todos."
                 else -> null
             },
         )
@@ -206,39 +259,10 @@ class LastLayerRecognizer(private val repo: AlgRepository) {
     private fun hueDistance(a: Lab, b: Lab): Double {
         val da = a.a - b.a
         val db = a.b - b.b
-        return kotlin.math.sqrt(da * da + db * db)
+        return hypot(da, db)
     }
 
-    /** Canonical sRGB anchors, grouped by the standard opposite pairs. */
-    private val canonicalPairs: List<Pair<Lab, Lab>> = listOf(
-        ColorMath.rgbToLab(244, 247, 251) to ColorMath.rgbToLab(250, 204, 21), // white / yellow
-        ColorMath.rgbToLab(239, 68, 68) to ColorMath.rgbToLab(249, 115, 22),   // red / orange
-        ColorMath.rgbToLab(34, 197, 94) to ColorMath.rgbToLab(59, 130, 246),   // green / blue
-    )
-
-    /**
-     * The colour on the face opposite [centre], using the standard opposite
-     * pairs. Naming the pair instead of a single colour keeps red/orange and
-     * green/blue from being confused in poor light.
-     */
-    private fun oppositeReference(centre: Lab): Lab {
-        var best: Pair<Lab, Lab> = canonicalPairs.first()
-        var bestD = Double.MAX_VALUE
-        for (pair in canonicalPairs) {
-            val d = minOf(centre.distance(pair.first), centre.distance(pair.second))
-            if (d < bestD) {
-                bestD = d
-                best = pair
-            }
-        }
-        return if (centre.distance(best.first) <= centre.distance(best.second)) {
-            best.second
-        } else {
-            best.first
-        }
-    }
-
-    /** The 15 labs in the same order as [cells]. */
+    /** The 15 labs in the same order as the visible cells. */
     private fun visibleLabs(capture: LastLayerCapture): List<Lab> = buildList(15) {
         for (i in 0..8) add(capture.u[i])
         for (i in 0..2) add(capture.f[i])
@@ -246,189 +270,270 @@ class LastLayerRecognizer(private val repo: AlgRepository) {
     }
 
     /**
-     * Splits the 15 visible stickers into face colours.
+     * Per-cell cost of painting that sticker with each possible colour.
      *
-     * The three faces come from three separate photos, so exposure and white
-     * balance differ between them. Grouping by **hue** instead of the full Lab
-     * distance makes the same colour cluster across photos (lightness is
-     * ignored) while red/orange and green/blue, which are far apart in hue,
-     * stay separate. The measured U/F/R centres seed three clusters; every
-     * other cluster is named through the standard opposite pairs.
-     *
-     * Returns more than one assignment when a cluster sits between the two
-     * remaining colours (for example under very warm light).
+     * Each photo is white-balanced against its own measured centre before the
+     * comparison: the centre of a face is a known colour, so the a,b offset that
+     * puts it on the canonical anchor is applied to every sticker of the same
+     * photo. This cancels exposure and per-photo white balance while keeping the
+     * red/orange and green/blue relationships intact. The result is continuous,
+     * so a noisy sticker merely adds a small penalty instead of becoming a hard
+     * wrong label; that is what lets the geometry pick the right PLL even when
+     * L and B are not directly visible.
      */
-    private fun classify(capture: LastLayerCapture): List<IntArray> {
+    private fun stickerCosts(capture: LastLayerCapture): Array<DoubleArray> {
         val labs = visibleLabs(capture)
-        val lRef = oppositeReference(capture.r[4])
-        val bRef = oppositeReference(capture.f[4])
-
-        data class Cluster(
-            var mean: Lab,
-            var label: Int,
-            val members: MutableList<Int>,
-        )
-
-        val clusters = ArrayList<Cluster>(5)
-        clusters += Cluster(capture.u[4], U, mutableListOf(4))
-        clusters += Cluster(capture.f[4], F, mutableListOf())
-        clusters += Cluster(capture.r[4], R, mutableListOf())
-
-        for (i in labs.indices) {
-            if (i == 4) continue
-            var best: Cluster? = null
-            var bestD = Double.MAX_VALUE
-            for (c in clusters) {
-                val d = hueDistance(labs[i], c.mean)
-                if (d < bestD) { bestD = d; best = c }
-            }
-            if (best != null && bestD <= HUE_MERGE) {
-                best.members += i
-                best.mean = ColorMath.robustAverage(best.members.map { labs[it] })
-            } else {
-                clusters += Cluster(labs[i], -1, mutableListOf(i))
-            }
+        val canon = canonicalLab
+        val faceCanon = faceCanonicalMap(capture)
+        val photoFace = intArrayOf(U, F, R)
+        val photoCentre = arrayOf(capture.u[4], capture.f[4], capture.r[4])
+        val casts = Array(3) { p ->
+            val c = canon[faceCanon[photoFace[p]]]
+            doubleArrayOf(photoCentre[p].a - c.a, photoCentre[p].b - c.b)
         }
 
-        val resolved = LinkedHashMap<String, IntArray>()
-        fun addAssignment(labels: Map<Cluster, Int>) {
-            val a = IntArray(labs.size) { -1 }
-            for (g in clusters) {
-                val label = labels[g] ?: g.label
-                if (label < 0) continue
-                for (idx in g.members) a[idx] = label
+        return Array(labs.size) { i ->
+            val photo = when {
+                i < 9 -> 0
+                i < 12 -> 1
+                else -> 2
             }
-            resolved.putIfAbsent(a.joinToString(","), a)
-        }
-
-        val unlabelled = clusters.filter { it.label == -1 }
-        if (unlabelled.isEmpty()) {
-            addAssignment(emptyMap())
-            return resolved.values.toList()
-        }
-
-        val base = HashMap<Cluster, Int>()
-        for (g in clusters) if (g.label != -1) base[g] = g.label
-
-        val ambiguous = ArrayList<Cluster>()
-        for (g in unlabelled) {
-            val dl = hueDistance(g.mean, lRef)
-            val db = hueDistance(g.mean, bRef)
-            if (kotlin.math.abs(dl - db) < 8.0) {
-                ambiguous += g
-            } else {
-                base[g] = if (dl < db) L else B
-            }
-        }
-
-        when (ambiguous.size) {
-            0 -> addAssignment(base)
-            1 -> {
-                addAssignment(base + (ambiguous[0] to L))
-                addAssignment(base + (ambiguous[0] to B))
-            }
-            2 -> {
-                addAssignment(base + (ambiguous[0] to L) + (ambiguous[1] to B))
-                addAssignment(base + (ambiguous[0] to B) + (ambiguous[1] to L))
-            }
-            else -> {
-                val fallback = HashMap(base)
-                for (g in ambiguous) {
-                    fallback[g] = if (hueDistance(g.mean, lRef) < hueDistance(g.mean, bRef)) L else B
+            val lab = labs[i]
+            val cast = casts[photo]
+            val a = lab.a - cast[0]
+            val b = lab.b - cast[1]
+            DoubleArray(6) { colour ->
+                if (colour == 3) {
+                    1_000.0 // D never appears on the last layer
+                } else if (i == 4 && colour != U) {
+                    1_000.0 // the U centre is fixed
+                } else {
+                    val anchor = canon[faceCanon[colour]]
+                    hypot(a - anchor.a, b - anchor.b)
                 }
-                addAssignment(fallback)
             }
         }
-        if (resolved.isEmpty()) addAssignment(emptyMap())
-        return resolved.values.toList()
+    }
+
+    /**
+     * Maps each physical face to the canonical colour it shows.
+     *
+     * The three measured centres name U, F and R directly. Finding which
+     * canonical colour each centre is closest to, then taking the standard
+     * opposites, supports custom colour schemes that permute the usual
+     * white/yellow, red/orange and green/blue pairs without changing the cube
+     * geometry.
+     */
+    private fun faceCanonicalMap(capture: LastLayerCapture): IntArray {
+        val canon = canonicalLab
+        val map = IntArray(6) { it }
+        val measured = arrayOfNulls<Lab>(6)
+        measured[U] = capture.u[4]
+        measured[F] = capture.f[4]
+        measured[R] = capture.r[4]
+
+        val used = HashSet<Int>()
+        for (face in intArrayOf(U, F, R)) {
+            val lab = measured[face]!!
+            var best = -1
+            var bestD = Double.MAX_VALUE
+            for (c in 0..5) {
+                if (c in used) continue
+                val d = hueDistance(lab, canon[c])
+                if (d < bestD) {
+                    bestD = d
+                    best = c
+                }
+            }
+            if (best < 0) return IntArray(6) { it }
+            used += best
+            map[face] = best
+        }
+        map[3] = oppositeCanonical(map[U])
+        map[4] = oppositeCanonical(map[R])
+        map[5] = oppositeCanonical(map[F])
+        return map
+    }
+
+    /** Standard opposite pairs: white/yellow, red/orange, green/blue. */
+    private fun oppositeCanonical(colour: Int): Int = when (colour) {
+        U -> 3        // white <-> yellow
+        3 -> U
+        R -> L        // red <-> orange
+        L -> R
+        F -> B        // green <-> blue
+        B -> F
+        else -> colour
     }
 
     // ------------------------------------------------------------------
-    // Orientation
+    // State search
     // ------------------------------------------------------------------
 
-    /** Corner/edge orientations from the "is this sticker the U colour" map. */
-    private fun orientation(isU: BooleanArray): Pair<IntArray, IntArray>? {
-        val byFacelet = HashMap<Int, Boolean>(15)
-        for ((i, cell) in cells.withIndex()) byFacelet[cell.facelet] = isU[i]
-
-        fun u(facelet: Int): Boolean = byFacelet[facelet] ?: false
-
-        val co = IntArray(4) { -1 }
-        // URF = U8, R9, F20
-        co[0] = when {
-            u(8) -> 0
-            u(9) -> 1
-            u(20) -> 2
-            else -> return null
-        }
-        // UFL = U6, F18, L38 (L is not visible; a non-U F18 means L holds U)
-        co[1] = when {
-            u(6) -> 0
-            u(18) -> 1
-            else -> 2
-        }
-        // ULB = U0, L0, B2 (neither side visible; resolved by the twist sum)
-        co[2] = if (u(0)) 0 else -1
-        // UBR = U2, B0, R11
-        co[3] = when {
-            u(2) -> 0
-            u(11) -> 2
-            else -> 1
-        }
-        if (co[2] < 0) {
-            val known = co[0] + co[1] + co[3]
-            co[2] = (3 - known % 3) % 3
-            if (co[2] == 0) return null
-        }
-        if (co.sum() % 3 != 0) return null
-
-        val eo = intArrayOf(
-            if (u(5)) 0 else 1,
-            if (u(7)) 0 else 1,
-            if (u(3)) 0 else 1,
-            if (u(1)) 0 else 1,
-        )
-        if (eo.sum() % 2 != 0) return null
-        return co to eo
-    }
-
-    // ------------------------------------------------------------------
-    // Permutations
-    // ------------------------------------------------------------------
+    private data class Search(val best: CubieCube?, val states: List<CubieCube>)
 
     private val perms4: List<IntArray> by lazy { permutations(4) }
 
-    private fun permutationCandidates(
-        co: IntArray,
-        eo: IntArray,
-        visibleColors: IntArray,
-    ): List<CubieCube> {
-        val out = ArrayList<CubieCube>()
-        for (cp4 in perms4) {
-            for (ep4 in perms4) {
-                if (parity(cp4) != parity(ep4)) continue
-                val cp = intArrayOf(cp4[0], cp4[1], cp4[2], cp4[3], 4, 5, 6, 7)
-                val ep = intArrayOf(ep4[0], ep4[1], ep4[2], ep4[3], 4, 5, 6, 7, 8, 9, 10, 11)
-                val coFull = IntArray(8)
-                co.copyInto(coFull, 0, 0, 4)
-                val eoFull = IntArray(12)
-                eo.copyInto(eoFull, 0, 0, 4)
-                val cube = CubieCube(cp, coFull, ep, eoFull)
-                val facelets = runCatching { cube.toFacelets() }.getOrNull() ?: continue
-                if (matches(facelets, visibleColors)) out += cube
-            }
+    private val cornerOrientations: List<IntArray> by lazy {
+        val out = ArrayList<IntArray>(27)
+        for (a in 0..2) for (b in 0..2) for (c in 0..2) for (d in 0..2) {
+            if ((a + b + c + d) % 3 == 0) out += intArrayOf(a, b, c, d)
         }
-        return out
+        out
     }
 
-    private fun matches(facelets: IntArray, visibleColors: IntArray): Boolean {
-        for ((i, cell) in cells.withIndex()) {
-            val want = visibleColors[i]
-            if (want >= 0 && facelets[cell.facelet] != want) return false
+    private val edgeOrientations: List<IntArray> by lazy {
+        val out = ArrayList<IntArray>(8)
+        for (a in 0..1) for (b in 0..1) for (c in 0..1) for (d in 0..1) {
+            if ((a + b + c + d) % 2 == 0) out += intArrayOf(a, b, c, d)
         }
-        return true
+        out
     }
+
+    /**
+     * Enumerates every physically valid last-layer state (4! x 4! permutations
+     * with matching parity, 3^3 corner twists and 2^3 edge flips) and keeps the
+     * ones with the lowest colour cost against the measured stickers.
+     *
+     * The first pass only finds the cheapest total; the second pass materialises
+     * the states within [COST_MARGIN] of it. Two short passes are still cheap
+     * (about 62k states each) and avoid allocating a cube for every state.
+     */
+    private fun searchStates(costs: Array<DoubleArray>): Search {
+        val cp = IntArray(8) { it }
+        val ep = IntArray(12) { it }
+
+        var bestCost = Double.MAX_VALUE
+        for (cp4 in perms4) {
+            cp[0] = cp4[0]; cp[1] = cp4[1]; cp[2] = cp4[2]; cp[3] = cp4[3]
+            val cpParity = parity(cp4)
+            for (ep4 in perms4) {
+                if (cpParity != parity(ep4)) continue
+                ep[0] = ep4[0]; ep[1] = ep4[1]; ep[2] = ep4[2]; ep[3] = ep4[3]
+                for (co in cornerOrientations) {
+                    for (eo in edgeOrientations) {
+                        val cost = visibleCost(cp, co, ep, eo, costs)
+                        if (cost < bestCost) bestCost = cost
+                    }
+                }
+            }
+        }
+        if (bestCost == Double.MAX_VALUE) return Search(null, emptyList())
+
+        val coFull = IntArray(8)
+        val eoFull = IntArray(12)
+        val candidates = ArrayList<Pair<Double, CubieCube>>()
+        var bestCube: CubieCube? = null
+        var bestSeen = Double.MAX_VALUE
+        val limit = bestCost + COST_MARGIN
+
+        for (cp4 in perms4) {
+            cp[0] = cp4[0]; cp[1] = cp4[1]; cp[2] = cp4[2]; cp[3] = cp4[3]
+            val cpParity = parity(cp4)
+            for (ep4 in perms4) {
+                if (cpParity != parity(ep4)) continue
+                ep[0] = ep4[0]; ep[1] = ep4[1]; ep[2] = ep4[2]; ep[3] = ep4[3]
+                for (co in cornerOrientations) {
+                    for (eo in edgeOrientations) {
+                        val cost = visibleCost(cp, co, ep, eo, costs)
+                        if (cost > limit) continue
+                        co.copyInto(coFull)
+                        eo.copyInto(eoFull)
+                        val cube = CubieCube(
+                            cp.copyOf(), coFull.copyOf(), ep.copyOf(), eoFull.copyOf(),
+                        )
+                        if (cost < bestSeen) {
+                            bestSeen = cost
+                            bestCube = cube
+                        }
+                        if (candidates.size < MAX_CANDIDATES) candidates += cost to cube
+                    }
+                }
+            }
+        }
+        if (candidates.isEmpty()) return Search(bestCube, listOfNotNull(bestCube))
+        // Keep the cheapest states even when more than MAX_STATES candidates fit
+        // inside the margin: enumeration order must not decide the answer.
+        candidates.sortBy { it.first }
+        val best = candidates.take(MAX_STATES).map { it.second }.toMutableList()
+        bestCube?.let { cube ->
+            if (best.none { it === cube }) best.add(0, cube)
+        }
+        return Search(bestCube ?: best.first(), best)
+    }
+
+    private fun visibleCost(cube: CubieCube, costs: Array<DoubleArray>): Double =
+        visibleCost(cube.cp, cube.co, cube.ep, cube.eo, costs)
+
+    private fun visibleCost(
+        cp: IntArray,
+        co: IntArray,
+        ep: IntArray,
+        eo: IntArray,
+        costs: Array<DoubleArray>,
+    ): Double {
+        var cost = 0.0
+
+        // U face (facelets U1..U9 in the order used by the capture).
+        cost += colourCost(costs, 0, cornerColour(cp[2], co[2], 0))   // ULB
+        cost += colourCost(costs, 1, edgeColour(ep[3], eo[3], 0))     // UB
+        cost += colourCost(costs, 2, cornerColour(cp[3], co[3], 0))   // UBR
+        cost += colourCost(costs, 3, edgeColour(ep[2], eo[2], 0))     // UL
+        cost += colourCost(costs, 5, edgeColour(ep[0], eo[0], 0))     // UR
+        cost += colourCost(costs, 6, cornerColour(cp[1], co[1], 0))   // UFL
+        cost += colourCost(costs, 7, edgeColour(ep[1], eo[1], 0))     // UF
+        cost += colourCost(costs, 8, cornerColour(cp[0], co[0], 0))   // URF
+
+        // Top row of F: F1 (UFL), F2 (UF), F3 (URF).
+        cost += colourCost(costs, 9, cornerColour(cp[1], co[1], 1))
+        cost += colourCost(costs, 10, edgeColour(ep[1], eo[1], 1))
+        cost += colourCost(costs, 11, cornerColour(cp[0], co[0], 2))
+
+        // Top row of R: R1 (URF), R2 (UR), R3 (UBR).
+        cost += colourCost(costs, 12, cornerColour(cp[0], co[0], 1))
+        cost += colourCost(costs, 13, edgeColour(ep[0], eo[0], 1))
+        cost += colourCost(costs, 14, cornerColour(cp[3], co[3], 2))
+        return cost
+    }
+
+    /** Per-cell cost of the state's predicted colour, capped so one glare cannot dominate. */
+    private fun colourCost(costs: Array<DoubleArray>, cell: Int, colour: Int): Double =
+        minOf(costs[cell][colour], CONFIDENT_DISTANCE)
+
+    /** Per-cell distances between the best state and the measured stickers. */
+    private fun visibleCostDetails(cube: CubieCube, costs: Array<DoubleArray>): DoubleArray {
+        val cp = cube.cp
+        val co = cube.co
+        val ep = cube.ep
+        val eo = cube.eo
+        return doubleArrayOf(
+            costs[0][cornerColour(cp[2], co[2], 0)],
+            costs[1][edgeColour(ep[3], eo[3], 0)],
+            costs[2][cornerColour(cp[3], co[3], 0)],
+            costs[3][edgeColour(ep[2], eo[2], 0)],
+            costs[5][edgeColour(ep[0], eo[0], 0)],
+            costs[6][cornerColour(cp[1], co[1], 0)],
+            costs[7][edgeColour(ep[1], eo[1], 0)],
+            costs[8][cornerColour(cp[0], co[0], 0)],
+            costs[9][cornerColour(cp[1], co[1], 1)],
+            costs[10][edgeColour(ep[1], eo[1], 1)],
+            costs[11][cornerColour(cp[0], co[0], 2)],
+            costs[12][cornerColour(cp[0], co[0], 1)],
+            costs[13][edgeColour(ep[0], eo[0], 1)],
+            costs[14][cornerColour(cp[3], co[3], 2)],
+        )
+    }
+
+    /** Colour of the sticker at [slot] of a corner position with orientation [o]. */
+    private fun cornerColour(piece: Int, o: Int, slot: Int): Int =
+        CubieCube.CORNER_COLOR[piece][(slot - o + 3) % 3]
+
+    /** Colour of the sticker at [slot] of an edge position with orientation [o]. */
+    private fun edgeColour(piece: Int, o: Int, slot: Int): Int =
+        CubieCube.EDGE_COLOR[piece][(slot - o + 2) % 2]
+
+    private fun isOriented(cube: CubieCube): Boolean =
+        (0..3).all { cube.co[it] == 0 } && (0..3).all { cube.eo[it] == 0 }
 
     private fun permutations(n: Int): List<IntArray> {
         val out = ArrayList<IntArray>()
@@ -478,20 +583,20 @@ class LastLayerRecognizer(private val repo: AlgRepository) {
     private fun chooseFormula(
         formulas: List<String>,
         candidates: List<CubieCube>,
-        solvedOrientation: Boolean,
+        pllStage: Boolean,
     ): String? {
         for (f in formulas) {
-            if (candidates.all { verifies(it, f, solvedOrientation) }) return f
+            if (candidates.all { verifies(it, f, pllStage) }) return f
         }
         return formulas.firstOrNull()
     }
 
-    private fun verifies(cubie: CubieCube, formula: String, solvedOrientation: Boolean): Boolean {
+    private fun verifies(cubie: CubieCube, formula: String, pllStage: Boolean): Boolean {
         return runCatching {
             val start = FaceletCube.fromCubie(cubie)
             val after = Notation.applyWithRotationUndo(start, formula)
             val afterCubie = after.toCubie()
-            if (solvedOrientation) {
+            if (pllStage) {
                 afterCubie.isSolvedUpToRotation()
             } else {
                 Predicates.f2lSolved(afterCubie) && Predicates.ollSolved(afterCubie)
