@@ -95,9 +95,22 @@ class CoachTest {
         val m = Metrics.compute(cube, sol)
         assertTrue(m.solutionMoves in 1..22)
         assertTrue(m.difficulty in 0..100)
+        assertEquals(m.difficulty, m.distancePoints + m.piecesPoints + m.orientationPoints)
+        assertTrue(m.orientationPercent in 0..100)
         assertTrue(m.probabilityAtMost in 0.0..1.0)
         assertTrue(m.piecesSolved in 0..20)
         assertTrue(m.speedEstimates.isNotEmpty())
         println("metrics: moves=${m.solutionMoves} diff=${m.difficulty} stage=${m.cfopStage} p<=d=${m.probabilityAtMost}")
+    }
+
+    @Test
+    fun solvedCubeHasZeroComplexity() {
+        val m = Metrics.compute(FaceletCube.solved(), null)
+        assertEquals(0, m.difficulty)
+        assertEquals(0, m.distancePoints)
+        assertEquals(0, m.piecesPoints)
+        assertEquals(0, m.orientationPoints)
+        assertEquals(0, m.solutionMoves)
+        assertEquals("Resolvido", m.cfopStage)
     }
 }

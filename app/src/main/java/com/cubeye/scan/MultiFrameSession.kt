@@ -13,9 +13,9 @@ import com.cubeye.cube.Face
  * captures plus physical validation of the side order.
  */
 class MultiFrameSession(
-    private val centreThreshold: Double = 16.0,
-    private val patternThreshold: Double = 26.0,
-    private val maxObservations: Int = 6,
+    private val centreThreshold: Double = 20.0,
+    private val patternThreshold: Double = 34.0,
+    private val maxObservations: Int = 8,
     private val maxFaces: Int = 6,
 ) {
     data class Face(
@@ -74,7 +74,7 @@ class MultiFrameSession(
 /** Stability gate: only accept a face after a few similar frames. */
 class FaceStabilizer(
     private val needed: Int = 3,
-    private val threshold: Double = 9.0,
+    private val threshold: Double = 12.0,
 ) {
     private var previous: Array<Lab>? = null
     private var stable = 0

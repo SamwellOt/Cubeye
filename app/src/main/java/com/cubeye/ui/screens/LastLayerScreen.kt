@@ -104,7 +104,7 @@ fun LastLayerScreen(vm: CubeEyeViewModel) {
                 context.contentResolver.openInputStream(uri)?.use { input ->
                     val bmp = BitmapFactory.decodeStream(input)
                     if (bmp != null) {
-                        vm.addLastLayerFace(FaceSampler.sample(bmp))
+                        vm.addLastLayerFace(FaceSampler.sampleAdaptive(bmp) ?: FaceSampler.sample(bmp))
                         bmp.recycle()
                     }
                 }
@@ -149,7 +149,7 @@ fun LastLayerScreen(vm: CubeEyeViewModel) {
                 CameraScanner(
                     controller = controller,
                     onCaptured = { bmp ->
-                        vm.addLastLayerFace(FaceSampler.sample(bmp))
+                        vm.addLastLayerFace(FaceSampler.sampleAdaptive(bmp) ?: FaceSampler.sample(bmp))
                         bmp.recycle()
                     },
                     modifier = Modifier.fillMaxSize(),

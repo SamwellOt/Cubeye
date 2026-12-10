@@ -15,7 +15,7 @@
 - [x] Métricas: dificuldade, raridade, TPS, comparação.
 - [x] Catálogo 729 casos 3×3 + playback 3D.
 - [x] UI Compose + 3D + net + screenshots.
-- [x] 47 testes JVM.
+- [x] 54 testes JVM.
 
 ## Fase 1 — Scanner rápido e 3 faces (próximo)
 

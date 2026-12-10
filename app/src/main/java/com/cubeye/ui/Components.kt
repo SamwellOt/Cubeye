@@ -22,7 +22,6 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -176,23 +175,6 @@ fun FormulaCard(formula: String, onCopy: (() -> Unit)? = null, accent: Color = C
                 }
             }
         }
-    }
-}
-
-@Composable
-fun StageProgress(progress: Float, label: String) {
-    Column(Modifier.fillMaxWidth()) {
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            Text(label, style = MaterialTheme.typography.labelMedium, color = CubeMuted)
-            Text("${(progress * 100).toInt()}%", style = MaterialTheme.typography.labelMedium, color = CubeGreen)
-        }
-        Spacer(Modifier.height(6.dp))
-        LinearProgressIndicator(
-            progress = { progress.coerceIn(0f, 1f) },
-            modifier = Modifier.fillMaxWidth().height(8.dp).clip(RoundedCornerShape(99.dp)),
-            color = CubeGreen,
-            trackColor = CubeSurfaceVariant,
-        )
     }
 }
 

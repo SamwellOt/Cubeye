@@ -29,14 +29,18 @@ movimentos”).
   com luz irregular e esquemas de cor diferentes.
 - **Modo última camada (3 faces)**: confirma o F2L e lê U + F + R para
   reconhecer **OLL** pela face U e **PLL por *2-sided recognition***, com
-  fórmula adaptada à orientação e previsão do PLL seguinte.
+  fórmula adaptada à orientação e previsão do PLL seguinte. Cada foto é alinhada
+  pela grade 3×3 e as cores são agrupadas por matiz, o que tolera exposição e
+  balanço de branco diferentes entre as três capturas.
 - **Vídeo 360°**: gira o cubo e o app acumula as faces laterais (fusão por
-  adesivo ao longo dos quadros), pede só os dois polos e funde tudo num estado.
+  adesivo ao longo dos quadros, com a grade 3×3 localizada em cada quadro), pede
+  só os dois polos e funde tudo num estado.
 - **Revisão em net editável** + validação física (paridade, torções, flips,
   contagem de cores).
 - **Solver two-phase** (min2phase, MIT) com solução ≤22 movimentos e verificação
   defensiva.
-- **Coach por método**: detecta a etapa atual e devolve a fórmula:
+- **Coach por método**: detecta a etapa atual e devolve a fórmula, com a lista
+  de etapas do método (concluídas, etapa atual e próximas):
   - CFOP: cruz (BFS ótimo), F2L (algoritmos + IDA*), **OLL 57**, **PLL 21**;
   - Roux: blocos, **CMLL 42**, **LSE 15**;
   - ZZ: **EOLine** (BFS), ZZF2L com EO, ZBLL/OCLL/PLL;
@@ -45,8 +49,8 @@ movimentos”).
 - **Catálogo offline** com **729 casos 3×3** (F2L, OLL, PLL, 2-Look, COLL, CMLL,
   LSE, ELL, **ZBLL 472**), playback 3D e progresso “aprendido”.
 - **Métricas**:
-  - dificuldade 0–100;
-  - raridade do estado pela distribuição real de distâncias (cube20);
+  - dificuldade 0–100 com as três parcelas detalhadas (distância, peças e
+    orientação); cubos aleatórios ficam entre 80 e 100 por natureza;
   - informação condicional em bits;
   - tabela de TPS (1,2 → 12) e tempo potencial;
   - comparação Kociemba × CFOP × Roux × ZZ × LBL.
@@ -60,10 +64,28 @@ movimentos”).
 
 APK assinado da versão mais recente (Android 8.0+, `minSdk 26`):
 
-[**⬇️ Baixar CubeEye 0.1.0 (APK)**](https://github.com/SamwellOt/Cubeye/releases/latest/download/CubeEye-0.1.0.apk)
+[**⬇️ Baixar CubeEye 0.2.0 (APK)**](https://github.com/SamwellOt/Cubeye/releases/latest/download/CubeEye-0.2.0.apk)
 
 Página de releases com notas e checksums:
 <https://github.com/SamwellOt/Cubeye/releases>
+
+### 🆕 Novidades da 0.2.0
+
+- **Última camada muito mais confiável**: as três fotos (U, F, R) agora são
+  agrupadas por **matiz** em vez de distância Lab completa, então exposição e
+  balanço de branco diferentes entre as capturas não quebram mais o
+  reconhecimento. Ambiguidades geram alternativas automaticamente e os 78 casos
+  OLL/PLL do catálogo passam sob variação de cor.
+- **Grade 3×3 adaptativa**: o scanner localiza a grade de cada face (inclusive
+  no vídeo 360° e na última camada), rejeita quadros com adesivos misturados e
+  usa o recorte fixo só como fallback.
+- **Análise mais explicativa**: a dificuldade 0–100 aparece com as três parcelas
+  (distância, peças e orientação), e cada método mostra a **lista de próximas
+  etapas** em vez de uma barra de progresso.
+- **Correções**: “Escanear outro cubo” sempre recomeça na face 1/6; resultados
+  obsoletos não vazam mais entre capturas; PLL com *skip + AUF* deixou de ser
+  reportado como fora do catálogo; navegação de volta nos casos e ícones
+  atualizados.
 
 ---
 
@@ -86,12 +108,12 @@ Release (APK sem assinatura, depois alinhado e assinado com a keystore de releas
 
 ```bash
 ./gradlew :app:assembleRelease -x lintVitalAnalyzeRelease -x lintVitalRelease
-zipalign -p 4 app/build/outputs/apk/release/app-release-unsigned.apk CubeEye-0.1.0-aligned.apk
+zipalign -p 4 app/build/outputs/apk/release/app-release-unsigned.apk CubeEye-0.2.0-aligned.apk
 apksigner sign --ks cubeye-release.jks --ks-key-alias cubeye \
-  --out CubeEye-0.1.0.apk CubeEye-0.1.0-aligned.apk
+  --out CubeEye-0.2.0.apk CubeEye-0.2.0-aligned.apk
 ```
 
-Testes (47 testes JVM):
+Testes (54 testes JVM):
 
 ```bash
 ./gradlew testDebugUnitTest
@@ -144,7 +166,7 @@ captura → 54 pontos Lab → k-means + Hungarian → FaceletCube
 - O modo de 3 faces enumera as 288 permutações compatíveis da última camada e
   valida a fórmula em todas elas; o modo vídeo funde observações por adesivo.
 - 3D e net desenhados em Compose Canvas.
-- 47 testes cobrindo geometria, solver, etapas, F2L, reconhecimento, coach,
+- 54 testes cobrindo geometria, solver, etapas, F2L, reconhecimento, coach,
   scanner, vídeo e métricas.
 
 Detalhes em [`docs/ARQUITETURA.md`](docs/ARQUITETURA.md).
@@ -189,7 +211,8 @@ Detalhes em [`docs/ARQUITETURA.md`](docs/ARQUITETURA.md).
 - Não resolve a partir de 3–4 faces (impossível em geral; ver acima).
 - O modo de última camada assume **F2L resolvido** e usa o esquema padrão de
   opostos (branco/amarelo, vermelho/laranja, verde/azul) para nomear as cores
-  que não aparecem nos centros capturados.
+  que não aparecem nos centros capturados. A ordem/orientação também importa:
+  U com a frente para baixo na imagem, e F/R com a última camada para cima.
 - O vídeo 360° assume que a face de cima fica para cima e que o giro é em torno
   do eixo vertical. O interruptor “girar para a esquerda” indica o sentido
   preferido; o app também tenta as 24 ordens laterais automaticamente e escolhe

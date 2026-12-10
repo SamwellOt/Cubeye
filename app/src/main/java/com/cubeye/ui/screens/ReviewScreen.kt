@@ -110,7 +110,7 @@ fun ReviewScreen(vm: CubeEyeViewModel) {
             Spacer(Modifier.height(10.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
                 OutlinedButton(
-                    onClick = { vm.resetScan(); vm.openScan() },
+                    onClick = { vm.openScan() },
                     modifier = Modifier.weight(1f).height(50.dp),
                 ) { Text("Escanear de novo") }
                 OutlinedButton(

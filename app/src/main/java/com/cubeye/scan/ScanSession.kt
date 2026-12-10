@@ -114,38 +114,261 @@ class ScanSession {
     }
 }
 
+/**
+ * Reconstructs the 3x3 sticker grid of one face from the luminance profile of
+ * the central window of a camera frame.
+ *
+ * The black plastic between the stickers appears as two deep valleys in the
+ * column average (and in the row average) of the frame. Those two lines are
+ * exactly one cell apart, so the nine cell centres can be extrapolated from
+ * them. That adapts to the cube's distance and position, which the fixed crop
+ * used by the manual scan cannot do.
+ */
+object FaceGrid {
+    /** Positions of the two internal grid lines, in profile-index units. */
+    data class Lines(val first: Double, val second: Double) {
+        val cell: Double get() = second - first
+
+        /** Centres of the three sticker columns/rows, in profile-index units. */
+        fun centres(): DoubleArray = doubleArrayOf(
+            first - cell / 2.0,
+            first + cell / 2.0,
+            second + cell / 2.0,
+        )
+    }
+
+    /**
+     * Finds the two internal grooves of a face whose four dark grid lines
+     * (both internal grooves plus the two face borders) are visible and
+     * regularly spaced. Returns null when the frame has no clear 3x3 grid
+     * (mid-turn, background, too far, too close, or a partial face).
+     */
+    fun internalLines(profile: DoubleArray): Lines? {
+        val n = profile.size
+        if (n < 18) return null
+        // A groove is a few pixels wide; the ±1 average keeps it while killing
+        // noise. Flat-bottomed valleys are collapsed to their centre so the
+        // extrapolated outer lines stay on the face border.
+        val smooth = DoubleArray(n) { i ->
+            var sum = 0.0
+            var count = 0
+            for (k in maxOf(0, i - 1)..minOf(n - 1, i + 1)) {
+                sum += profile[k]
+                count++
+            }
+            sum / count
+        }
+        val mean = smooth.average()
+        var variance = 0.0
+        for (v in smooth) variance += (v - mean) * (v - mean)
+        val sd = kotlin.math.sqrt(variance / n)
+        val valleyLimit = mean - 0.45 * sd
+
+        val minima = ArrayList<Int>()
+        var i = 1
+        while (i < n - 1) {
+            val v = smooth[i]
+            if (v <= smooth[i - 1] && v <= smooth[i + 1] && v <= valleyLimit) {
+                var j = i
+                while (j + 1 < n - 1 && kotlin.math.abs(smooth[j + 1] - v) < 1e-9) j++
+                minima.add((i + j) / 2)
+                i = j + 1
+            } else {
+                i++
+            }
+        }
+        if (minima.size < 4) return null
+
+        var best: Lines? = null
+        var bestScore = 0.0
+        for (ai in 0 until minima.size - 1) {
+            for (bi in ai + 1 until minima.size) {
+                val a = minima[ai]
+                val b = minima[bi]
+                val cell = (b - a).toDouble()
+                val frac = cell / n
+                // One cell is roughly a sixth to a third of the window.
+                if (frac < 0.10 || frac > 0.40) continue
+                // The two internal grooves imply the face borders one cell
+                // outwards; both must also be visible as dark lines, otherwise
+                // the pair may be a groove plus a cube-edge shadow.
+                val outerLeft = a - cell
+                val outerRight = b + cell
+                if (outerLeft < 0.0 || outerRight > n - 1.0) continue
+                val tolerance = cell * 0.15
+                if (!hasLine(minima, outerLeft, tolerance)) continue
+                if (!hasLine(minima, outerRight, tolerance)) continue
+                // The guide keeps the face roughly centred.
+                if (kotlin.math.abs((a + b) / 2.0 - (n - 1) / 2.0) > 0.20 * n) continue
+                val pa = prominence(smooth, a)
+                val pb = prominence(smooth, b)
+                if (pa < 2.5 || pb < 2.5) continue
+                val score = pa + pb
+                if (score > bestScore) {
+                    bestScore = score
+                    best = Lines(a.toDouble(), b.toDouble())
+                }
+            }
+        }
+        return best
+    }
+
+    private fun hasLine(minima: List<Int>, position: Double, tolerance: Double): Boolean =
+        minima.any { kotlin.math.abs(it - position) <= tolerance }
+
+    /** How much darker a valley is than its surroundings. */
+    private fun prominence(values: DoubleArray, index: Int): Double {
+        val radius = maxOf(3, values.size / 60)
+        var sum = 0.0
+        var count = 0
+        for (k in maxOf(0, index - radius)..minOf(values.size - 1, index + radius)) {
+            if (kotlin.math.abs(k - index) <= 1) continue
+            sum += values[k]
+            count++
+        }
+        return if (count == 0) 0.0 else sum / count - values[index]
+    }
+}
+
 /** Samples a 3x3 grid from the centre of a bitmap. */
 object FaceSampler {
+    /** Fixed-crop sampler used by the manual scan and by gallery photos. */
     fun sample(bitmap: Bitmap): Array<Lab> {
         val w = bitmap.width
         val h = bitmap.height
         val side = (minOf(w, h) * 0.62).toInt().coerceAtLeast(30)
-        val left = (w - side) / 2
-        val top = (h - side) / 2
+        val left = (w - side) / 2.0
+        val top = (h - side) / 2.0
         val cell = side / 3.0
+        val xs = DoubleArray(3) { left + (it + 0.5) * cell }
+        val ys = DoubleArray(3) { top + (it + 0.5) * cell }
+        return sampleCells(bitmap, xs, ys, cell * 0.20, cell * 0.20, strict = false)
+            ?: Array(9) { Lab(0.0, 0.0, 0.0) }
+    }
+
+    /**
+     * Finds the face grid before sampling, which is what the video 360° mode
+     * needs: the cube moves, tilts and changes distance between frames. Frames
+     * without a clean one-face grid (mid-turn, corner, background) return null
+     * so the accumulation never merges two faces.
+     */
+    fun sampleAdaptive(bitmap: Bitmap): Array<Lab>? {
+        val w = bitmap.width
+        val h = bitmap.height
+        if (w < 24 || h < 24) return null
+        val window = (minOf(w, h) * 0.90).toInt().coerceAtLeast(24)
+        val left = (w - window) / 2
+        val top = (h - window) / 2
+        val ySteps = 48
+        val step = window.toDouble() / ySteps
+
+        // Luminance of every column/row of the window. Grooves are dark bands
+        // that span the whole face, so they survive the averaging.
+        val column = DoubleArray(window)
+        val row = DoubleArray(window)
+        for (i in 0 until window) {
+            var sx = 0.0
+            var sy = 0.0
+            for (j in 0 until ySteps) {
+                val offset = (j + 0.5) * step
+                sx += luminance(bitmap, left + i.toDouble(), top + offset)
+                sy += luminance(bitmap, left + offset, top + i.toDouble())
+            }
+            column[i] = sx / ySteps
+            row[i] = sy / ySteps
+        }
+
+        val xLines = FaceGrid.internalLines(column)
+        val yLines = FaceGrid.internalLines(row)
+        if (xLines != null && yLines != null) {
+            val xc = xLines.centres()
+            val yc = yLines.centres()
+            val xs = DoubleArray(3) { left + xc[it] }
+            val ys = DoubleArray(3) { top + yc[it] }
+            sampleCells(
+                bitmap,
+                xs,
+                ys,
+                xLines.cell * 0.24,
+                yLines.cell * 0.24,
+                strict = true,
+            )?.let { return it }
+        }
+
+        // No grid found: keep the classic centred crop, but only accept frames
+        // whose nine patches each look like one clean sticker.
+        val side = (minOf(w, h) * 0.62).toInt().coerceAtLeast(30)
+        val fLeft = (w - side) / 2.0
+        val fTop = (h - side) / 2.0
+        val cell = side / 3.0
+        val xs = DoubleArray(3) { fLeft + (it + 0.5) * cell }
+        val ys = DoubleArray(3) { fTop + (it + 0.5) * cell }
+        return sampleCells(bitmap, xs, ys, cell * 0.24, cell * 0.24, strict = true)
+    }
+
+    /**
+     * Averages a patch at every cell centre. With [strict] the patch must be
+     * dominated by one sticker colour; that rejects cells straddling the edge
+     * between two faces.
+     */
+    private fun sampleCells(
+        bitmap: Bitmap,
+        xs: DoubleArray,
+        ys: DoubleArray,
+        radiusX: Double,
+        radiusY: Double,
+        strict: Boolean,
+    ): Array<Lab>? {
+        val w = bitmap.width
+        val h = bitmap.height
+        val rx = radiusX.toInt().coerceIn(2, maxOf(2, w / 4))
+        val ry = radiusY.toInt().coerceIn(2, maxOf(2, h / 4))
+        val stepX = (rx / 5).coerceAtLeast(1)
+        val stepY = (ry / 5).coerceAtLeast(1)
         val out = Array(9) { Lab(0.0, 0.0, 0.0) }
         for (r in 0..2) {
             for (c in 0..2) {
-                val cx = left + (c + 0.5) * cell
-                val cy = top + (r + 0.5) * cell
-                val radius = (cell * 0.20).toInt().coerceAtLeast(2)
-                val points = ArrayList<Lab>(radius * radius * 4)
-                for (dy in -radius..radius) {
-                    for (dx in -radius..radius) {
+                val cx = xs[c]
+                val cy = ys[r]
+                val points = ArrayList<Lab>(64)
+                var dy = -ry
+                while (dy <= ry) {
+                    var dx = -rx
+                    while (dx <= rx) {
                         val x = (cx + dx).toInt().coerceIn(0, w - 1)
                         val y = (cy + dy).toInt().coerceIn(0, h - 1)
                         val p = bitmap.getPixel(x, y)
                         val rr = (p shr 16) and 0xFF
                         val gg = (p shr 8) and 0xFF
                         val bb = p and 0xFF
-                        // Ignore near-black shadows and blown-out highlights.
-                        if (rr + gg + bb < 45 || rr + gg + bb > 735) continue
-                        points.add(ColorMath.rgbToLab(rr, gg, bb))
+                        // Ignore near-black shadows/grooves and blown highlights.
+                        if (rr + gg + bb in 45..735) points.add(ColorMath.rgbToLab(rr, gg, bb))
+                        dx += stepX
                     }
+                    dy += stepY
                 }
-                out[r * 3 + c] = ColorMath.robustAverage(points)
+                if (points.size < 8) return null
+                val colour = ColorMath.robustAverage(points)
+                if (strict) {
+                    // 16 is below half the red/orange distance, so a patch that
+                    // straddles the boundary between two similar stickers is
+                    // rejected instead of producing a colour between them.
+                    val inliers = points.count { it.distance(colour) <= 16.0 }
+                    if (inliers.toDouble() / points.size < 0.55) return null
+                }
+                out[r * 3 + c] = colour
             }
         }
         return out
+    }
+
+    private fun luminance(bitmap: Bitmap, x: Double, y: Double): Double {
+        val px = x.toInt().coerceIn(0, bitmap.width - 1)
+        val py = y.toInt().coerceIn(0, bitmap.height - 1)
+        val p = bitmap.getPixel(px, py)
+        val r = (p shr 16) and 0xFF
+        val g = (p shr 8) and 0xFF
+        val b = p and 0xFF
+        return 0.299 * r + 0.587 * g + 0.114 * b
     }
 }

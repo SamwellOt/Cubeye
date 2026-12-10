@@ -68,6 +68,9 @@ class LastLayerRecognizer(private val repo: AlgRepository) {
         const val F = 2
         const val L = 4
         const val B = 5
+
+        /** Hue (a,b) radius that still means the same sticker colour. */
+        const val HUE_MERGE = 18.0
     }
 
     /** A visible sticker: model facelet index. */
@@ -80,8 +83,7 @@ class LastLayerRecognizer(private val repo: AlgRepository) {
     }
 
     fun recognize(capture: LastLayerCapture): LastLayerResult {
-        val labs = visibleLabs(capture)
-        val assignments = classify(labs, capture.u[4], capture.f[4], capture.r[4])
+        val assignments = classify(capture)
         if (assignments.isEmpty()) {
             return LastLayerResult(
                 LastLayerStage.UNKNOWN,
@@ -95,7 +97,8 @@ class LastLayerRecognizer(private val repo: AlgRepository) {
                 LastLayerStage.UNKNOWN,
                 errors = listOf(
                     "As orientações não fecham. Confirme que o F2L está resolvido e que " +
-                        "as faces de cima, frente e direita foram capturadas na ordem certa.",
+                        "U foi capturada com a frente para baixo, e F/R com a última camada " +
+                        "para cima.",
                 ),
             )
         val (co, eo) = orientation
@@ -113,7 +116,8 @@ class LastLayerRecognizer(private val repo: AlgRepository) {
                 LastLayerStage.UNKNOWN,
                 errors = listOf(
                     "Nenhum estado da última camada bate com as cores lidas. " +
-                        "Recapture as faces U, F e R com o cubo bem iluminado.",
+                        "Confira a orientação: U com a frente para baixo na imagem, e F/R " +
+                        "com a última camada para cima. O F2L precisa estar resolvido.",
                 ),
             )
         }
@@ -198,11 +202,11 @@ class LastLayerRecognizer(private val repo: AlgRepository) {
     // Colour reading
     // ------------------------------------------------------------------
 
-    /** The 15 labs in the same order as [cells]. */
-    private fun visibleLabs(capture: LastLayerCapture): List<Lab> = buildList(15) {
-        for (i in 0..8) add(capture.u[i])
-        for (i in 0..2) add(capture.f[i])
-        for (i in 0..2) add(capture.r[i])
+    /** Chromaticity distance; exposure changes lightness but not hue much. */
+    private fun hueDistance(a: Lab, b: Lab): Double {
+        val da = a.a - b.a
+        val db = a.b - b.b
+        return kotlin.math.sqrt(da * da + db * db)
     }
 
     /** Canonical sRGB anchors, grouped by the standard opposite pairs. */
@@ -234,25 +238,30 @@ class LastLayerRecognizer(private val repo: AlgRepository) {
         }
     }
 
+    /** The 15 labs in the same order as [cells]. */
+    private fun visibleLabs(capture: LastLayerCapture): List<Lab> = buildList(15) {
+        for (i in 0..8) add(capture.u[i])
+        for (i in 0..2) add(capture.f[i])
+        for (i in 0..2) add(capture.r[i])
+    }
+
     /**
-     * Splits the 15 visible stickers into face colours. U/F/R are fixed by their
-     * centres. The other three colours are named through the standard opposite
-     * pairs (white/yellow, red/orange, green/blue), which is what virtually every
-     * physical cube uses; the face *arrangement* is still free.
+     * Splits the 15 visible stickers into face colours.
      *
-     * Returns more than one assignment when the two remaining colours are too
-     * close to the orange/blue anchors to be told apart.
+     * The three faces come from three separate photos, so exposure and white
+     * balance differ between them. Grouping by **hue** instead of the full Lab
+     * distance makes the same colour cluster across photos (lightness is
+     * ignored) while red/orange and green/blue, which are far apart in hue,
+     * stay separate. The measured U/F/R centres seed three clusters; every
+     * other cluster is named through the standard opposite pairs.
+     *
+     * Returns more than one assignment when a cluster sits between the two
+     * remaining colours (for example under very warm light).
      */
-    private fun classify(labs: List<Lab>, uCentre: Lab, fCentre: Lab, rCentre: Lab): List<IntArray> {
-        val lRef = oppositeReference(rCentre)
-        val bRef = oppositeReference(fCentre)
-        val seeds = listOf(U to uCentre, F to fCentre, R to rCentre)
-        val gaps = ArrayList<Double>(3)
-        for (i in 0 until seeds.size) for (j in i + 1 until seeds.size) {
-            gaps += seeds[i].second.distance(seeds[j].second)
-        }
-        val minGap = gaps.minOrNull() ?: 40.0
-        val mergeRadius = (minGap * 0.40).coerceIn(10.0, 32.0)
+    private fun classify(capture: LastLayerCapture): List<IntArray> {
+        val labs = visibleLabs(capture)
+        val lRef = oppositeReference(capture.r[4])
+        val bRef = oppositeReference(capture.f[4])
 
         data class Cluster(
             var mean: Lab,
@@ -260,29 +269,24 @@ class LastLayerRecognizer(private val repo: AlgRepository) {
             val members: MutableList<Int>,
         )
 
-        val clusters = ArrayList<Cluster>()
-        for ((label, centre) in seeds) {
-            val member = if (label == U) mutableListOf(4) else mutableListOf<Int>()
-            clusters += Cluster(centre, label, member)
-        }
+        val clusters = ArrayList<Cluster>(5)
+        clusters += Cluster(capture.u[4], U, mutableListOf(4))
+        clusters += Cluster(capture.f[4], F, mutableListOf())
+        clusters += Cluster(capture.r[4], R, mutableListOf())
 
         for (i in labs.indices) {
-            if (i == 4) continue // already seeded as U
-            val lab = labs[i]
+            if (i == 4) continue
             var best: Cluster? = null
             var bestD = Double.MAX_VALUE
             for (c in clusters) {
-                val d = c.mean.distance(lab)
-                if (d < bestD) {
-                    bestD = d
-                    best = c
-                }
+                val d = hueDistance(labs[i], c.mean)
+                if (d < bestD) { bestD = d; best = c }
             }
-            if (best != null && bestD <= mergeRadius) {
+            if (best != null && bestD <= HUE_MERGE) {
                 best.members += i
                 best.mean = ColorMath.robustAverage(best.members.map { labs[it] })
             } else {
-                clusters += Cluster(lab, -1, mutableListOf(i))
+                clusters += Cluster(labs[i], -1, mutableListOf(i))
             }
         }
 
@@ -308,8 +312,8 @@ class LastLayerRecognizer(private val repo: AlgRepository) {
 
         val ambiguous = ArrayList<Cluster>()
         for (g in unlabelled) {
-            val dl = g.mean.distance(lRef)
-            val db = g.mean.distance(bRef)
+            val dl = hueDistance(g.mean, lRef)
+            val db = hueDistance(g.mean, bRef)
             if (kotlin.math.abs(dl - db) < 8.0) {
                 ambiguous += g
             } else {
@@ -317,16 +321,23 @@ class LastLayerRecognizer(private val repo: AlgRepository) {
             }
         }
 
-        if (ambiguous.isEmpty()) {
-            addAssignment(base)
-        } else if (ambiguous.size == 1) {
-            addAssignment(base + (ambiguous[0] to L))
-            addAssignment(base + (ambiguous[0] to B))
-        } else if (ambiguous.size == 2) {
-            addAssignment(base + (ambiguous[0] to L) + (ambiguous[1] to B))
-            addAssignment(base + (ambiguous[0] to B) + (ambiguous[1] to L))
-        } else {
-            addAssignment(emptyMap())
+        when (ambiguous.size) {
+            0 -> addAssignment(base)
+            1 -> {
+                addAssignment(base + (ambiguous[0] to L))
+                addAssignment(base + (ambiguous[0] to B))
+            }
+            2 -> {
+                addAssignment(base + (ambiguous[0] to L) + (ambiguous[1] to B))
+                addAssignment(base + (ambiguous[0] to B) + (ambiguous[1] to L))
+            }
+            else -> {
+                val fallback = HashMap(base)
+                for (g in ambiguous) {
+                    fallback[g] = if (hueDistance(g.mean, lRef) < hueDistance(g.mean, bRef)) L else B
+                }
+                addAssignment(fallback)
+            }
         }
         if (resolved.isEmpty()) addAssignment(emptyMap())
         return resolved.values.toList()

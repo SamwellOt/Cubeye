@@ -57,7 +57,7 @@ app/src/main/java/com/cubeye/
 │   └── Metrics.kt          # complexidade, raridade, TPS, comparação
 ├── scan/
 │   ├── ColorMath.kt        # sRGB↔Lab, distância, Hungarian
-│   └── ScanSession.kt      # captura, clustering, montagem, FaceSampler
+│   └── ScanSession.kt      # captura, clustering, montagem, FaceSampler, FaceGrid
 └── ui/
     ├── Theme.kt, Components.kt, CubeEyeViewModel.kt, CubeEyeApp.kt
     ├── camera/CameraScanner.kt
@@ -121,9 +121,15 @@ scanner usa isso para pedir correção.
 - fallback gracioso quando não há câmera (emulador): card + galeria/manual;
 - permissão via `ActivityResultContracts.RequestPermission`.
 
-`FaceSampler` recorta o quadrado central (62% do menor lado), amostra uma
-pequena mancha no centro de cada uma das 9 células e calcula uma média robusta
-em CIELAB (descarta sombras e estouros).
+`FaceSampler` amostra as 9 células e calcula uma média robusta em CIELAB
+(descarta sombras e estouros). No scan manual/foto usa o recorte central fixo
+(62% do menor lado). No vídeo 360° usa `sampleAdaptive`: as duas linhas internas
+da grade e as duas bordas da face (as ranhuras escuras entre adesivos e a borda
+do cubo) são detectadas no perfil de luminância do quadro central (90% do menor
+lado) e os 9 centros são extrapolados a partir delas, o que adapta a amostragem
+à distância, ao deslocamento e à inclinação do cubo. Um quadro só é aceito se a
+grade completa for encontrada e cada mancha for dominada por uma cor de adesivo,
+o que descarta quadros no meio do giro.
 
 ### 4.2 Classificação
 
@@ -150,8 +156,12 @@ a cor. A validação aparece em tempo real.
 baixo; F/R com U para cima). Como o F2L está resolvido, todo slot da última
 camada tem uma peça com adesivo U:
 
-1. os 15 adesivos visíveis são agrupados em cores; U/F/R vêm dos centros e as
-   duas cores laterais restantes são nomeadas pelos pares opostos padrão;
+1. os 15 adesivos visíveis são agrupados em cores **por matiz (a,b)**, não por
+   distância Lab completa: as três fotos têm exposição/balanço de branco
+   diferentes, e ignorar a luminosidade faz a mesma cor agrupar entre fotos.
+   U/F/R vêm dos centros; as duas cores laterais restantes são nomeadas pelos
+   pares opostos padrão (e a ambiguidade laranja/vermelho gera alternativas);
+   as fotos também passam pelo `sampleAdaptive` quando a grade 3×3 é detectada;
 2. a orientação de cantos/arestas é lida da face U mais os adesivos laterais;
    a torção do canto ULB fecha pela soma de torções;
 3. as **288 permutações** compatíveis (4! × 4! / paridade) são enumeradas e
@@ -166,7 +176,9 @@ A matemática de 3 faces para a última camada está em `docs/PESQUISA.md`.
 
 `MultiFrameSession` acumula faces por cor de centro e funde observações célula a
 célula (mediana robusta). `FaceStabilizer` só aceita uma face depois de alguns
-quadros consecutivos com pouca variação. O fluxo guia o usuário a girar o cubo
+quadros consecutivos com pouca variação, e o `sampleAdaptive` do `FaceSampler`
+descarta quadros sem uma grade 3×3 limpa (giro no meio, quina ou fundo). O fluxo
+guia o usuário a girar o cubo
 em torno do eixo vertical (4 laterais, começando em F) e depois pede U e D; o
 `MultiFrameAssembler` reordena para U,R,F,D,L,B e reutiliza o `ScanSession`.
 Além da ordem preferida, ele testa as 24 atribuições das quatro laterais a
@@ -256,10 +268,15 @@ Métodos só de catálogo/roadmap: Petrus, Mehta, APB, LEOR, Nautilus, 8533.
 - `piecesSolved`: 0..20;
 - `f2lPairs`: 0..4;
 - `cfopStage`: Cruz/F2L/OLL/PLL/Resolvido;
-- **dificuldade** 0..100:
-  `60·d/20 + 25·(20−peças)/20 + 15·orientação`;
+- **dificuldade** 0..100, exibida com o detalhamento das três parcelas:
+  `60·d/20` (distância) + `25·(20−peças)/20` (peças pendentes) +
+  `15·orientação` (orientação pendente). Como quase todo embaralhamento
+  aleatório tem `d` entre 17 e 20, um cubo aleatório fica tipicamente entre
+  80 e 100; o que diferencia um caso é a etapa do método, não a nota;
 - **raridade**: distribuição de distâncias do cube20 (0..20) → `P(≤d)`,
-  `P(=d)`, estados naquela distância, informação condicional em bits;
+  `P(=d)`, estados naquela distância, informação condicional em bits. As
+  contagens de 16 em diante são aproximadas, então as probabilidades são
+  normalizadas pela soma da própria tabela (nunca passam de 100%);
 - **velocidade**: tabela de TPS (1,2 … 12) × 57 movimentos CFOP;
 - **comparação**: Kociemba/CFOP/Roux/ZZ/LBL, movimentos, segundos, razão de
   eficiência;
@@ -275,8 +292,9 @@ prova de optimalidade.
 - **Home**: hero, 3D, atalhos, features, métodos, como funciona.
 - **Scan**: câmera/overlay/guia por face, miniaturas, galeria, manual.
 - **Review**: net editável, paleta, validação, resolver.
-- **Analysis**: cubo 3D com playback, solução, tabs de método, coach, métricas,
-  mapa do estado.
+- **Analysis**: cubo 3D com playback, solução, tabs de método, coach com a
+  lista de etapas do método (concluídas, “AGORA” e próximas), métricas e mapa
+  do estado.
 - **Learn**: biblioteca por método, busca, progresso.
 - **CaseList/CaseDetail**: casos, algoritmos, setup, playback, “aprendido”.
 - **Settings**: TPS, método padrão, privacidade, licenças, reset.
@@ -284,13 +302,13 @@ prova de optimalidade.
 Componentes próprios:
 - `Cube3DView`: projeção isométrica, 27 adesivos, yaw 0–3, highlight de face;
 - `CubeNet`: net 4×3, tap para editar;
-- `FormulaCard`, `MoveChip`, `MetricCard`, `StageProgress`, `Pill`.
+- `FormulaCard`, `MoveChip`, `MetricCard`, `Pill`.
 
 ---
 
 ## 8. Testes
 
-47 testes JVM (`app/src/test`):
+54 testes JVM (`app/src/test`):
 
 - geometria/moves: 4 voltas = identidade, sexy move ordem 6, inverso de scramble,
   roundtrip cubie, tabelas padrão do Kociemba, rotações normalizadas;
@@ -299,11 +317,12 @@ Componentes próprios:
 - F2L: 4 scrambles completos e ZZ F2L com EO;
 - reconhecimento: 672 casos, 0 falhas/0 colisões;
 - coach: fórmulas de CFOP/OLL/PLL aplicadas e verificadas;
-- scanner: Hungarian + reconstrução sintética de 5 scrambles + caso ambíguo;
-- última camada: 57 OLL e 21 PLL a partir de U+F+R, AUF, ruído e esquema de
-  cores alternativo;
+- scanner: Hungarian + reconstrução sintética de 5 scrambles + caso ambíguo +
+  detecção das linhas internas da grade 3×3 no perfil de luminância;
+- última camada: 57 OLL e 21 PLL a partir de U+F+R, AUF, ruído, esquema de
+  cores alternativo e exposição/balanço de branco diferentes por foto;
 - vídeo: fusão de observações, estabilidade e montagem nos dois sentidos;
-- métricas: faixas válidas.
+- métricas: faixas válidas, parcelas somam a nota e cubo resolvido = 0.
 
 Comando: `./gradlew testDebugUnitTest`.
 

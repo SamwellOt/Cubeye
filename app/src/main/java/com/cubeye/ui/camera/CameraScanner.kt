@@ -59,11 +59,14 @@ fun CameraScanner(
     /** Continuous sampling for video mode. Called on the main thread, throttled. */
     onFrame: ((Array<Lab>) -> Unit)? = null,
     frameIntervalMs: Long = 220L,
+    /** Samples a frame for [onFrame]; return null to discard the frame. */
+    frameSampler: (Bitmap) -> Array<Lab>? = { FaceSampler.sample(it) },
 ) {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
     val currentOnCaptured by rememberUpdatedState(onCaptured)
     val currentOnFrame by rememberUpdatedState(onFrame)
+    val currentFrameSampler by rememberUpdatedState(frameSampler)
     val currentOnCameraState by rememberUpdatedState(onCameraState)
     var hasPermission by remember {
         mutableStateOf(
@@ -150,9 +153,11 @@ fun CameraScanner(
                         val bmp = image.toBitmap()
                         val rotated = rotateBitmap(bmp, image.imageInfo.rotationDegrees)
                         if (rotated !== bmp) bmp.recycle()
-                        val samples = FaceSampler.sample(rotated)
+                        val samples = currentFrameSampler(rotated)
                         rotated.recycle()
-                        ContextCompat.getMainExecutor(context).execute { frame(samples) }
+                        if (samples != null) {
+                            ContextCompat.getMainExecutor(context).execute { frame(samples) }
+                        }
                     }
                 }
             } catch (_: Throwable) {

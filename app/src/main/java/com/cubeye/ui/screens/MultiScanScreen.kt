@@ -72,7 +72,7 @@ fun MultiScanScreen(vm: CubeEyeViewModel) {
                 context.contentResolver.openInputStream(uri)?.use { input ->
                     val bmp = BitmapFactory.decodeStream(input)
                     if (bmp != null) {
-                        vm.forceMultiCapture(FaceSampler.sample(bmp))
+                        vm.forceMultiCapture(FaceSampler.sampleAdaptive(bmp))
                         bmp.recycle()
                     }
                 }
@@ -83,10 +83,11 @@ fun MultiScanScreen(vm: CubeEyeViewModel) {
     val frameListener = remember(vm) { { samples: Array<Lab> -> vm.offerMultiFrame(samples) } }
     val captureListener = remember(vm) {
         { bmp: android.graphics.Bitmap ->
-            vm.forceMultiCapture(FaceSampler.sample(bmp))
+            vm.forceMultiCapture(FaceSampler.sampleAdaptive(bmp))
             bmp.recycle()
         }
     }
+    val frameSampler = remember { { bmp: android.graphics.Bitmap -> FaceSampler.sampleAdaptive(bmp) } }
 
     val phase = vm.multiPhase
     val accent = when (phase) {
@@ -103,13 +104,15 @@ fun MultiScanScreen(vm: CubeEyeViewModel) {
     }
     val hint = when (phase) {
         MultiPhase.SIDES ->
-            "Mantenha a face de cima para cima e gire o cubo devagar para a " +
-                (if (vm.multiRotateLeft) "esquerda" else "direita") +
+            "Mantenha a face de cima para cima, o cubo dentro do quadrado e gire " +
+                "devagar para a " + (if (vm.multiRotateLeft) "esquerda" else "direita") +
                 ". Comece com a face da frente (F) para a câmera."
         MultiPhase.UP ->
-            "Vire o cubo para mostrar a face de cima (U), com a face da frente para baixo."
+            "Vire o cubo para mostrar a face de cima (U), com a face da frente para " +
+                "baixo, e preencha o quadrado."
         MultiPhase.DOWN ->
-            "Agora mostre a face de baixo (D), com a face da frente para cima."
+            "Agora mostre a face de baixo (D), com a face da frente para cima, e " +
+                "preencha o quadrado."
         MultiPhase.READY ->
             "As 6 faces foram acumuladas. Confira o sentido do giro e monte o cubo."
     }
@@ -129,7 +132,8 @@ fun MultiScanScreen(vm: CubeEyeViewModel) {
         ) {
             Text(
                 "O app acumula as faces enquanto você gira o cubo. Cada face é aceita só " +
-                    "quando fica estável alguns quadros; observações repetidas são fundidas.",
+                    "quando a grade 3×3 é reconhecida e fica estável alguns quadros; " +
+                    "observações repetidas são fundidas e quadros sem grade são descartados.",
                 color = CubeMuted,
                 style = MaterialTheme.typography.bodySmall,
             )
@@ -147,6 +151,7 @@ fun MultiScanScreen(vm: CubeEyeViewModel) {
                     modifier = Modifier.fillMaxSize(),
                     onCameraState = { cameraReady = it },
                     onFrame = if (phase == MultiPhase.READY) null else frameListener,
+                    frameSampler = frameSampler,
                 )
                 if (cameraReady) {
                     ScanGuideOverlay(accent)

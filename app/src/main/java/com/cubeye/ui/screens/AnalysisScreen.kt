@@ -17,10 +17,12 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.ContentCopy
+import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Refresh
@@ -75,7 +77,6 @@ import com.cubeye.ui.MoveChip
 import com.cubeye.ui.Pill
 import com.cubeye.ui.PrimaryButton
 import com.cubeye.ui.SectionTitle
-import com.cubeye.ui.StageProgress
 import com.cubeye.ui.TopBar
 import com.cubeye.ui.components.Cube3DView
 import com.cubeye.ui.components.CubeNet
@@ -175,7 +176,7 @@ fun AnalysisScreen(vm: CubeEyeViewModel) {
                 )
             }
 
-            SectionTitle("Método e próximo passo")
+            SectionTitle("Método e próximas etapas")
             MethodTabs(selected = vm.selectedMethod, onSelect = { vm.selectMethod(it) })
             Spacer(Modifier.height(10.dp))
             CoachCard(
@@ -187,6 +188,8 @@ fun AnalysisScreen(vm: CubeEyeViewModel) {
             vm.metrics?.let { m ->
                 SectionTitle("Complexidade e velocidade")
                 ComplexityCards(m)
+                Spacer(Modifier.height(10.dp))
+                ComplexityBreakdown(m)
                 Spacer(Modifier.height(10.dp))
                 RarityCard(m)
                 Spacer(Modifier.height(10.dp))
@@ -306,18 +309,23 @@ private fun CoachCard(
     onLearn: (String, String) -> Unit,
 ) {
     if (report == null) return
+    val method = report.method
+    val catalogOnly = method.recognition == com.cubeye.method.RecognitionLevel.CATALOG
     GlassCard(borderColor = CubeBlue.copy(alpha = 0.3f)) {
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Pill(
-                    if (report.solved) "CONCLUÍDO" else "ETAPA ${report.stageIndex + 1}/${report.method.stageCount}",
+                    when {
+                        report.solved -> "CONCLUÍDO"
+                        catalogOnly -> "ROTEIRO"
+                        else -> "PRÓXIMO: ${method.stages[report.stageIndex].name.uppercase()}"
+                    },
                     if (report.solved) CubeGreen else CubeBlue,
                 )
                 Spacer(Modifier.width(8.dp))
-                Text(report.method.displayName, color = CubeMuted, style = MaterialTheme.typography.labelMedium)
+                Text(method.displayName, color = CubeMuted, style = MaterialTheme.typography.labelMedium)
             }
             Text(report.title, style = MaterialTheme.typography.titleLarge, color = CubeText)
-            StageProgress(report.progress, report.stageName)
             Text(report.description, color = CubeMuted, style = MaterialTheme.typography.bodyMedium)
             report.caseName?.let {
                 Text("Caso: $it", color = CubeAmber, style = MaterialTheme.typography.labelLarge)
@@ -336,6 +344,7 @@ private fun CoachCard(
                     report.substeps.forEach { Pill(it, CubePink) }
                 }
             }
+            StageRoadmap(method, report.stageIndex, report.solved, catalogOnly)
             report.hint?.let {
                 Text(it, color = CubeMuted, style = MaterialTheme.typography.bodySmall)
             }
@@ -346,16 +355,100 @@ private fun CoachCard(
                     Text("Estudar este caso")
                 }
             }
-            if (report.method.recognition != com.cubeye.method.RecognitionLevel.FULL) {
+            if (catalogOnly) {
                 Text(
-                    "Reconhecimento automático: ${when (report.method.recognition) {
-                        com.cubeye.method.RecognitionLevel.FULL -> "completo"
-                        com.cubeye.method.RecognitionLevel.PARTIAL -> "parcial"
-                        else -> "catálogo"
-                    }}",
+                    "Este método está no catálogo como roteiro: o app ainda não reconhece a etapa " +
+                        "automaticamente. Use a lista acima como ordem de estudo.",
                     color = CubeMuted,
                     style = MaterialTheme.typography.labelSmall,
                 )
+            }
+        }
+    }
+}
+
+/**
+ * Shows every stage of the selected method instead of a percentage: completed
+ * stages get a check, the stage the user is on is marked "AGORA" and catalog
+ * methods mark their first stage as the starting point.
+ */
+@Composable
+private fun StageRoadmap(
+    method: Method,
+    stageIndex: Int,
+    solved: Boolean,
+    catalogOnly: Boolean,
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(
+            "Etapas do ${method.displayName}",
+            style = MaterialTheme.typography.titleSmall,
+            color = CubeText,
+        )
+        method.stages.forEachIndexed { i, stage ->
+            val done = solved || (!catalogOnly && i < stageIndex)
+            val current = !solved && !catalogOnly && i == stageIndex
+            val start = !solved && catalogOnly && i == 0
+            Row(
+                Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Surface(
+                    shape = CircleShape,
+                    color = when {
+                        done -> CubeGreen.copy(alpha = 0.18f)
+                        current || start -> CubeBlue.copy(alpha = 0.18f)
+                        else -> Color(0xFF0A1020)
+                    },
+                    border = androidx.compose.foundation.BorderStroke(
+                        1.dp,
+                        when {
+                            done -> CubeGreen.copy(alpha = 0.6f)
+                            current || start -> CubeBlue.copy(alpha = 0.6f)
+                            else -> com.cubeye.ui.CubeOutline
+                        },
+                    ),
+                    modifier = Modifier.size(26.dp),
+                ) {
+                    Box(contentAlignment = Alignment.Center) {
+                        if (done) {
+                            Icon(
+                                Icons.Rounded.Check,
+                                contentDescription = "concluída",
+                                tint = CubeGreen,
+                                modifier = Modifier.size(16.dp),
+                            )
+                        } else {
+                            Text(
+                                "${i + 1}",
+                                color = if (current || start) CubeBlue else CubeMuted,
+                                style = MaterialTheme.typography.labelMedium,
+                                fontWeight = FontWeight.Bold,
+                            )
+                        }
+                    }
+                }
+                Spacer(Modifier.width(10.dp))
+                Column(Modifier.weight(1f)) {
+                    Text(
+                        stage.name,
+                        color = if (current || start) CubeText else CubeMuted,
+                        style = MaterialTheme.typography.bodyMedium,
+                        fontWeight = if (current || start) FontWeight.SemiBold else FontWeight.Normal,
+                    )
+                    Text(
+                        stage.description,
+                        color = CubeMuted,
+                        style = MaterialTheme.typography.labelSmall,
+                    )
+                }
+                when {
+                    current -> Pill("AGORA", CubeBlue)
+                    start -> Pill("COMEÇAR", CubeBlue)
+                    !done && stage.avgMoves > 0 ->
+                        Text("~${stage.avgMoves} mov", color = CubeMuted, style = MaterialTheme.typography.labelSmall)
+                    else -> Unit
+                }
             }
         }
     }
@@ -375,6 +468,44 @@ private fun ComplexityCards(m: CubeMetrics) {
     Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
         MetricCard("Peças", "${m.piecesSolved}/20", "no lugar e orientadas", accent = CubeGreen, modifier = Modifier.weight(1f))
         MetricCard("Pares F2L", "${m.f2lPairs}/4", "resolvidos", accent = CubePink, modifier = Modifier.weight(1f))
+    }
+}
+
+@Composable
+private fun ComplexityBreakdown(m: CubeMetrics) {
+    GlassCard {
+        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text("Como o ${m.difficulty}/100 é calculado", style = MaterialTheme.typography.titleMedium, color = CubeText)
+            Text(
+                "A nota é a soma de três parcelas:",
+                color = CubeMuted,
+                style = MaterialTheme.typography.bodySmall,
+            )
+            KvRow(
+                "Distância (60%)",
+                "${m.solutionMoves} mov na escala 0–20 → ${m.distancePoints} pts",
+                CubeBlue,
+            )
+            KvRow(
+                "Peças pendentes (25%)",
+                "${20 - m.piecesSolved}/20 → ${m.piecesPoints} pts",
+                CubePink,
+            )
+            KvRow(
+                "Orientação pendente (15%)",
+                "${m.orientationPercent}% → ${m.orientationPoints} pts",
+                CubeAmber,
+            )
+            Spacer(Modifier.height(4.dp))
+            Text(
+                "A distância vem da solução two-phase — a ótima pode ser 1–2 movimentos " +
+                    "mais curta. Como quase todo embaralhamento aleatório exige 17–20 " +
+                    "movimentos, cubos aleatórios ficam quase sempre entre 80 e 100; o que " +
+                    "distingue um caso é a etapa do método, mostrada acima.",
+                color = CubeMuted,
+                style = MaterialTheme.typography.labelSmall,
+            )
+        }
     }
 }
 
@@ -485,6 +616,10 @@ private fun formatCount(v: Double): String = when {
 private fun formatPercent(p: Double): String = when {
     p >= 0.9999 -> "100%"
     p >= 0.01 -> "${(p * 100).format(2)}%"
-    p > 0.0 -> "1 em " + NumberFormat.getIntegerInstance(ptBr).format((1 / p).roundToLong())
+    p > 0.0 -> {
+        val oneIn = 1 / p
+        if (oneIn >= 1e15) "1 em ${formatCount(oneIn)}"
+        else "1 em " + NumberFormat.getIntegerInstance(ptBr).format(oneIn.roundToLong())
+    }
     else -> "—"
 }

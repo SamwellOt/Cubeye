@@ -15,7 +15,6 @@ data class CoachReport(
     val formula: String?,
     val alternatives: List<String> = emptyList(),
     val caseName: String? = null,
-    val progress: Float = 0f,
     val solved: Boolean = false,
     val hint: String? = null,
     val substeps: List<String> = emptyList(),
@@ -41,7 +40,7 @@ class CoachEngine(private val repo: AlgRepository) {
         if (c.isSolved()) {
             return CoachReport(method, method.stageCount - 1, "Resolvido", "Cubo resolvido!",
                 "Nada a fazer. Escaneie outro estado ou treine um algoritmo.", null,
-                progress = 1f, solved = true)
+                solved = true)
         }
         return when (method) {
             Method.CFOP -> cfop(c)
@@ -63,7 +62,7 @@ class CoachEngine(private val repo: AlgRepository) {
                 Method.CFOP, 0, "Cruz", "Monte a cruz",
                 "Coloque as 4 arestas da face inferior nos seus lugares. " +
                     "A cruz é a base de todo o CFOP.",
-                sol, progress = done / 4f * 0.2f,
+                sol,
                 hint = if (sol == null) "Não encontrei uma sequência; verifique o estado." else
                     "Solução mais curta para a cruz (${sol.split(" ").size} movimentos)."
             )
@@ -76,7 +75,7 @@ class CoachEngine(private val repo: AlgRepository) {
                 Method.CFOP, 1, "F2L", "Insira o par $slotName",
                 "Encontre o canto e a aresta do par, junte-os e insira no slot. " +
                     "A busca testa os algoritmos de F2L e mantém a cruz e os pares já resolvidos.",
-                sol?.formula, progress = 0.2f + 0.5f * solvedPairs / 4f,
+                sol?.formula,
                 hint = if (sol == null) "Nenhum par pôde ser resolvido sem quebrar a cruz." else
                     "${sol.moveCount} movimentos · ${solvedPairs}/4 pares prontos."
             )
@@ -88,7 +87,7 @@ class CoachEngine(private val repo: AlgRepository) {
                 "Deixe toda a face de cima com a mesma cor. " +
                     "Reconhecimento pela face U e pelas laterais.",
                 r?.formula, alternatives = r?.alternatives ?: emptyList(),
-                caseName = r?.case?.title, progress = 0.72f,
+                caseName = r?.case?.title,
                 learnSetId = "oll", learnCaseId = r?.case?.id,
                 hint = if (r == null) "Segure o cubo com a última camada para cima e escaneie U + duas faces laterais." else null
             )
@@ -100,12 +99,12 @@ class CoachEngine(private val repo: AlgRepository) {
                 "Troque as peças da última camada sem desorientar nada. " +
                     "É o último passo do CFOP.",
                 r?.formula, alternatives = r?.alternatives ?: emptyList(),
-                caseName = r?.case?.title, progress = 0.9f,
+                caseName = r?.case?.title,
                 learnSetId = "pll", learnCaseId = r?.case?.id,
                 hint = if (r == null) "Última camada ainda não reconhecida; confira as cores." else null
             )
         }
-        return CoachReport(Method.CFOP, 3, "PLL", "Resolvido", "CFOP concluído.", null, progress = 1f, solved = true)
+        return CoachReport(Method.CFOP, 3, "PLL", "Resolvido", "CFOP concluído.", null, solved = true)
     }
 
     private fun roux(c: CubieCube): CoachReport {
@@ -115,7 +114,7 @@ class CoachEngine(private val repo: AlgRepository) {
                 Method.ROUX, 0, "Primeiro bloco", "Construa o bloco 1x2x3 esquerdo",
                 "Junte as peças do bloco na esquerda: canto DLF, canto DBL, aresta DL, FL e BL. " +
                     "Roux é intuitivo aqui — não precisa decorar algoritmo.",
-                null, progress = 0.1f,
+                null,
                 hint = "Peças fora do bloco: ${missing.joinToString(", ")}. " +
                     "Uma boa estratégia é resolver um par canto+aresta e depois expandir."
             )
@@ -126,7 +125,7 @@ class CoachEngine(private val repo: AlgRepository) {
                 Method.ROUX, 1, "Segundo bloco", "Construa o bloco 1x2x3 direito",
                 "Agora o bloco da direita: canto DFR, canto DBR, aresta DR, FR e BR. " +
                     "Mantenha o primeiro bloco intacto.",
-                null, progress = 0.35f,
+                null,
                 hint = "Peças fora do bloco: ${missing.joinToString(", ")}."
             )
         }
@@ -137,7 +136,7 @@ class CoachEngine(private val repo: AlgRepository) {
                 "Um algoritmo resolve orientação e permutação dos 4 cantos da última camada, " +
                     "sem mexer nos blocos.",
                 r?.formula, alternatives = r?.alternatives ?: emptyList(),
-                caseName = r?.case?.title, progress = 0.65f,
+                caseName = r?.case?.title,
                 learnSetId = "cmll", learnCaseId = r?.case?.id,
                 hint = if (r == null) "Confira se os blocos estão intactos e a última camada para cima." else null
             )
@@ -155,13 +154,13 @@ class CoachEngine(private val repo: AlgRepository) {
                 "As últimas 6 arestas são resolvidas com M e U. " +
                     "Subpassos: EO (4a), UL/UR (4b) e fatia M (4c).",
                 r?.formula, alternatives = r?.alternatives ?: emptyList(),
-                caseName = r?.case?.title, progress = 0.85f,
+                caseName = r?.case?.title,
                 learnSetId = "lse", learnCaseId = r?.case?.id,
                 substeps = listOf("4a EO", "4b UL/UR", "4c M-slice"),
                 hint = if (r == null) "Subpasso atual: $substep" else null
             )
         }
-        return CoachReport(Method.ROUX, 3, "LSE", "Resolvido", "Roux concluído.", null, progress = 1f, solved = true)
+        return CoachReport(Method.ROUX, 3, "LSE", "Resolvido", "Roux concluído.", null, solved = true)
     }
 
     private fun zz(c: CubieCube): CoachReport {
@@ -171,7 +170,7 @@ class CoachEngine(private val repo: AlgRepository) {
                 Method.ZZ, 0, "EOLine", "Oriente as arestas e monte a linha",
                 "EOLine orienta todas as arestas e posiciona DF/DB. " +
                     "Depois disso, o resto do solve é feito sem rotações.",
-                sol, progress = 0.15f,
+                sol,
                 hint = if (sol == null) "Estado não reconhecido para EOLine." else
                     "${sol.split(" ").size} movimentos (solução exata para EO + linha)."
             )
@@ -183,7 +182,7 @@ class CoachEngine(private val repo: AlgRepository) {
                 Method.ZZ, 1, "ZZF2L", sol?.let { "Insira o par ${F2lSolver.slotName(it.slot)}" } ?: "Monte os blocos",
                 "Com as arestas orientadas, os pares podem ser resolvidos com R, U, L e D, " +
                     "sem rotações de cubo.",
-                sol?.formula, progress = 0.3f + 0.5f * pairs / 4f,
+                sol?.formula,
                 hint = if (sol == null) "Nenhuma solução que preserve EO; tente um par diferente." else
                     "${sol.moveCount} movimentos · EO preservado."
             )
@@ -195,7 +194,7 @@ class CoachEngine(private val repo: AlgRepository) {
                     Method.ZZ, 2, "ZBLL", zbll.case.title,
                     "Com arestas orientadas e F2L pronto, um único algoritmo resolve a última camada.",
                     zbll.formula, alternatives = zbll.alternatives,
-                    caseName = zbll.case.title, progress = 0.85f,
+                    caseName = zbll.case.title,
                     learnSetId = "zbll", learnCaseId = zbll.case.id
                 )
             }
@@ -204,7 +203,7 @@ class CoachEngine(private val repo: AlgRepository) {
                 Method.ZZ, 2, "OCLL", r?.case?.title ?: "Oriente os cantos",
                 "Alternativa ao ZBLL: oriente os cantos e depois permute.",
                 r?.formula, alternatives = r?.alternatives ?: emptyList(),
-                caseName = r?.case?.title, progress = 0.8f
+                caseName = r?.case?.title
             )
         }
         if (!c.isSolved()) {
@@ -213,10 +212,10 @@ class CoachEngine(private val repo: AlgRepository) {
                 Method.ZZ, 2, "PLL", r?.case?.title ?: "Permute a última camada",
                 "Último passo do ZZ com OCLL/PLL.",
                 r?.formula, alternatives = r?.alternatives ?: emptyList(),
-                caseName = r?.case?.title, progress = 0.92f
+                caseName = r?.case?.title
             )
         }
-        return CoachReport(Method.ZZ, 2, "LL", "Resolvido", "ZZ concluído.", null, progress = 1f, solved = true)
+        return CoachReport(Method.ZZ, 2, "LL", "Resolvido", "ZZ concluído.", null, solved = true)
     }
 
     private fun lbl(c: CubieCube): CoachReport {
@@ -225,7 +224,7 @@ class CoachEngine(private val repo: AlgRepository) {
             return CoachReport(
                 Method.LBL, 0, "Cruz", "Monte a cruz branca",
                 "Coloque as 4 arestas da face de baixo. Não precisa se preocupar com os cantos ainda.",
-                sol, progress = 0.1f
+                sol
             )
         }
         if (!Predicates.bottomLayerSolved(c)) {
@@ -233,7 +232,7 @@ class CoachEngine(private val repo: AlgRepository) {
             return CoachReport(
                 Method.LBL, 1, "Cantos da 1ª camada", "Insira os cantos de baixo",
                 "Leve cada canto para cima do seu slot e use R U R' U' até encaixar.",
-                null, progress = 0.25f,
+                null,
                 hint = "Cantos fora do lugar: ${missing.joinToString(", ")}."
             )
         }
@@ -242,7 +241,7 @@ class CoachEngine(private val repo: AlgRepository) {
             return CoachReport(
                 Method.LBL, 2, "2ª camada", "Insira as arestas do meio",
                 "Use o algoritmo de inserção para levar cada aresta da camada de cima ao meio.",
-                null, progress = 0.45f,
+                null,
                 hint = "Arestas fora do lugar: ${missing.joinToString(", ")}."
             )
         }
@@ -258,7 +257,7 @@ class CoachEngine(private val repo: AlgRepository) {
                 "Repita o algoritmo até formar a cruz amarela. " +
                     "Se as duas arestas orientadas estiverem em linha, use F R U R' U' F'; " +
                     "se formarem um L, use f R U R' U' f'.",
-                formula, progress = 0.6f,
+                formula,
                 hint = "$oriented/4 arestas orientadas."
             )
         }
@@ -268,7 +267,7 @@ class CoachEngine(private val repo: AlgRepository) {
                 Method.LBL, 4, "Face do topo", r?.case?.title ?: "Oriente os cantos do topo",
                 "Use Sune/Antisune (ou o OLL correspondente) para deixar a face de cima inteira.",
                 r?.formula, alternatives = r?.alternatives ?: emptyList(),
-                caseName = r?.case?.title, progress = 0.78f
+                caseName = r?.case?.title
             )
         }
         if (!c.isSolved()) {
@@ -277,10 +276,10 @@ class CoachEngine(private val repo: AlgRepository) {
                 Method.LBL, 5, "Última camada", r?.case?.title ?: "Permute a última camada",
                 "Agora só falta trocar as peças de lugar. Use o PLL correspondente.",
                 r?.formula, alternatives = r?.alternatives ?: emptyList(),
-                caseName = r?.case?.title, progress = 0.92f
+                caseName = r?.case?.title
             )
         }
-        return CoachReport(Method.LBL, 5, "Última camada", "Resolvido", "Método iniciante concluído.", null, progress = 1f, solved = true)
+        return CoachReport(Method.LBL, 5, "Última camada", "Resolvido", "Método iniciante concluído.", null, solved = true)
     }
 
     private fun kociemba(cube: FaceletCube, c: CubieCube): CoachReport {
@@ -289,7 +288,7 @@ class CoachEngine(private val repo: AlgRepository) {
             Method.KOCIEMBA, 0, "Two-phase", "Sequência quase ótima",
             "Solução encontrada pelo algoritmo de Kociemba (two-phase). " +
                 "O número de movimentos é próximo do mínimo possível (Deus = 20).",
-            sol?.alg(), progress = 0.5f,
+            sol?.alg(),
             hint = sol?.let { "${it.moveCount} movimentos em ${it.elapsedMs} ms." }
         )
     }
@@ -298,10 +297,9 @@ class CoachEngine(private val repo: AlgRepository) {
         val stages = method.stages
         return CoachReport(
             method, 0, stages.first().name, "Roadmap do ${method.displayName}",
-            stages.joinToString(" → ") { it.name } + ". " +
-                "Este método está no catálogo de algoritmos; o reconhecimento automático completo " +
-                "das etapas está no roteiro.",
-            null, progress = 0f,
+            "Este método está no catálogo de algoritmos. A lista abaixo mostra a ordem das " +
+                "etapas e o que fazer em cada uma; o reconhecimento automático completo está no roteiro.",
+            null,
             hint = "Média de ${method.avgMoves} movimentos. Use o catálogo para estudar os algoritmos."
         )
     }

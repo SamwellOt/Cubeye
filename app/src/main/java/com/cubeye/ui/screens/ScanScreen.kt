@@ -89,7 +89,7 @@ fun ScanScreen(vm: CubeEyeViewModel) {
                 context.contentResolver.openInputStream(uri)?.use { input ->
                     val bmp = BitmapFactory.decodeStream(input)
                     if (bmp != null) {
-                        val samples = FaceSampler.sample(bmp)
+                        val samples = FaceSampler.sampleAdaptive(bmp) ?: FaceSampler.sample(bmp)
                         vm.addScanFace(samples)
                         bmp.recycle()
                     }
@@ -121,7 +121,7 @@ fun ScanScreen(vm: CubeEyeViewModel) {
                 CameraScanner(
                     controller = controller,
                     onCaptured = { bmp: Bitmap ->
-                        val samples = FaceSampler.sample(bmp)
+                        val samples = FaceSampler.sampleAdaptive(bmp) ?: FaceSampler.sample(bmp)
                         vm.addScanFace(samples)
                         bmp.recycle()
                     },

@@ -109,6 +109,20 @@ class MultiFrameTest {
     }
 
     @Test
+    fun mergesUniformObservationsOfTheSameFace() {
+        val rng = Random(12)
+        val session = MultiFrameSession()
+        repeat(6) {
+            session.observe(Array(9) { noisy(palette[Face.R.index], rng) })
+        }
+        assertEquals(1, session.count)
+        val merged = session.snapshots[0].merged()
+        assertEquals(palette[Face.R.index].l, merged[4].l, 3.0)
+        assertEquals(palette[Face.R.index].a, merged[4].a, 3.0)
+        assertEquals(palette[Face.R.index].b, merged[4].b, 3.0)
+    }
+
+    @Test
     fun keepsInstructedOrderWhenNoPermutationIsValid() {
         val rng = Random(10)
         val state = FaceletCube.solved()

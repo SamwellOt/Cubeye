@@ -114,7 +114,7 @@ class CubeEyeViewModel(app: Application) : AndroidViewModel(app) {
         previewJob?.cancel()
         screen = Screen.Home
     }
-    fun openScan() { scanError = null; screen = Screen.Scan }
+    fun openScan() { resetScan(); screen = Screen.Scan }
     fun openLearn() { screen = Screen.Learn }
     fun openSettings() { screen = Screen.Settings }
     fun openReview() {
@@ -280,8 +280,13 @@ class CubeEyeViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     /** Manual fallback: the user tapped "capturar agora". */
-    fun forceMultiCapture(samples: Array<Lab>) {
+    fun forceMultiCapture(samples: Array<Lab>?) {
         multiStabilizer.reset()
+        if (samples == null) {
+            multiError = "Não consegui ler uma face limpa. Mostre só uma face, preencha o " +
+                "quadrado e evite reflexos."
+            return
+        }
         acceptMultiObservation(samples, manual = true)
     }
 

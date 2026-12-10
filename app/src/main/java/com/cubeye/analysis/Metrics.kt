@@ -34,6 +34,12 @@ data class CubeMetrics(
     val cfopStage: String,
     val difficulty: Int,
     val difficultyLabel: String,
+    /** Breakdown of [difficulty]; the three parts add up to it. */
+    val distancePoints: Int,
+    val piecesPoints: Int,
+    val orientationPoints: Int,
+    /** Share of the orientation term that is pending (0..100). */
+    val orientationPercent: Int,
     val probabilityAtMost: Double,
     val probabilityExactly: Double,
     val statesAtDistance: Double,
@@ -73,6 +79,11 @@ object Metrics {
         4.9e8,
     )
 
+    // Counts from distance 16 upwards are published approximations, so the
+    // array sums to slightly more than the real state count. Normalising by
+    // the array's own sum keeps probabilities inside 0..1.
+    private val DISTRIBUTION_TOTAL: Double = DISTANCE_COUNTS.sum()
+
     fun compute(
         cube: FaceletCube,
         solution: SolveResult?,
@@ -93,16 +104,19 @@ object Metrics {
         val moves = solution?.moveCount ?: 0
         val d = moves.coerceIn(0, 20)
         val statesAt = DISTANCE_COUNTS[d]
-        val atMost = (DISTANCE_COUNTS.take(d + 1).sum() / TOTAL_STATES).coerceIn(0.0, 1.0)
-        val exactly = (statesAt / TOTAL_STATES).coerceIn(0.0, 1.0)
+        val atMost = (DISTANCE_COUNTS.take(d + 1).sum() / DISTRIBUTION_TOTAL).coerceIn(0.0, 1.0)
+        val exactly = (statesAt / DISTRIBUTION_TOTAL).coerceIn(0.0, 1.0)
         val infoBits = runCatching { log2(TOTAL_STATES / statesAt) }.getOrDefault(0.0)
 
         val orient = (c.co.sum().toDouble() / 16.0 + c.eo.sum().toDouble() / 12.0) / 2.0
-        val difficulty = (
-            60.0 * d / 20.0 +
-                25.0 * (20 - piecesSolved) / 20.0 +
-                15.0 * orient.coerceIn(0.0, 1.0)
-            ).roundToInt().coerceIn(0, 100)
+        // Three independent slices of the score: how far the state is from
+        // solved (60%), how many pieces are still out of place (25%) and how
+        // much orientation is pending (15%). The rounded slices are added up,
+        // so the numbers shown in the UI always match the total.
+        val distancePoints = (60.0 * d / 20.0).roundToInt()
+        val piecesPoints = (25.0 * (20 - piecesSolved) / 20.0).roundToInt()
+        val orientationPoints = (15.0 * orient.coerceIn(0.0, 1.0)).roundToInt()
+        val difficulty = (distancePoints + piecesPoints + orientationPoints).coerceIn(0, 100)
         val label = when {
             difficulty <= 30 -> "Fácil"
             difficulty <= 55 -> "Médio"
@@ -131,10 +145,11 @@ object Metrics {
             MethodEstimate("Camada por camada", 110, 110 / referenceTps, 110.0 / moves.coerceAtLeast(1)),
         )
         val note = when {
-            d >= 20 -> "Distância 20: um dos estados mais difíceis possíveis (Deus = 20)."
-            d >= 18 -> "A maioria dos embaralhamentos aleatórios fica entre 17 e 18 movimentos."
+            d >= 20 -> "Distância 20: o limite teórico (Deus = 20). A solução two-phase pode ser 1–2 movimentos mais longa que a ótima."
+            d == 19 -> "Distância 19: quase no limite de 20 movimentos. A solução two-phase não é necessariamente a ótima."
+            d >= 17 -> "Distância ${d}: típica de embaralhamentos aleatórios (a maioria fica entre 17 e 18)."
             d <= 5 -> "Estado muito perto da solução — bom para treinar a última camada."
-            else -> "Distância ${d} movimentos (solução two-phase; pode haver uma mais curta)."
+            else -> "Distância ${d} movimentos (solução two-phase; a ótima pode ser mais curta)."
         }
         return CubeMetrics(
             solutionMoves = moves,
@@ -147,6 +162,10 @@ object Metrics {
             cfopStage = stage,
             difficulty = difficulty,
             difficultyLabel = label,
+            distancePoints = distancePoints,
+            piecesPoints = piecesPoints,
+            orientationPoints = orientationPoints,
+            orientationPercent = (orient * 100).roundToInt().coerceIn(0, 100),
             probabilityAtMost = atMost,
             probabilityExactly = exactly,
             statesAtDistance = statesAt,
