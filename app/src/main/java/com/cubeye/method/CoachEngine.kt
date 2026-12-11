@@ -4,6 +4,7 @@ import com.cubeye.alg.AlgRepository
 import com.cubeye.alg.CaseRecognizer
 import com.cubeye.cube.CubieCube
 import com.cubeye.cube.FaceletCube
+import com.cubeye.cube.Notation
 import com.cubeye.solver.Kociemba
 
 data class CoachReport(
@@ -20,6 +21,8 @@ data class CoachReport(
     val substeps: List<String> = emptyList(),
     val learnSetId: String? = null,
     val learnCaseId: String? = null,
+    /** True when this step is the two-phase fallback for the rest of the solve. */
+    val fallback: Boolean = false,
 )
 
 /**
@@ -50,6 +53,57 @@ class CoachEngine(private val repo: AlgRepository) {
             Method.KOCIEMBA -> kociemba(cube, c)
             else -> roadmap(method)
         }
+    }
+
+    /**
+     * Full list of formulas from the current state until the cube is solved.
+     *
+     * Each step is found by running [analyze] on the *simulated* state after the
+     * previous formula, so the user can follow the whole plan without scanning
+     * the cube again between stages. The first element is the current step; the
+     * loop stops as soon as a stage has no deterministic formula (intuitive
+     * steps) or the cube is solved.
+     */
+    fun plan(cube: FaceletCube, method: Method, maxSteps: Int = 16): List<CoachReport> {
+        if (method.recognition == RecognitionLevel.CATALOG) return emptyList()
+        val steps = ArrayList<CoachReport>()
+        var state = cube
+        var guard = 0
+        while (guard++ < maxSteps) {
+            val report = analyze(state, method)
+            if (report.solved) break
+            val formula = report.formula?.takeIf { it.isNotBlank() }
+            if (formula == null) {
+                // The method has no deterministic formula here (intuitive block
+                // or an unrecognised last-layer case). Offer the two-phase
+                // solution for the remainder so the user can still finish
+                // without scanning the cube again.
+                val tail = runCatching { Kociemba.solveBest(state) }.getOrNull()
+                if (tail != null && tail.moveCount > 0) {
+                    steps += report.copy(
+                        title = "Finalizar daqui com two-phase",
+                        description = "Esta etapa do método não tem uma fórmula única " +
+                            "(passo intuitivo ou caso não reconhecido). A sequência abaixo " +
+                            "resolve o restante a partir do estado atual.",
+                        formula = tail.alg(),
+                        alternatives = emptyList(),
+                        caseName = null,
+                        learnSetId = null,
+                        learnCaseId = null,
+                        hint = "Solução two-phase com ${tail.moveCount} movimentos para o restante.",
+                        fallback = true,
+                    )
+                }
+                break
+            }
+            steps += report
+            val next = runCatching { Notation.applyWithRotationUndo(state, formula) }.getOrNull() ?: break
+            // Guard against a formula that would not change the state: recomputing
+            // it on the next iteration would loop forever.
+            if (next.toFaceletString() == state.toFaceletString()) break
+            state = next
+        }
+        return steps
     }
 
     // ------------------------------------------------------------------

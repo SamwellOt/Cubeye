@@ -64,6 +64,28 @@ class CoachTest {
     }
 
     @Test
+    fun cfopPlanShowsEveryRemainingFormula() {
+        val coach = CoachEngine(repo())
+        val cube = FaceletCube.solved().apply(Scrambles.randomMoveScramble(20, Random(9)))
+
+        val plan = coach.plan(cube, Method.CFOP)
+        assertTrue("plan should have several steps, got ${plan.size}", plan.size >= 2)
+
+        var state = cube
+        plan.forEachIndexed { i, step ->
+            assertNotNull("step $i (${step.title}) has no formula", step.formula)
+            val next = Notation.applyWithRotationUndo(state, step.formula!!)
+            val report = coach.analyze(next, Method.CFOP)
+            assertTrue(
+                "step $i did not advance the method",
+                report.solved || report.stageIndex >= step.stageIndex,
+            )
+            state = next
+        }
+        assertTrue("plan did not finish the solve", state.toCubie().isSolved())
+    }
+
+    @Test
     fun ollAndPllFormulasAreCorrect() {
         val repo = repo()
         val rec = CaseRecognizer(repo)

@@ -68,6 +68,9 @@ class CubeEyeViewModel(app: Application) : AndroidViewModel(app) {
     var solve by mutableStateOf<SolveResult?>(null)
     var metrics by mutableStateOf<CubeMetrics?>(null)
     var report by mutableStateOf<CoachReport?>(null)
+    var plan by mutableStateOf<List<CoachReport>>(emptyList())
+    var planCalculating by mutableStateOf(false)
+    private val planToken = RequestToken()
     var selectedMethod by mutableStateOf(
         Method.entries.firstOrNull { it.id == prefs.getString("method", "cfop") } ?: Method.CFOP
     )
@@ -456,9 +459,21 @@ class CubeEyeViewModel(app: Application) : AndroidViewModel(app) {
         selectedMethod = method
         prefs.edit().putString("method", method.id).apply()
         val c = lastAnalyzed ?: cube
+        val token = planToken.next()
+        plan = emptyList()
+        planCalculating = true
         viewModelScope.launch(Dispatchers.Default) {
             val r = runCatching { coach.analyze(c, method) }.getOrNull()
-            withContext(Dispatchers.Main) { report = r }
+            withContext(Dispatchers.Main) {
+                if (planToken.isCurrent(token)) report = r
+            }
+            val p = runCatching { coach.plan(c, method) }.getOrDefault(emptyList())
+            withContext(Dispatchers.Main) {
+                if (planToken.isCurrent(token)) {
+                    plan = p
+                    planCalculating = false
+                }
+            }
         }
     }
 
@@ -466,6 +481,9 @@ class CubeEyeViewModel(app: Application) : AndroidViewModel(app) {
         lastAnalyzed = target
         analyzing = true
         analysisError = null
+        val token = planToken.next()
+        plan = emptyList()
+        planCalculating = true
         viewModelScope.launch(Dispatchers.Default) {
             runCatching {
                 Kociemba.ensureInitialized()
@@ -473,15 +491,26 @@ class CubeEyeViewModel(app: Application) : AndroidViewModel(app) {
                 val m = Metrics.compute(target, result, tps.toDouble())
                 val r = coach.analyze(target, selectedMethod)
                 withContext(Dispatchers.Main) {
+                    if (!planToken.isCurrent(token)) return@withContext
                     solve = result
                     metrics = m
                     report = r
                     analyzing = false
                     if (result == null) analysisError = "Não foi possível resolver este estado. Verifique as cores."
                 }
+                // The plan re-runs the coach on simulated states; keep it in the
+                // background so the current step is already on screen.
+                val p = runCatching { coach.plan(target, selectedMethod) }.getOrDefault(emptyList())
+                withContext(Dispatchers.Main) {
+                    if (!planToken.isCurrent(token)) return@withContext
+                    plan = p
+                    planCalculating = false
+                }
             }.onFailure { e ->
                 withContext(Dispatchers.Main) {
+                    if (!planToken.isCurrent(token)) return@withContext
                     analyzing = false
+                    planCalculating = false
                     analysisError = e.message ?: "Falha ao analisar o cubo."
                 }
             }

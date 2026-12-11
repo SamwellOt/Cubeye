@@ -1,5 +1,6 @@
 package com.cubeye.ui.screens
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -184,6 +185,12 @@ fun AnalysisScreen(vm: CubeEyeViewModel) {
                 onCopy = { clipboard.setText(AnnotatedString(it)) },
                 onLearn = { setId, caseId -> vm.openCase(setId, caseId) },
             )
+            Spacer(Modifier.height(10.dp))
+            ResolutionPlanCard(
+                plan = vm.plan,
+                calculating = vm.planCalculating,
+                onCopy = { clipboard.setText(AnnotatedString(it)) },
+            )
 
             vm.metrics?.let { m ->
                 SectionTitle("Complexidade e velocidade")
@@ -361,6 +368,155 @@ private fun CoachCard(
                         "automaticamente. Use a lista acima como ordem de estudo.",
                     color = CubeMuted,
                     style = MaterialTheme.typography.labelSmall,
+                )
+            }
+        }
+    }
+}
+
+/**
+ * Every formula until the cube is solved, already simulated from the current
+ * position. The first row is the step shown above; the following rows are the
+ * formulas for the remaining stages, so the user does not have to scan the cube
+ * again between steps.
+ */
+@Composable
+private fun ResolutionPlanCard(
+    plan: List<CoachReport>,
+    calculating: Boolean,
+    onCopy: (String) -> Unit,
+) {
+    if (!calculating && plan.size <= 1 && plan.none { it.fallback }) return
+    val formulas = plan.mapNotNull { it.formula?.takeIf { f -> f.isNotBlank() } }
+    GlassCard(borderColor = CubeGreen.copy(alpha = 0.28f)) {
+        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    "Plano até resolver",
+                    style = MaterialTheme.typography.titleMedium,
+                    color = CubeText,
+                    modifier = Modifier.weight(1f),
+                )
+                if (!calculating && formulas.isNotEmpty()) {
+                    IconButton(onClick = { onCopy(formulas.joinToString(" ")) }) {
+                        Icon(Icons.Rounded.ContentCopy, contentDescription = "Copiar plano", tint = CubeMuted)
+                    }
+                }
+            }
+            Text(
+                "As fórmulas seguintes já estão calculadas a partir deste estado. " +
+                    "Faça a etapa atual e siga a lista sem escanear o cubo de novo.",
+                color = CubeMuted,
+                style = MaterialTheme.typography.bodySmall,
+            )
+            if (calculating) {
+                LinearProgressIndicator(
+                    modifier = Modifier.fillMaxWidth().height(4.dp).clip(RoundedCornerShape(99.dp)),
+                    color = CubeGreen,
+                    trackColor = com.cubeye.ui.CubeSurfaceVariant,
+                )
+                Text(
+                    "Calculando as próximas etapas…",
+                    color = CubeMuted,
+                    style = MaterialTheme.typography.labelSmall,
+                )
+            }
+            plan.forEachIndexed { index, step ->
+                PlanStepRow(index, step, onCopy)
+            }
+        }
+    }
+}
+
+@Composable
+private fun PlanStepRow(index: Int, step: CoachReport, onCopy: (String) -> Unit) {
+    val stageName = if (step.fallback) {
+        "Two-phase · restante"
+    } else {
+        step.method.stages.getOrNull(step.stageIndex)?.name ?: "Etapa"
+    }
+    val current = index == 0
+    val formula = step.formula?.takeIf { it.isNotBlank() }
+    Row(Modifier.fillMaxWidth()) {
+        Surface(
+            shape = CircleShape,
+            color = if (current) CubeBlue.copy(alpha = 0.18f) else Color(0xFF0A1020),
+            border = BorderStroke(
+                1.dp,
+                if (current) CubeBlue.copy(alpha = 0.6f) else com.cubeye.ui.CubeOutline,
+            ),
+            modifier = Modifier.size(26.dp),
+        ) {
+            Box(contentAlignment = Alignment.Center) {
+                Text(
+                    "${index + 1}",
+                    color = if (current) CubeBlue else CubeMuted,
+                    style = MaterialTheme.typography.labelMedium,
+                    fontWeight = FontWeight.Bold,
+                )
+            }
+        }
+        Spacer(Modifier.width(10.dp))
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    stageName.uppercase(),
+                    color = CubeMuted,
+                    style = MaterialTheme.typography.labelSmall,
+                    letterSpacing = 0.6.sp,
+                    modifier = Modifier.weight(1f, fill = false),
+                )
+                if (current) {
+                    Spacer(Modifier.width(6.dp))
+                    Pill("AGORA", CubeBlue)
+                }
+            }
+            Text(
+                step.title,
+                color = CubeText,
+                style = MaterialTheme.typography.bodyMedium,
+                fontWeight = FontWeight.SemiBold,
+            )
+            step.caseName?.takeIf { it != step.title }?.let {
+                Text("Caso: $it", color = CubeAmber, style = MaterialTheme.typography.labelMedium)
+            }
+            if (formula != null) {
+                Surface(
+                    shape = RoundedCornerShape(12.dp),
+                    color = Color(0xFF070B16),
+                    border = BorderStroke(1.dp, CubeGreen.copy(alpha = 0.3f)),
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Row(
+                        Modifier.padding(start = 12.dp, top = 4.dp, bottom = 4.dp, end = 2.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text(
+                            formula,
+                            fontFamily = FontFamily.Monospace,
+                            fontSize = 14.sp,
+                            lineHeight = 20.sp,
+                            color = CubeGreen,
+                            modifier = Modifier.weight(1f),
+                        )
+                        IconButton(
+                            onClick = { onCopy(formula) },
+                            modifier = Modifier.size(32.dp),
+                        ) {
+                            Icon(
+                                Icons.Rounded.ContentCopy,
+                                contentDescription = "Copiar fórmula",
+                                tint = CubeMuted,
+                                modifier = Modifier.size(16.dp),
+                            )
+                        }
+                    }
+                }
+            } else {
+                Text(
+                    step.hint ?: "Etapa intuitiva: resolva com os movimentos que preferir.",
+                    color = CubeMuted,
+                    style = MaterialTheme.typography.bodySmall,
                 )
             }
         }

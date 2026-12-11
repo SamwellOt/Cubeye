@@ -40,7 +40,8 @@ movimentos”).
 - **Solver two-phase** (min2phase, MIT) com solução ≤22 movimentos e verificação
   defensiva.
 - **Coach por método**: detecta a etapa atual e devolve a fórmula, com a lista
-  de etapas do método (concluídas, etapa atual e próximas):
+  de etapas do método (concluídas, etapa atual e próximas) e o **plano completo
+  até resolver** — as fórmulas seguintes já calculadas, sem reescanear o cubo:
   - CFOP: cruz (BFS ótimo), F2L (algoritmos + IDA*), **OLL 57**, **PLL 21**;
   - Roux: blocos, **CMLL 42**, **LSE 15**;
   - ZZ: **EOLine** (BFS), ZZF2L com EO, ZBLL/OCLL/PLL;
@@ -65,10 +66,28 @@ movimentos”).
 
 APK assinado da versão mais recente (Android 8.0+, `minSdk 26`):
 
-[**⬇️ Baixar CubeEye 0.2.3 (APK)**](https://github.com/SamwellOt/Cubeye/releases/latest/download/CubeEye-0.2.3.apk)
+[**⬇️ Baixar CubeEye 0.2.4 (APK)**](https://github.com/SamwellOt/Cubeye/releases/latest/download/CubeEye-0.2.4.apk)
 
 Página de releases com notas e checksums:
 <https://github.com/SamwellOt/Cubeye/releases>
+
+### 🆕 Novidades da 0.2.4
+
+- **Plano completo de fórmulas.** A tela de análise agora mostra **todas as
+  etapas seguintes de uma vez**, não só a etapa atual. O app simula o estado
+  depois de cada fórmula e monta o “Plano até resolver” (ex.: cruz → F2L × 4 →
+  OLL → PLL), então você faz uma etapa e segue a lista **sem escanear o cubo de
+  novo** entre elas.
+- **Fórmula por etapa, com cópia individual.** Cada etapa do plano tem sua
+  própria fórmula e botão de copiar; o botão no topo copia o plano inteiro.
+- **Fallback two-phase.** Se uma etapa não tem fórmula única (blocos intuitivos
+  do Roux/LBL) ou um caso da última camada não é reconhecido, o plano mostra uma
+  sequência two-phase para terminar a partir dali, rotulada “Two-phase ·
+  restante”, para o plano nunca ficar incompleto.
+- **Troca de método recalcula em segundo plano**, com indicador de cálculo, sem
+  travar a tela.
+- **Testes**: 63 testes JVM, incluindo um teste que aplica o plano inteiro do
+  CFOP e confirma que ele resolve o cubo.
 
 ### 🆕 Novidades da 0.2.3
 
@@ -164,12 +183,12 @@ Release (APK sem assinatura, depois alinhado e assinado com a keystore de releas
 
 ```bash
 ./gradlew :app:assembleRelease -x lintVitalAnalyzeRelease -x lintVitalRelease
-zipalign -p 4 app/build/outputs/apk/release/app-release-unsigned.apk CubeEye-0.2.3-aligned.apk
+zipalign -p 4 app/build/outputs/apk/release/app-release-unsigned.apk CubeEye-0.2.4-aligned.apk
 apksigner sign --ks cubeye-release.jks --ks-key-alias cubeye \
-  --out CubeEye-0.2.3.apk CubeEye-0.2.3-aligned.apk
+  --out CubeEye-0.2.4.apk CubeEye-0.2.4-aligned.apk
 ```
 
-Testes (62 testes JVM):
+Testes (63 testes JVM):
 
 ```bash
 ./gradlew testDebugUnitTest
@@ -222,7 +241,7 @@ captura → 54 pontos Lab → k-means + Hungarian → FaceletCube
 - O modo de 3 faces enumera as 288 permutações compatíveis da última camada e
   valida a fórmula em todas elas; o modo vídeo funde observações por adesivo.
 - 3D e net desenhados em Compose Canvas.
-- 62 testes cobrindo geometria, solver, etapas, F2L, reconhecimento, coach,
+- 63 testes cobrindo geometria, solver, etapas, F2L, reconhecimento, coach,
   scanner, vídeo e métricas.
 
 Detalhes em [`docs/ARQUITETURA.md`](docs/ARQUITETURA.md).
