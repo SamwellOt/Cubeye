@@ -82,6 +82,20 @@ class FaceGridTest {
     }
 
     @Test
+    fun rejectsFlatOrLowContrastProfiles() {
+        // A wall/table with almost no luminance variation must never become a
+        // face, even if smoothing creates tiny local minima.
+        assertNull(FaceGrid.internalLines(DoubleArray(120) { 140.0 }))
+        assertNull(
+            FaceGrid.internalLines(
+                DoubleArray(120) { 140.0 + if (it % 7 == 0) -3.0 else 1.0 },
+                expectedCell = 20.0,
+                requireOuter = false,
+            )
+        )
+    }
+
+    @Test
     fun prefersTheStrongestCompleteGrid() {
         // A weak groove far away must not win over the real four-line grid.
         val grid = face(41, 61)

@@ -78,6 +78,13 @@ class MultiFrameSession(
 
     fun reset() = faces.clear()
 
+    /** Drops the most recently observed face, so the user can retake just that one. */
+    fun removeLast(): Boolean {
+        if (faces.isEmpty()) return false
+        faces.removeAt(faces.size - 1)
+        return true
+    }
+
     /** Median per-cell chromaticity distance; one glare spot cannot block a face. */
     private fun medianHueDistance(a: Array<Lab>, b: Array<Lab>): Double {
         val d = DoubleArray(9) { a[it].hueDistance(b[it]) }
@@ -88,8 +95,8 @@ class MultiFrameSession(
 
 /** Stability gate: only accept a face after a few similar frames. */
 class FaceStabilizer(
-    private val needed: Int = 2,
-    private val threshold: Double = 14.0,
+    private val needed: Int = 3,
+    private val threshold: Double = 12.0,
 ) {
     private var previous: Array<Lab>? = null
     private var stable = 0

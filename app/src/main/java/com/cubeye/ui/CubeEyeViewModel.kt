@@ -276,6 +276,42 @@ class CubeEyeViewModel(app: Application) : AndroidViewModel(app) {
         multiAssembling = false
     }
 
+    /** True while there is at least one captured face to go back to. */
+    val multiCanUndo: Boolean
+        get() = multiDown != null || multiUp != null || multiSideFaces.isNotEmpty()
+
+    /**
+     * Steps back exactly one capture: the last pole, or the last side face.
+     * Unlike [resetMultiScan] this keeps every earlier face, so a single bad
+     * frame no longer forces the whole sweep to restart from zero.
+     */
+    fun undoMultiFace() {
+        previewToken.invalidate()
+        previewJob?.cancel()
+        multiPreview = null
+        multiStabilizer.reset()
+        multiError = null
+        when (multiPhase) {
+            MultiPhase.READY -> {
+                multiDown = null
+                multiPhase = MultiPhase.DOWN
+            }
+            MultiPhase.DOWN -> {
+                multiUp = null
+                multiPhase = MultiPhase.UP
+            }
+            MultiPhase.UP -> {
+                multiSession.removeLast()
+                multiSideFaces = multiSession.snapshots.map { it.merged() }
+                multiPhase = if (multiSideFaces.size >= 4) MultiPhase.UP else MultiPhase.SIDES
+            }
+            MultiPhase.SIDES -> {
+                multiSession.removeLast()
+                multiSideFaces = multiSession.snapshots.map { it.merged() }
+            }
+        }
+    }
+
     /** Called for every throttled camera frame; the stabilizer filters noise. */
     fun offerMultiFrame(samples: Array<Lab>) {
         if (!multiStabilizer.offer(samples)) return

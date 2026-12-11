@@ -52,6 +52,27 @@ class MultiFrameTest {
     }
 
     @Test
+    fun removeLastDropsOnlyTheMostRecentFace() {
+        val rng = Random(15)
+        val state = FaceletCube.solved()
+        val session = MultiFrameSession()
+        session.observe(face(state, Face.F, rng))
+        session.observe(face(state, Face.R, rng))
+        session.observe(face(state, Face.B, rng))
+        assertEquals(3, session.count)
+
+        assertTrue(session.removeLast())
+        assertEquals(2, session.count)
+        assertEquals(palette[Face.F.index].a, session.snapshots[0].merged()[4].a, 6.0)
+        assertEquals(palette[Face.R.index].a, session.snapshots[1].merged()[4].a, 6.0)
+
+        assertTrue(session.removeLast())
+        assertTrue(session.removeLast())
+        assertEquals(0, session.count)
+        assertTrue(!session.removeLast())
+    }
+
+    @Test
     fun stabilizerOnlyAcceptsAfterAStableRun() {
         val rng = Random(6)
         val state = FaceletCube.solved()

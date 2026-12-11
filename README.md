@@ -65,10 +65,26 @@ movimentos”).
 
 APK assinado da versão mais recente (Android 8.0+, `minSdk 26`):
 
-[**⬇️ Baixar CubeEye 0.2.2 (APK)**](https://github.com/SamwellOt/Cubeye/releases/latest/download/CubeEye-0.2.2.apk)
+[**⬇️ Baixar CubeEye 0.2.3 (APK)**](https://github.com/SamwellOt/Cubeye/releases/latest/download/CubeEye-0.2.3.apk)
 
 Página de releases com notas e checksums:
 <https://github.com/SamwellOt/Cubeye/releases>
+
+### 🆕 Novidades da 0.2.3
+
+- **Vídeo 360° recomeçado do detector.** Uma face só é aceita quando a **grade
+  completa** aparece: as duas linhas internas **e** as duas bordas externas, com
+  contraste mínimo e escala coerente com o quadrado-guia. Acabou o recorte fixo
+  de emergência que transformava parede, mesa ou fundo em face.
+- **Estabilização mais rígida.** A captura automática agora exige **três quadros
+  estáveis** seguidos e células mais uniformes, então um quadro tremido ou
+  meio-girado não entra mais no escaneamento.
+- **“Voltar uma face”.** Novo botão que desfaz **apenas a última captura** — a
+  lateral mais recente, a face de cima ou a de baixo — mantendo as anteriores.
+  Não é mais preciso recomeçar o giro inteiro por causa de uma leitura ruim;
+  “Recomeçar do zero” continua disponível.
+- **Testes**: 62 testes JVM (novos casos para o descarte de perfis sem contraste
+  e para a remoção da última face).
 
 ### 🆕 Novidades da 0.2.2
 
@@ -148,12 +164,12 @@ Release (APK sem assinatura, depois alinhado e assinado com a keystore de releas
 
 ```bash
 ./gradlew :app:assembleRelease -x lintVitalAnalyzeRelease -x lintVitalRelease
-zipalign -p 4 app/build/outputs/apk/release/app-release-unsigned.apk CubeEye-0.2.2-aligned.apk
+zipalign -p 4 app/build/outputs/apk/release/app-release-unsigned.apk CubeEye-0.2.3-aligned.apk
 apksigner sign --ks cubeye-release.jks --ks-key-alias cubeye \
-  --out CubeEye-0.2.2.apk CubeEye-0.2.2-aligned.apk
+  --out CubeEye-0.2.3.apk CubeEye-0.2.3-aligned.apk
 ```
 
-Testes (60 testes JVM):
+Testes (62 testes JVM):
 
 ```bash
 ./gradlew testDebugUnitTest
@@ -206,7 +222,7 @@ captura → 54 pontos Lab → k-means + Hungarian → FaceletCube
 - O modo de 3 faces enumera as 288 permutações compatíveis da última camada e
   valida a fórmula em todas elas; o modo vídeo funde observações por adesivo.
 - 3D e net desenhados em Compose Canvas.
-- 60 testes cobrindo geometria, solver, etapas, F2L, reconhecimento, coach,
+- 62 testes cobrindo geometria, solver, etapas, F2L, reconhecimento, coach,
   scanner, vídeo e métricas.
 
 Detalhes em [`docs/ARQUITETURA.md`](docs/ARQUITETURA.md).

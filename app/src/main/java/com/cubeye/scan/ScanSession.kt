@@ -166,6 +166,10 @@ object FaceGrid {
         var variance = 0.0
         for (v in smooth) variance += (v - mean) * (v - mean)
         val sd = kotlin.math.sqrt(variance / n)
+        // A real face has bright stickers separated by dark grooves, so the
+        // luminance profile must have meaningful contrast. A flat wall, table or
+        // a mid-turn frame has almost no variance and must not become a face.
+        if (sd < 4.0) return null
         val valleyLimit = mean - 0.45 * sd
 
         val minima = ArrayList<Int>()
@@ -195,7 +199,7 @@ object FaceGrid {
                 if (frac < 0.10 || frac > 0.40) continue
                 // When the guide already tells us roughly how wide one cell is,
                 // reject pairs that would mean a very different cube distance.
-                if (expectedCell > 0 && (cell < expectedCell * 0.55 || cell > expectedCell * 1.80)) {
+                if (expectedCell > 0 && (cell < expectedCell * 0.65 || cell > expectedCell * 1.45)) {
                     continue
                 }
                 // The two internal grooves imply the face borders one cell
@@ -214,7 +218,7 @@ object FaceGrid {
                 if (kotlin.math.abs((a + b) / 2.0 - (n - 1) / 2.0) > 0.20 * n) continue
                 val pa = prominence(smooth, a)
                 val pb = prominence(smooth, b)
-                if (pa < 2.5 || pb < 2.5) continue
+                if (pa < 3.0 || pb < 3.0) continue
                 val score = pa + pb
                 if (score > bestScore) {
                     bestScore = score
@@ -260,9 +264,14 @@ object FaceSampler {
 
     /**
      * Finds the face grid before sampling, which is what the video 360° mode
-     * needs: the cube moves, tilts and changes distance between frames. Frames
-     * without a clean one-face grid (mid-turn, corner, background) return null
-     * so the accumulation never merges two faces.
+     * needs: the cube moves, tilts and changes distance between frames.
+     *
+     * The detector requires the full face: both internal grooves plus both outer
+     * borders. That is what makes it reject a wall, a table or a mid-turn frame
+     * instead of inventing a face out of background noise. If no complete grid is
+     * visible the frame is discarded; there is deliberately no centred-crop
+     * fallback, because that fallback was what made the 360° mode capture things
+     * that were not the cube.
      */
     fun sampleAdaptive(bitmap: Bitmap): Array<Lab>? {
         val w = bitmap.width
@@ -291,36 +300,23 @@ object FaceSampler {
         }
 
         // The guide square is 62% of the short side; inside the 90% window one
-        // cell is about 0.2296 of the window. Using that as a prior lets the
-        // detector find the two internal grooves even when the outer face
-        // borders are not dark enough to be seen as lines.
+        // cell is about 0.2296 of the window. The prior rejects line pairs that
+        // would mean a cube much closer/farther than the guide.
         val expectedCell = window * (0.62 / 0.90) / 3.0
-        val xLines = FaceGrid.internalLines(column, expectedCell, requireOuter = false)
-        val yLines = FaceGrid.internalLines(row, expectedCell, requireOuter = false)
-        if (xLines != null && yLines != null) {
-            val xc = xLines.centres()
-            val yc = yLines.centres()
-            val xs = DoubleArray(3) { left + xc[it] }
-            val ys = DoubleArray(3) { top + yc[it] }
-            sampleCells(
-                bitmap,
-                xs,
-                ys,
-                xLines.cell * 0.24,
-                yLines.cell * 0.24,
-                strict = true,
-            )?.let { return it }
-        }
-
-        // No grid found: keep the classic centred crop, but only accept frames
-        // whose nine patches each look like one clean sticker.
-        val side = (minOf(w, h) * 0.62).toInt().coerceAtLeast(30)
-        val fLeft = (w - side) / 2.0
-        val fTop = (h - side) / 2.0
-        val cell = side / 3.0
-        val xs = DoubleArray(3) { fLeft + (it + 0.5) * cell }
-        val ys = DoubleArray(3) { fTop + (it + 0.5) * cell }
-        return sampleCells(bitmap, xs, ys, cell * 0.24, cell * 0.24, strict = true)
+        val xLines = FaceGrid.internalLines(column, expectedCell, requireOuter = true) ?: return null
+        val yLines = FaceGrid.internalLines(row, expectedCell, requireOuter = true) ?: return null
+        val xc = xLines.centres()
+        val yc = yLines.centres()
+        val xs = DoubleArray(3) { left + xc[it] }
+        val ys = DoubleArray(3) { top + yc[it] }
+        return sampleCells(
+            bitmap,
+            xs,
+            ys,
+            xLines.cell * 0.24,
+            yLines.cell * 0.24,
+            strict = true,
+        )
     }
 
     /**
@@ -367,11 +363,11 @@ object FaceSampler {
                 if (points.size < 8) return null
                 val colour = ColorMath.robustAverage(points)
                 if (strict) {
-                    // Keep patches that are mostly one sticker; the threshold is
-                    // still below the red/orange distance, so a cell straddling
-                    // two similar stickers is rejected instead of averaging them.
-                    val inliers = points.count { it.distance(colour) <= 20.0 }
-                    if (inliers.toDouble() / points.size < 0.50) return null
+                    // 16 is below half the red/orange distance, so a patch that
+                    // straddles the boundary between two similar stickers is
+                    // rejected instead of producing a colour in between.
+                    val inliers = points.count { it.distance(colour) <= 16.0 }
+                    if (inliers.toDouble() / points.size < 0.55) return null
                 }
                 out[r * 3 + c] = colour
             }

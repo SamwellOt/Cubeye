@@ -132,8 +132,9 @@ fun MultiScanScreen(vm: CubeEyeViewModel) {
         ) {
             Text(
                 "O app acumula as faces enquanto você gira o cubo. Cada face é aceita só " +
-                    "quando a grade 3×3 é reconhecida e fica estável alguns quadros; " +
-                    "observações repetidas são fundidas e quadros sem grade são descartados.",
+                    "quando as quatro linhas da grade 3×3 (as duas internas e as duas bordas) " +
+                    "aparecem e ficam estáveis por três quadros seguidos. Quadros sem grade " +
+                    "completa são descartados, então parede, mesa ou fundo não viram face.",
                 color = CubeMuted,
                 style = MaterialTheme.typography.bodySmall,
             )
@@ -255,15 +256,21 @@ fun MultiScanScreen(vm: CubeEyeViewModel) {
             }
 
             Spacer(Modifier.height(8.dp))
+            OutlinedButton(
+                onClick = { vm.undoMultiFace() },
+                enabled = vm.multiCanUndo,
+                modifier = Modifier.fillMaxWidth().height(48.dp),
+            ) {
+                Icon(Icons.AutoMirrored.Rounded.Undo, contentDescription = null, modifier = Modifier.size(18.dp))
+                Spacer(Modifier.width(6.dp))
+                Text("Voltar uma face")
+            }
+            Spacer(Modifier.height(8.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
                 OutlinedButton(
                     onClick = { vm.resetMultiScan() },
                     modifier = Modifier.weight(1f).height(48.dp),
-                ) {
-                    Icon(Icons.AutoMirrored.Rounded.Undo, contentDescription = null, modifier = Modifier.size(18.dp))
-                    Spacer(Modifier.width(6.dp))
-                    Text("Recomeçar")
-                }
+                ) { Text("Recomeçar do zero") }
                 OutlinedButton(
                     onClick = { gallery.launch("image/*") },
                     enabled = vm.multiPhase != MultiPhase.READY,
@@ -273,9 +280,9 @@ fun MultiScanScreen(vm: CubeEyeViewModel) {
 
             Spacer(Modifier.height(10.dp))
             Text(
-                "Dica: gire o cubo no eixo vertical, mantendo a última camada sempre para cima. " +
-                    "O interruptor indica o sentido preferido; o app também testa as ordens e " +
-                    "escolhe a que forma um cubo válido.",
+                "Dica: gire o cubo no eixo vertical, mantendo a última camada sempre para cima, " +
+                    "com o cubo inteiro dentro do quadrado. Se uma face sair errada, use " +
+                    "\"Voltar uma face\" para refazer só ela; \"Recomeçar do zero\" apaga o escaneamento.",
                 color = CubeMuted,
                 style = MaterialTheme.typography.labelSmall,
             )
