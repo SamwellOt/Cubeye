@@ -43,7 +43,6 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.cubeye.alg.CaseRecognizer
 import com.cubeye.cube.FaceletCube
 import com.cubeye.cube.Notation
 import com.cubeye.ui.CubeAmber
@@ -69,17 +68,7 @@ fun CaseDetailScreen(vm: CubeEyeViewModel, setId: String, caseId: String) {
         return
     }
     val clipboard = LocalClipboardManager.current
-    val recognizer = remember(vm.repo) { CaseRecognizer(vm.repo) }
-    val kind = recognizer.kindFor(setId)
-    val state = remember(setId, caseId) {
-        if (kind != null) {
-            recognizer.stateFor(case, kind)
-        } else runCatching {
-            if (case.setup.isNotBlank()) {
-                Notation.applyWithRotationUndo(FaceletCube.solved(), case.setup)
-            } else case.primaryAlg?.let { Notation.inverseState(FaceletCube.solved(), it) }
-        }.getOrNull()
-    }
+    val state = remember(setId, caseId) { vm.caseState(setId, case) }
 
     var algIndex by remember { mutableIntStateOf(0) }
     var step by remember { mutableIntStateOf(0) }

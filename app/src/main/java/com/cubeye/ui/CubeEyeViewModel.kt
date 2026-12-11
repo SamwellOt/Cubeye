@@ -3,10 +3,13 @@ package com.cubeye.ui
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.cubeye.alg.AlgCaseJson
 import com.cubeye.alg.AlgRepository
+import com.cubeye.alg.CaseRecognizer
 import com.cubeye.analysis.CubeMetrics
 import com.cubeye.analysis.Metrics
 import com.cubeye.cube.FaceletCube
+import com.cubeye.cube.Notation
 import com.cubeye.method.CoachEngine
 import com.cubeye.method.CoachReport
 import com.cubeye.method.Method
@@ -53,6 +56,7 @@ class CubeEyeViewModel(app: Application) : AndroidViewModel(app) {
 
     val repo: AlgRepository by lazy { AlgRepository.fromAssets(app) }
     val coach: CoachEngine by lazy { CoachEngine(repo) }
+    val recognizer: CaseRecognizer by lazy { CaseRecognizer(repo) }
 
     var screen by mutableStateOf<Screen>(Screen.Home)
     private var caseReturn: Screen? = null
@@ -466,6 +470,47 @@ class CubeEyeViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun solutionFormula(): String = solve?.alg() ?: ""
+
+    // --- learn catalogue previews ------------------------------------
+
+    private val caseStateCache = HashMap<String, FaceletCube?>()
+    private val caseStateAttempted = HashSet<String>()
+
+    /** Cached state for list thumbnails; null while the state was never computed. */
+    fun cachedCaseState(setId: String, case: AlgCaseJson): FaceletCube? {
+        val key = "$setId/${case.id}"
+        return synchronized(caseStateCache) {
+            if (key in caseStateAttempted) caseStateCache[key] else null
+        }
+    }
+
+    /**
+     * Representative state of a case before its algorithm runs. Computed at most
+     * once per case and reused by the list thumbnails and the detail screen.
+     */
+    fun caseState(setId: String, case: AlgCaseJson): FaceletCube? {
+        val key = "$setId/${case.id}"
+        synchronized(caseStateCache) {
+            if (key in caseStateAttempted) return caseStateCache[key]
+        }
+        val computed = runCatching { computeCaseState(setId, case) }.getOrNull()
+        synchronized(caseStateCache) {
+            caseStateCache[key] = computed
+            caseStateAttempted += key
+        }
+        return computed
+    }
+
+    private fun computeCaseState(setId: String, case: AlgCaseJson): FaceletCube? {
+        val kind = recognizer.kindFor(setId)
+        return if (kind != null) {
+            recognizer.stateFor(case, kind)
+        } else if (case.setup.isNotBlank()) {
+            Notation.applyWithRotationUndo(FaceletCube.solved(), case.setup)
+        } else {
+            case.primaryAlg?.let { Notation.inverseState(FaceletCube.solved(), it) }
+        }
+    }
 
     fun markLearned(id: String) {
         learned = if (id in learned) learned - id else learned + id

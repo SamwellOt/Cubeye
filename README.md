@@ -47,7 +47,8 @@ movimentos”).
   - LBL: passo a passo iniciante;
   - Kociemba: sequência completa.
 - **Catálogo offline** com **729 casos 3×3** (F2L, OLL, PLL, 2-Look, COLL, CMLL,
-  LSE, ELL, **ZBLL 472**), playback 3D e progresso “aprendido”.
+  LSE, ELL, **ZBLL 472**), com **prévia do cubo em cada caso** na lista, playback
+  3D e progresso “aprendido”.
 - **Métricas**:
   - dificuldade 0–100 com as três parcelas detalhadas (distância, peças e
     orientação); cubos aleatórios ficam entre 80 e 100 por natureza;
@@ -64,10 +65,21 @@ movimentos”).
 
 APK assinado da versão mais recente (Android 8.0+, `minSdk 26`):
 
-[**⬇️ Baixar CubeEye 0.2.1 (APK)**](https://github.com/SamwellOt/Cubeye/releases/latest/download/CubeEye-0.2.1.apk)
+[**⬇️ Baixar CubeEye 0.2.2 (APK)**](https://github.com/SamwellOt/Cubeye/releases/latest/download/CubeEye-0.2.2.apk)
 
 Página de releases com notas e checksums:
 <https://github.com/SamwellOt/Cubeye/releases>
+
+### 🆕 Novidades da 0.2.2
+
+- **Prévia do cubo na lista de casos.** Cada caso do catálogo agora mostra um
+  cubo isométrico ao lado do nome, antes mesmo de abrir a fórmula. Dá para bater
+  o olho e reconhecer a forma do caso sem entrar nele.
+- **Prévia calculada uma vez só.** O estado representativo de cada caso é
+  calculado em segundo plano e guardado em cache, então rolar os 729 casos fica
+  leve e a tela de detalhe reaproveita o mesmo estado.
+- **Testes**: novo teste garante que todos os 729 casos geram uma prévia válida
+  (60 testes JVM no total).
 
 ### 🆕 Novidades da 0.2.1
 
@@ -136,12 +148,12 @@ Release (APK sem assinatura, depois alinhado e assinado com a keystore de releas
 
 ```bash
 ./gradlew :app:assembleRelease -x lintVitalAnalyzeRelease -x lintVitalRelease
-zipalign -p 4 app/build/outputs/apk/release/app-release-unsigned.apk CubeEye-0.2.1-aligned.apk
+zipalign -p 4 app/build/outputs/apk/release/app-release-unsigned.apk CubeEye-0.2.2-aligned.apk
 apksigner sign --ks cubeye-release.jks --ks-key-alias cubeye \
-  --out CubeEye-0.2.1.apk CubeEye-0.2.1-aligned.apk
+  --out CubeEye-0.2.2.apk CubeEye-0.2.2-aligned.apk
 ```
 
-Testes (59 testes JVM):
+Testes (60 testes JVM):
 
 ```bash
 ./gradlew testDebugUnitTest
@@ -194,7 +206,7 @@ captura → 54 pontos Lab → k-means + Hungarian → FaceletCube
 - O modo de 3 faces enumera as 288 permutações compatíveis da última camada e
   valida a fórmula em todas elas; o modo vídeo funde observações por adesivo.
 - 3D e net desenhados em Compose Canvas.
-- 59 testes cobrindo geometria, solver, etapas, F2L, reconhecimento, coach,
+- 60 testes cobrindo geometria, solver, etapas, F2L, reconhecimento, coach,
   scanner, vídeo e métricas.
 
 Detalhes em [`docs/ARQUITETURA.md`](docs/ARQUITETURA.md).
