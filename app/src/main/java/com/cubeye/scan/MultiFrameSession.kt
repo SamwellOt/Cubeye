@@ -1,6 +1,9 @@
 package com.cubeye.scan
 
 import com.cubeye.cube.Face
+import com.cubeye.cube.FaceletCube
+import com.cubeye.cube.Mat3
+import com.cubeye.cube.Notation
 
 /**
  * Accumulates faces seen in a video stream.
@@ -182,8 +185,6 @@ object MultiFrameAssembler {
         val preferred = if (preferLeft) listOf(0, 1, 2, 3) else listOf(0, 3, 2, 1)
         val orders = listOf(preferred) + permutations4().filter { it != preferred }
 
-        var first: Assembly? = null
-
         fun attempt(p: List<Int>, upTurns: Int, downTurns: Int): Assembly {
             // p[0]=F source, p[1]=R source, p[2]=B source, p[3]=L source.
             val ordered = listOf(
@@ -204,40 +205,66 @@ object MultiFrameAssembler {
             )
         }
 
+        // The instructed frame is trusted as soon as it is a legal cube.
+        val instructed = attempt(preferred, 0, 0)
+        if (instructed.isClean()) return instructed
+
+        val poleTurns = (0..3).flatMap { up -> (0..3).map { down -> up to down } }
+            .filter { it != (0 to 0) }
+        val otherOrders = orders.filter { it != preferred }
+
         // The instructed sweep is by far the most likely, so exhaust it with all
         // in-plane rotations of the two pole photos before trying exotic side
         // orders. This also guarantees that a valid answer found this way is the
         // one the user actually captured, not an accidental mirror arrangement.
-        for (upTurns in 0..3) {
-            for (downTurns in 0..3) {
-                val a = attempt(preferred, upTurns, downTurns)
-                if (first == null) first = a
-                if (a.result.cube != null && a.result.errors.isEmpty()) return a
+        return firstClean(poleTurns.asSequence().map { (u, d) -> attempt(preferred, u, d) })
+            // The user may have started on another face or rotated the other way.
+            ?: firstClean(otherOrders.asSequence().map { attempt(it, 0, 0) })
+            // Last resort: combine the remaining side orders with pole rotations.
+            ?: firstClean(
+                poleTurns.asSequence().flatMap { (u, d) ->
+                    otherOrders.asSequence().map { attempt(it, u, d) }
+                },
+            )
+            // No assignment produced a clean cube. Preserve the instructed frame;
+            // the review screen can fix the remaining cells.
+            ?: instructed
+    }
+
+    private fun Assembly.isClean(): Boolean = result.cube != null && result.errors.isEmpty()
+
+    /**
+     * First legal cube of [attempts]. A cube with few moves can be legal in more
+     * than one arrangement; the guess is then still returned for review, but
+     * with an error instead of being presented as a certain reading.
+     */
+    private fun firstClean(attempts: Sequence<Assembly>): Assembly? {
+        var found: Assembly? = null
+        for (a in attempts) {
+            if (!a.isClean()) continue
+            val before = found
+            if (before == null) {
+                found = a
+            } else if (!sameCube(before.result.cube!!, a.result.cube!!)) {
+                return before.copy(
+                    result = before.result.copy(
+                        errors = listOf(
+                            "Mais de um cubo é possível com estas fotos. Confira as faces de cima e " +
+                                "de baixo ou capture de novo na posição indicada.",
+                        ),
+                    ),
+                )
             }
         }
+        return found
+    }
 
-        // The user may have started on another face or rotated the other way.
-        for (p in orders) {
-            if (p == preferred) continue
-            val a = attempt(p, 0, 0)
-            if (a.result.cube != null && a.result.errors.isEmpty()) return a
-        }
-
-        // Last resort: combine the remaining side orders with pole rotations.
-        for (upTurns in 0..3) {
-            for (downTurns in 0..3) {
-                if (upTurns == 0 && downTurns == 0) continue
-                for (p in orders) {
-                    if (p == preferred) continue
-                    val a = attempt(p, upTurns, downTurns)
-                    if (a.result.cube != null && a.result.errors.isEmpty()) return a
-                }
-            }
-        }
-
-        // No assignment produced a clean cube. Preserve the instructed frame;
-        // the review screen can fix the remaining cells.
-        return first!!
+    /** True when both are one physical cube, seen with a different side as F. */
+    private fun sameCube(a: FaceletCube, b: FaceletCube): Boolean = (0..3).any { quarters ->
+        val turned = Notation.rotate(b, Mat3.rotation(1, quarters)).stickers
+        val faceOfColour = IntArray(6)
+        for (face in 0..5) faceOfColour[turned[face * 9 + 4]] = face
+        (0 until 54).all { a.stickers[it] == faceOfColour[turned[it]] }
     }
 
     /** Rotates a 3x3 face sample by [quarters] x 90 degrees clockwise. */

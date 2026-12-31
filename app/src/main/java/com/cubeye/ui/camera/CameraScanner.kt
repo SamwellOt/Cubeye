@@ -4,6 +4,7 @@ import android.Manifest
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.graphics.Matrix
+import android.os.SystemClock
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.camera.core.CameraSelector
@@ -40,6 +41,8 @@ import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
 import com.cubeye.scan.FaceSampler
 import com.cubeye.scan.Lab
 import com.cubeye.ui.GlassCard
@@ -81,11 +84,26 @@ fun CameraScanner(
             ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED
         )
     }
+    var denied by remember { mutableStateOf(false) }
     val launcher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
         hasPermission = it
+        denied = !it
     }
     LaunchedEffect(Unit) {
         if (!hasPermission) launcher.launch(Manifest.permission.CAMERA)
+    }
+
+    // The user may grant the permission in the system settings and come back;
+    // no permission result is delivered in that case.
+    DisposableEffect(lifecycleOwner) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) {
+                hasPermission = ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) ==
+                    PackageManager.PERMISSION_GRANTED
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
 
     LaunchedEffect(hasPermission) {
@@ -101,6 +119,17 @@ fun CameraScanner(
                     color = com.cubeye.ui.CubeMuted,
                     style = MaterialTheme.typography.bodySmall,
                 )
+                if (denied) {
+                    // After a second refusal Android stops showing the dialog,
+                    // and the button below would look broken.
+                    Text(
+                        "Se o pedido não aparecer, libere a câmera nas configurações do Android para " +
+                            "este app e volte.",
+                        color = com.cubeye.ui.CubeMuted,
+                        style = MaterialTheme.typography.bodySmall,
+                        modifier = Modifier.padding(top = 6.dp),
+                    )
+                }
                 Box(Modifier.padding(top = 12.dp)) {
                     PrimaryButton("Permitir câmera", Modifier.fillMaxWidth()) {
                         launcher.launch(Manifest.permission.CAMERA)
@@ -153,6 +182,7 @@ fun CameraScanner(
             .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
             .setOutputImageFormat(ImageAnalysis.OUTPUT_IMAGE_FORMAT_RGBA_8888)
             .build()
+        // Monotonic clock: a wall-clock correction must not pause the sampling.
         var lastFrameAt = 0L
         analysis.setAnalyzer(executor) { image ->
             try {
@@ -163,7 +193,7 @@ fun CameraScanner(
                 }
                 val frame = currentOnFrame
                 if (frame != null) {
-                    val now = System.currentTimeMillis()
+                    val now = SystemClock.elapsedRealtime()
                     if (now - lastFrameAt >= frameIntervalMs) {
                         lastFrameAt = now
                         val framed = prepareFrame(image, geometry.aspect)
@@ -180,6 +210,8 @@ fun CameraScanner(
                 image.close()
             }
         }
+        // A tap made before the camera was live must not fire on its first frame.
+        controller.requested = false
         try {
             cameraProvider.unbindAll()
             cameraProvider.bindToLifecycle(lifecycleOwner, CameraSelector.DEFAULT_BACK_CAMERA, preview, analysis)
