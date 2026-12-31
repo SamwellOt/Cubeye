@@ -188,7 +188,7 @@ apksigner sign --ks cubeye-release.jks --ks-key-alias cubeye \
   --out CubeEye-0.2.4.apk CubeEye-0.2.4-aligned.apk
 ```
 
-Testes (63 testes JVM):
+Testes (95 testes JVM):
 
 ```bash
 ./gradlew testDebugUnitTest
@@ -241,7 +241,7 @@ captura → 54 pontos Lab → k-means + Hungarian → FaceletCube
 - O modo de 3 faces enumera as 288 permutações compatíveis da última camada e
   valida a fórmula em todas elas; o modo vídeo funde observações por adesivo.
 - 3D e net desenhados em Compose Canvas.
-- 63 testes cobrindo geometria, solver, etapas, F2L, reconhecimento, coach,
+- 95 testes cobrindo geometria, solver, etapas, F2L, reconhecimento, coach,
   scanner, vídeo e métricas.
 
 Detalhes em [`docs/ARQUITETURA.md`](docs/ARQUITETURA.md).

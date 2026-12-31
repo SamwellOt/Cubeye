@@ -160,14 +160,16 @@ camada tem uma peça com adesivo U:
    distância Lab completa: as três fotos têm exposição/balanço de branco
    diferentes, e ignorar a luminosidade faz a mesma cor agrupar entre fotos.
    U/F/R vêm dos centros; as duas cores laterais restantes são nomeadas pelos
-   pares opostos padrão (e a ambiguidade laranja/vermelho gera alternativas);
+   pares opostos padrão;
    as fotos também passam pelo `sampleAdaptive` quando a grade 3×3 é detectada;
 2. a orientação de cantos/arestas é lida da face U mais os adesivos laterais;
    a torção do canto ULB fecha pela soma de torções;
 3. as **288 permutações** compatíveis (4! × 4! / paridade) são enumeradas e
    filtradas pelas 15 cores visíveis;
-4. cada candidato é passado ao `CaseRecognizer` (OLL ou PLL), e a fórmula só é
-   aceita se orientar/resolver **todos** os candidatos. Para OLL, o PLL depois
+4. o caso vem sempre do candidato de menor custo de cor. O resultado só é dado
+   como verificado se a fórmula também servir para **todos** os candidatos que a
+   cor não distingue dele (custo a até 6 do melhor) e nenhuma célula estiver em
+   dúvida. Para OLL, o PLL depois
    do algoritmo é previsto aplicando a fórmula a cada candidato.
 
 A matemática de 3 faces para a última camada está em `docs/PESQUISA.md`.
@@ -225,13 +227,16 @@ no sentido contrário ou uma volta incompleta.
 
 `CaseRecognizer`:
 - `kindFor(setId)`: OLL/PLL/COLL/CMLL/ZBLL/LSE;
-- para cada caso, `candidateStates`:
-  - `state = inverseState(solvido, alg)`;
-  - tenta as 24 orientações até a pré-condição valer;
-  - aplica o alg com `applyWithRotationUndo` e valida o objetivo;
-- índice: assinatura → (caso, alg, AUF);
-- reconhecimento: 24 rotações × 4 AUF, assinatura, look-up;
-- fórmula devolvida: rotação + AUF inverso + alg + rotação inversa.
+- cada algoritmo é “fechado” com a rotação que devolve o cubo à pegada inicial
+  (`Notation.closingRotation`), inclusive após giros largos e de fatia;
+- para cada caso, `representative` calcula o estado que o algoritmo resolve e
+  confere a pré-condição;
+- índice: assinatura → (caso, alg, AUF final), com os 4 AUFs finais;
+- reconhecimento: 24 rotações (com as cores renomeadas pelos centros) × 4 AUFs
+  iniciais, assinatura, look-up;
+- fórmula devolvida: rotação + AUF + alg + rotação inversa + AUF, conferida no
+  estado real. As alternativas passam pela mesma adaptação;
+- cobertura testada: 284/284 estados de PLL e 7488/7488 de ZBLL.
 
 Assinaturas:
 - OLL: `co[0..3]` + `eo[0..3]`;
@@ -308,7 +313,7 @@ Componentes próprios:
 
 ## 8. Testes
 
-54 testes JVM (`app/src/test`):
+95 testes JVM (`app/src/test`):
 
 - geometria/moves: 4 voltas = identidade, sexy move ordem 6, inverso de scramble,
   roundtrip cubie, tabelas padrão do Kociemba, rotações normalizadas;

@@ -74,7 +74,24 @@ fun ReviewScreen(vm: CubeEyeViewModel) {
             }
 
             Spacer(Modifier.height(14.dp))
-            if (validation.ok) {
+            val scanWarning = vm.scanError
+            if (validation.ok && scanWarning != null) {
+                // A legal cube can still be a doubtful reading (repeated face, or
+                // photos that fit more than one cube): never show it as certain.
+                GlassCard(borderColor = Color(0xFFFB7185).copy(alpha = 0.5f)) {
+                    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Icon(Icons.Rounded.Warning, contentDescription = null, tint = Color(0xFFFB7185))
+                            Text(
+                                "  Estado possível, mas a leitura é duvidosa:",
+                                color = Color(0xFFFB7185),
+                                style = MaterialTheme.typography.bodyMedium,
+                            )
+                        }
+                        Text("• $scanWarning", color = CubeMuted, style = MaterialTheme.typography.bodySmall)
+                    }
+                }
+            } else if (validation.ok) {
                 GlassCard(borderColor = CubeGreen.copy(alpha = 0.45f)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(Icons.Rounded.CheckCircle, contentDescription = null, tint = CubeGreen)
