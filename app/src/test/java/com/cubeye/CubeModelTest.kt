@@ -4,10 +4,13 @@ import com.cubeye.cube.CubieCube
 import com.cubeye.cube.FaceletCube
 import com.cubeye.cube.Moves
 import com.cubeye.cube.Notation
+import com.cubeye.solver.Scrambles
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import kotlin.random.Random
 
 class CubeModelTest {
 
@@ -103,5 +106,53 @@ class CubeModelTest {
         assertEquals(a.co.toList(), b.co.toList())
         assertEquals(a.ep.toList(), b.ep.toList())
         assertEquals(a.eo.toList(), b.eo.toList())
+    }
+
+    @Test
+    fun mirroredCornerIsReportedAsInvalid() {
+        // Swapping the R and F stickers of URF keeps the colour counts and every
+        // piece's colour set, but no real corner has that cyclic order.
+        val f = FaceletCube.solved().stickers.copyOf()
+        val tmp = f[9]; f[9] = f[20]; f[20] = tmp
+        assertTrue(FaceletCube.fromFaces(f).validate().errors.isNotEmpty())
+    }
+
+    @Test
+    fun piecesAreReadRelativeToTheCentres() {
+        val expected = FaceletCube.solved().apply("R U F'").toCubie().toString()
+        for (turn in listOf("x", "y'", "z2", "x y")) {
+            val held = FaceletCube.solved().apply("R U F' $turn")
+            assertEquals(expected, held.toCubie().toString())
+        }
+        // M seen from its centres is R L' with the cube turned.
+        assertEquals(
+            FaceletCube.solved().apply("L' R").toCubie().toString(),
+            FaceletCube.solved().apply("M").toCubie().toString(),
+        )
+    }
+
+    @Test
+    fun invertingTwiceGivesTheSameAlgorithm() {
+        val turns = Notation.parse("R U' F2 r M' x").map { it.inverse().inverse() }
+        assertEquals("R U' F2 r M' x", Notation.format(turns))
+    }
+
+    @Test
+    fun parserAcceptsTypographicPrimesAndGroups() {
+        val plain = FaceletCube.solved().apply("R U R' U' r2 Fw'")
+        assertEquals(plain, FaceletCube.solved().apply("(R U R’ U′) [Rw2’ f’]"))
+    }
+
+    @Test
+    fun randomScramblesHaveNoRedundantParallelTurns() {
+        val opposite = mapOf('U' to 'D', 'D' to 'U', 'R' to 'L', 'L' to 'R', 'F' to 'B', 'B' to 'F')
+        val faces = Scrambles.randomMoveScramble(3000, Random(1)).split(" ").map { it[0] }
+        for (i in 1 until faces.size) assertNotEquals(faces[i - 1], faces[i])
+        for (i in 2 until faces.size) {
+            assertFalse(
+                "${faces[i - 2]} ${faces[i - 1]} ${faces[i]}",
+                faces[i] == faces[i - 2] && opposite[faces[i]] == faces[i - 1],
+            )
+        }
     }
 }

@@ -2,11 +2,14 @@ package com.cubeye.alg
 
 import android.content.Context
 import com.cubeye.cube.CubieCube
+import com.cubeye.cube.CubieMove
 import com.cubeye.cube.FaceletCube
 import com.cubeye.cube.Notation
+import com.cubeye.cube.asMove
 import com.cubeye.method.Predicates
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
+import java.util.concurrent.ConcurrentHashMap
 
 @Serializable
 data class AlgCaseJson(
@@ -82,11 +85,13 @@ data class RecognizedCase(
     val case: AlgCaseJson,
     /** Algorithm as published. */
     val alg: String,
+    /** [formula] first, then the other algorithms of the case adapted the same way. */
     val alternatives: List<String>,
     val signature: String,
     /**
      * Algorithm adapted to the cube's current orientation: optional whole-cube
-     * rotation + AUF + alg + inverse rotation. This is what the user executes.
+     * rotation + AUF + alg + rotation back + AUF. This is what the user executes;
+     * the cube always ends up held as it started.
      */
     val formula: String,
 )
@@ -102,9 +107,14 @@ data class RecognizedCase(
  */
 class CaseRecognizer(private val repo: AlgRepository) {
 
+    /** [auf] is the number of U turns still needed after [alg] to finish the case. */
     data class Indexed(val case: AlgCaseJson, val alg: String, val auf: Int)
 
+    /** An algorithm that ends with the cube held as it started, and its net effect. */
+    private class ClosedAlg(val text: String, val effect: CubieMove)
+
     private val indexes = HashMap<String, Map<String, Indexed>>()
+    private val closedAlgs = ConcurrentHashMap<String, ClosedAlg>()
     private val kinds = mapOf(
         "oll" to CaseKind.OLL,
         "pll" to CaseKind.PLL,
@@ -123,44 +133,71 @@ class CaseRecognizer(private val repo: AlgRepository) {
 
     /** First valid representative state for a case (used by tests and the UI). */
     fun stateFor(case: AlgCaseJson, kind: CaseKind): FaceletCube? =
-        candidateStates(case, kind).firstOrNull()?.first
+        representative(case, kind)?.first
 
     fun recognize(input: CubieCube, setId: String): RecognizedCase? {
         val kind = kinds[setId] ?: return null
         val index = indexFor(setId) ?: return null
-        val inputFace = FaceletCube.fromCubie(input)
         for (rot in Rotations.all) {
-            var st = Notation.rotate(inputFace, rot.matrix)
-            for (u in 0..3) {
-                val c = runCatching { st.toCubie() }.getOrNull()
-                if (c != null && precondition(c, kind)) {
-                    val sig = signature(c, kind)
-                    val hit = index[sig]
-                    if (hit != null) {
-                        val undo = when (hit.auf) {
-                            1 -> "U'"
-                            2 -> "U2"
-                            3 -> "U"
-                            else -> ""
-                        }
-                        val formula = listOf(rot.alg, undo, hit.alg, rot.inverseAlg)
-                            .filter { it.isNotBlank() }
-                            .joinToString(" ")
-                        return RecognizedCase(
-                            setId = setId,
-                            case = hit.case,
-                            alg = hit.alg,
-                            alternatives = hit.case.algs,
-                            signature = sig,
-                            formula = formula,
-                        )
-                    }
-                }
-                st = st.apply("U")
-            }
+            val start = if (rot.alg.isBlank()) input else heldAs(input, rot)
+            val signature = uTurns.map { start.apply(it) }
+                .filter { precondition(it, kind) }
+                .map { signature(it, kind) }
+                .firstOrNull { it in index } ?: continue
+            val entry = index.getValue(signature)
+            val body = adapt(start, entry.alg, kind) ?: continue
+            fun held(formula: String) = joinAlgs(rot.alg, formula, rot.inverseAlg)
+            return RecognizedCase(
+                setId = setId,
+                case = entry.case,
+                alg = entry.alg,
+                alternatives = (listOf(body) + entry.case.algs.filter { it != entry.alg }
+                    .mapNotNull { adapt(start, it, kind) }).distinct().map(::held),
+                signature = signature,
+                formula = held(body),
+            )
         }
         return null
     }
+
+    /**
+     * Turns a published algorithm into the sequence that really finishes [start]:
+     * AUF before, algorithm, rotation back to the initial grip, AUF after.
+     */
+    private fun adapt(start: CubieCube, alg: String, kind: CaseKind): String? {
+        val closed = runCatching { closed(alg, kind) }.getOrNull() ?: return null
+        // Fewest extra turns first: none, only before, only after, both.
+        for ((pre, post) in AUF_PAIRS) {
+            val after = start.apply(uTurns[pre]).apply(closed.effect).apply(uTurns[post])
+            if (targetOk(after, kind)) return joinAlgs(AUF[pre], closed.text, AUF[post])
+        }
+        return null
+    }
+
+    private fun closed(alg: String, kind: CaseKind): ClosedAlg {
+        val roux = kind == CaseKind.CMLL || kind == CaseKind.LSE
+        return closedAlgs.getOrPut(if (roux) "roux|$alg" else alg) {
+            // Some Roux algorithms end with the M slice half a turn away. The blocks
+            // are fine and only the slice has to come back, not the whole cube.
+            val slice = if (roux && !endsHome(alg) && endsHome("$alg M2")) "$alg M2" else alg
+            val text = joinAlgs(slice, Notation.closingRotation(slice))
+            ClosedAlg(text, FaceletCube.solved().apply(text).toCubie().asMove())
+        }
+    }
+
+    private fun endsHome(alg: String): Boolean =
+        Notation.applyWithRotationUndo(FaceletCube.solved(), alg).centresHome()
+
+    /** The same cube after turning it by [rot], with the colours named after the new faces. */
+    private fun heldAs(input: CubieCube, rot: Rotations.Rotation): CubieCube {
+        val turned = Notation.rotate(FaceletCube.fromCubie(input), rot.matrix).stickers
+        val names = IntArray(6)
+        for (face in 0..5) names[turned[face * 9 + 4]] = face
+        return FaceletCube.fromFaces(IntArray(54) { names[turned[it]] }).toCubie()
+    }
+
+    private fun joinAlgs(vararg parts: String): String =
+        parts.filter { it.isNotBlank() }.joinToString(" ")
 
     @Synchronized
     fun indexFor(setId: String): Map<String, Indexed>? {
@@ -169,21 +206,22 @@ class CaseRecognizer(private val repo: AlgRepository) {
         val kind = kinds[setId] ?: return null
         val map = HashMap<String, Indexed>()
         for (case in set.cases) {
-            val candidates = candidateStates(case, kind)
+            val (state, alg) = representative(case, kind) ?: continue
+            val base = state.toCubie().asMove()
             var added = false
-            for ((state, alg) in candidates) {
-                var st = state
-                for (u in 0..3) {
-                    val c = runCatching { st.toCubie() }.getOrNull()
-                    if (c != null && precondition(c, kind)) {
-                        val sig = signature(c, kind)
-                        val prev = map.putIfAbsent(sig, Indexed(case, alg, u))
-                        if (prev != null && prev.case.id != case.id) collisions++
-                        added = true
-                    }
-                    st = st.apply("U")
+            // The algorithm may leave the last layer 0-3 U turns away from done, so
+            // each of those states belongs to the case too. The AUF before the
+            // algorithm is tried at lookup time.
+            for (post in 0..3) {
+                val c = CubieCube.SOLVED.apply(uTurns[(4 - post) % 4]).apply(base)
+                if (!precondition(c, kind)) continue
+                val clash = (0..3).any { u ->
+                    val other = map[signature(c.apply(uTurns[u]), kind)]
+                    other != null && other.case.id != case.id
                 }
-                if (added) break
+                if (clash) collisions++
+                map.putIfAbsent(signature(c, kind), Indexed(case, alg, post))
+                added = true
             }
             if (added) indexedCases++
         }
@@ -193,37 +231,33 @@ class CaseRecognizer(private val repo: AlgRepository) {
 
     // ------------------------------------------------------------------
 
-    private fun candidateStates(case: AlgCaseJson, kind: CaseKind): List<Pair<FaceletCube, String>> {
-        val out = ArrayList<Pair<FaceletCube, String>>()
-        val seeds = ArrayList<Pair<FaceletCube, String>>()
-        for (alg in case.algs) {
-            val st = runCatching { Notation.inverseState(FaceletCube.solved(), alg) }.getOrNull() ?: continue
-            seeds += st to alg
+    /**
+     * State solved by a published algorithm of the case, and that algorithm.
+     * Algorithms that end with the centres back in place are preferred: the ones
+     * that do not (slice and wide turns) need a final rotation.
+     */
+    private fun representative(case: AlgCaseJson, kind: CaseKind): Pair<FaceletCube, String>? {
+        for (keepsCentres in listOf(true, false)) for (alg in case.algs) {
+            val cube = runCatching {
+                if (endsHome(alg) != keepsCentres) return@runCatching null
+                val effect = FaceletCube.fromFaces(IntArray(54) { it }).apply(closed(alg, kind).text).stickers
+                val state = IntArray(54)
+                for (j in 0..53) state[effect[j]] = j / 9
+                FaceletCube.fromFaces(state)
+            }.getOrNull() ?: continue
+            if (precondition(cube.toCubie(), kind)) return cube to alg
         }
-        for ((raw, alg) in seeds) {
-            for (rot in Rotations.all) {
-                val st = Notation.rotate(raw, rot.matrix)
-                val c = runCatching { st.toCubie() }.getOrNull() ?: continue
-                if (!precondition(c, kind)) continue
-                val after = runCatching { Notation.applyWithRotationUndo(st, alg).toCubie() }.getOrNull() ?: continue
-                if (!targetOk(after, kind)) continue
-                out += st to alg
-                break
-            }
-            if (out.isNotEmpty()) break
-        }
-        return out
+        return null
     }
 
     private fun targetOk(after: CubieCube, kind: CaseKind): Boolean = when (kind) {
         CaseKind.OLL -> Predicates.f2lSolved(after) && Predicates.ollSolved(after)
-        CaseKind.PLL -> after.isSolvedUpToRotation()
+        CaseKind.PLL -> after.isSolved()
         CaseKind.COLL -> Predicates.f2lSolved(after) && Predicates.edgesOriented(after) &&
             Predicates.allCornersSolved(after, 0..3)
         CaseKind.CMLL -> Predicates.rouxBlocksSolved(after) && Predicates.cmllSolved(after)
-        CaseKind.ZBLL -> after.isSolvedUpToRotation()
-        CaseKind.LSE -> Predicates.rouxBlocksSolved(after) && Predicates.cmllSolved(after) &&
-            Predicates.lseSolved(after)
+        CaseKind.ZBLL -> after.isSolved()
+        CaseKind.LSE -> after.isSolved()
         CaseKind.ELL -> Predicates.f2lSolved(after) && Predicates.cornersSolvedUpToAuf(after) &&
             Predicates.lseSolved(after)
     }
@@ -236,8 +270,7 @@ class CaseRecognizer(private val repo: AlgRepository) {
         CaseKind.CMLL -> Predicates.rouxBlocksSolved(c) && !Predicates.cmllSolved(c)
         CaseKind.ZBLL -> Predicates.f2lSolved(c) && Predicates.edgesOriented(c) &&
             !Predicates.ollSolved(c)
-        CaseKind.LSE -> Predicates.rouxBlocksSolved(c) && Predicates.cmllSolved(c) &&
-            !Predicates.lseSolved(c)
+        CaseKind.LSE -> Predicates.rouxBlocksSolved(c) && Predicates.cmllSolved(c) && !c.isSolved()
         CaseKind.ELL -> Predicates.f2lSolved(c) && Predicates.cornersSolvedUpToAuf(c) &&
             !Predicates.lseSolved(c)
     }
@@ -257,8 +290,15 @@ class CaseRecognizer(private val repo: AlgRepository) {
             (0..3).joinToString(",") { c.eo[it].toString() }
         CaseKind.LSE -> "L|" + Predicates.LSE_EDGES.joinToString(",") {
             "${c.ep[it]}:${c.eo[it]}"
-        }
+        } + "|" + c.cp[0] // the corners may still be an AUF away from the blocks
         CaseKind.ELL -> "E|" + (0..3).joinToString(",") { c.ep[it].toString() } + "|" +
             (0..3).joinToString(",") { c.eo[it].toString() }
+    }
+
+    private companion object {
+        val AUF = listOf("", "U", "U2", "U'")
+        val AUF_PAIRS = (0..3).flatMap { post -> (0..3).map { pre -> pre to post } }
+            .sortedBy { (pre, post) -> minOf(pre, 1) + minOf(post, 1) }
+        val uTurns: List<CubieMove> = AUF.map { FaceletCube.solved().apply(it).toCubie().asMove() }
     }
 }

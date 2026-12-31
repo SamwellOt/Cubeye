@@ -41,7 +41,7 @@ data class Mat3(
 }
 
 object Notation {
-    private val token = Regex("([URFDLBurfdlbMESxyz])(w)?(2'?|')?")
+    private val token = Regex("([URFDLBurfdlbMESxyz])(w)?(2['’′]?|['’′])?")
 
     fun parse(alg: String): List<LayerTurn> {
         val out = ArrayList<LayerTurn>(alg.length / 2 + 1)
@@ -58,9 +58,9 @@ object Notation {
             val wide = m.groupValues[2] == "w" || letter.isLowerCase()
             val suffix = m.groupValues[3]
             val amount = when (suffix) {
-                "'" -> -1
-                "2", "2'" -> 2
-                else -> 1
+                "" -> 1
+                "'", "’", "′" -> -1
+                else -> 2
             }
             out += turnFor(letter, amount, wide)
             i += m.value.length
@@ -119,6 +119,48 @@ object Notation {
     }
 
     /**
+     * Turns the whole cube until its centres are back in place. Returns [cube]
+     * unchanged when they already are, or when they are not a rotation of the
+     * standard scheme.
+     */
+    fun homeCentres(cube: FaceletCube): FaceletCube {
+        if (cube.centresHome()) return cube
+        val (_, matrix) = homingRotation(cube) ?: return cube
+        return rotate(cube, matrix)
+    }
+
+    /**
+     * Rotation that has to follow [alg] so the cube ends up held as it started:
+     * undoes its x/y/z tokens and the centres carried by wide and slice moves.
+     */
+    fun closingRotation(alg: String): String =
+        homingRotation(FaceletCube.solved().apply(alg))?.first.orEmpty()
+
+    /** Rotation (tokens and matrix) that takes every centre to its own face. */
+    private fun homingRotation(cube: FaceletCube): Pair<String, Mat3>? =
+        ROTATIONS.firstOrNull { (_, matrix) ->
+            (0..5).all { face ->
+                val colour = cube.stickers[face * 9 + 4]
+                colour in 0..5 && matrix.apply(centre(face)) == centre(colour)
+            }
+        }
+
+    private fun centre(face: Int): Vec3 = CubeGeometry.stickers[face * 9 + 4].position
+
+    private val ROTATIONS: List<Pair<String, Mat3>> by lazy {
+        val tokens = listOf("", "x", "x2", "x'", "y", "y2", "y'", "z", "z2", "z'")
+        val seen = HashSet<List<Int>>()
+        val single = tokens.map { listOf(it) }
+        val double = tokens.flatMap { a -> tokens.map { b -> listOf(a, b) } }
+        (single + double).mapNotNull { seq ->
+            val alg = seq.filter { it.isNotEmpty() }.joinToString(" ")
+            var m = Mat3.IDENTITY
+            for (t in parse(alg)) m = Mat3.rotation(t.axis, t.quarterTurns) * m
+            if (seen.add(m.m.toList())) alg to m else null
+        }
+    }
+
+    /**
      * Applies an algorithm that may contain x/y/z rotations. The net whole-cube
      * rotation is undone at the end, so the returned state is expressed in the
      * original frame — exactly the physical effect of the algorithm.
@@ -147,7 +189,7 @@ object Notation {
             3 -> "'"
             else -> ""
         }
-        m.label.removeSuffix("'") + suffix
+        m.label.trimEnd('\'') + suffix
     }.replace(Regex(" +"), " ").trim()
 
     /** Inverse of an algorithm, preserving rotations, slices and wide turns. */

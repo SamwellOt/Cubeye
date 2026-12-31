@@ -125,8 +125,8 @@ object Scrambles {
         while (out.size < length) {
             val f = faces[rng.nextInt(faces.size)]
             if (f == last) continue
-            // Avoid a redundant sequence on three parallel axes, e.g. R L R.
-            if (f == last2 && f == last) continue
+            // Avoid a redundant sequence on parallel faces, e.g. R L R.
+            if (f == last2 && Face.fromLetter(f)?.opposite?.letter == last) continue
             val amount = listOf("", "2", "'")[rng.nextInt(3)]
             out += "$f$amount"
             last2 = last
