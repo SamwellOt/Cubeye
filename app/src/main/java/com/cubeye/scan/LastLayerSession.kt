@@ -82,17 +82,24 @@ class LastLayerRecognizer(private val repo: AlgRepository) {
         /** How many of the 15 visible cells may disagree before we give up. */
         const val MAX_MISMATCH = 4
 
-        /** States within this total cost of the best one are also considered. */
+        /** States within this total cost of the best one are materialised. */
         const val COST_MARGIN = 24.0
 
         /** Best-scoring states kept for case identification. */
         const val MAX_STATES = 96
 
-        /** How many of those are run through the catalogue lookup. */
-        const val MAX_RECOGNIZED = 96
+        /**
+         * Readings within this cost of the best one cannot be told apart by
+         * colour. In simulated captures most wrong readings win by less than
+         * this, while a correct one normally wins by 12 or more.
+         */
+        const val AMBIGUITY_MARGIN = 6.0
 
         /** Hard cap on materialised states inside the cost margin. */
         const val MAX_CANDIDATES = 4096
+
+        /** Score differences below this are floating-point noise, not evidence. */
+        const val SCORE_EPSILON = 1e-6
     }
 
     /** Canonical sRGB anchors in the standard U/R/F/D/L/B order. */
@@ -131,7 +138,10 @@ class LastLayerRecognizer(private val repo: AlgRepository) {
             val details = visibleCostDetails(best, candidateCosts)
             val doubts = details.count { it > CONFIDENT_DISTANCE }
             val score = doubts * 10_000.0 + details.sum()
-            if (score < bestScore) {
+            // About 1% of the states still fit F and R when the U photo is turned.
+            // Both readings then cost the same up to rounding, so a later turn
+            // must be really better to replace the instructed framing.
+            if (score < bestScore - SCORE_EPSILON) {
                 bestScore = score
                 costs = candidateCosts
                 search = candidateSearch
@@ -167,17 +177,30 @@ class LastLayerRecognizer(private val repo: AlgRepository) {
                 errors = listOf("Não encontrei nenhum estado possível para o que foi lido."),
             )
 
+        // Cheapest first. Every reading the colours cannot tell from the best one
+        // must agree with the answer, or the answer is not certain. Costlier ones
+        // lost by a clear margin and say nothing about it.
+        val ranked = chosenSearch.states.map { it to visibleCost(it, chosenCosts) }.sortedBy { it.second }
+        val close = ranked.filter { it.second <= ranked.first().second + AMBIGUITY_MARGIN }.map { it.first }
+
         if (isSolvedUpToAuf(bestCube)) {
+            val certain = doubts == 0 && close.all { isSolvedUpToAuf(it) }
             val needsAuf = !bestCube.isSolved()
             return LastLayerResult(
                 LastLayerStage.SOLVED,
                 caseTitle = "Última camada resolvida",
-                candidates = chosenSearch.states.size,
-                verified = true,
-                note = if (needsAuf) {
-                    "OLL e PLL já estão concluídos; falta só o AUF (gire a face de cima)."
+                candidates = close.size,
+                verified = certain,
+                note = (
+                    if (needsAuf) {
+                        "OLL e PLL já estão concluídos; falta só o AUF (gire a face de cima)."
+                    } else {
+                        "OLL e PLL já estão concluídos."
+                    }
+                    ) + if (certain) {
+                    ""
                 } else {
-                    "OLL e PLL já estão concluídos."
+                    " A leitura das cores ficou em dúvida; se o cubo não estiver assim, capture de novo."
                 },
             )
         }
@@ -187,15 +210,14 @@ class LastLayerRecognizer(private val repo: AlgRepository) {
         val stage = if (pllStage) LastLayerStage.PLL else LastLayerStage.OLL
 
         // Cheapest first: the geometry itself decides which mirror case is right.
-        val ordered = chosenSearch.states
-            .sortedBy { visibleCost(it, chosenCosts) }
-            .filter { isOriented(it) == pllStage }
-            .ifEmpty { listOf(bestCube) }
+        val ordered = close.filter { isOriented(it) == pllStage }
 
-        val recognised = ordered.take(MAX_RECOGNIZED).mapNotNull { cube ->
+        val recognised = ordered.mapNotNull { cube ->
             runCatching { recognizer.recognize(cube, setId) }.getOrNull()?.let { cube to it }
         }
-        if (recognised.isEmpty()) {
+        // The answer must come from the cheapest state. If the catalogue does not
+        // know it, a costlier neighbour is a different case, not a fallback.
+        if (recognised.firstOrNull()?.first !== ordered.first()) {
             return LastLayerResult(
                 stage,
                 candidates = ordered.size,
@@ -218,7 +240,7 @@ class LastLayerRecognizer(private val repo: AlgRepository) {
         val formulas = recognised.filter { it.second.case.id == case.case.id }
             .map { it.second.formula }.distinct()
         val chosen = chooseFormula(formulas, chosenCubes, pllStage) ?: formulas.firstOrNull()
-        val verified = chosen != null && chosenCubes.all { verifies(it, chosen, pllStage) }
+        val verified = chosen != null && doubts == 0 && close.all { verifies(it, chosen, pllStage) }
 
         val predicted = if (!pllStage && chosen != null) {
             predictPll(ordered, chosen)
@@ -231,7 +253,11 @@ class LastLayerRecognizer(private val repo: AlgRepository) {
             caseId = case.case.id,
             caseTitle = case.case.title,
             formula = chosen,
-            alternatives = case.alternatives,
+            alternatives = if (chosen == null) {
+                emptyList()
+            } else {
+                (listOf(chosen) + case.alternatives).distinct()
+            },
             learnSetId = setId,
             learnCaseId = case.case.id,
             predicted = predicted,
@@ -240,10 +266,10 @@ class LastLayerRecognizer(private val repo: AlgRepository) {
             note = when {
                 doubts > 0 -> "$doubts célula(s) em dúvida; a leitura veio da " +
                     "geometria do cubo. Se o caso parecer errado, capture de novo."
-                !verified -> "A fórmula foi identificada, mas não pôde ser verificada em " +
-                    "todas as leituras. Confira o estado no modo de 6 faces se algo não encaixar."
                 runnerUp != null -> "Também compatível com $runnerUp; capture de novo se " +
                     "a fórmula não resolver."
+                !verified -> "A fórmula foi identificada, mas não pôde ser verificada em " +
+                    "todas as leituras. Confira o estado no modo de 6 faces se algo não encaixar."
                 ordered.size > 1 -> "${ordered.size} estados compatíveis com as 3 faces; " +
                     "a fórmula vale para todos."
                 else -> null
@@ -272,14 +298,17 @@ class LastLayerRecognizer(private val repo: AlgRepository) {
     /**
      * Per-cell cost of painting that sticker with each possible colour.
      *
-     * Each photo is white-balanced against its own measured centre before the
-     * comparison: the centre of a face is a known colour, so the a,b offset that
-     * puts it on the canonical anchor is applied to every sticker of the same
-     * photo. This cancels exposure and per-photo white balance while keeping the
-     * red/orange and green/blue relationships intact. The result is continuous,
-     * so a noisy sticker merely adds a small penalty instead of becoming a hard
-     * wrong label; that is what lets the geometry pick the right PLL even when
-     * L and B are not directly visible.
+     * The centre of a face is a known colour, so its a,b offset from the
+     * canonical anchor is measured. That offset mixes two things a single photo
+     * cannot separate: the cast of the photo (shared by all its stickers) and
+     * the shade of that sticker on this cube (shared by that colour in every
+     * photo). Half goes to each. Blaming the photo for everything moved the
+     * expected red of a cube with a dull green towards orange, and near-perfect
+     * photos were read as another PLL. L and B have no measured centre and take
+     * the mean offset as their shade. The result is continuous, so a noisy
+     * sticker merely adds a small penalty instead of becoming a hard wrong
+     * label; that is what lets the geometry pick the right PLL even when L and B
+     * are not directly visible.
      */
     private fun stickerCosts(capture: LastLayerCapture): Array<DoubleArray> {
         val labs = visibleLabs(capture)
@@ -287,10 +316,11 @@ class LastLayerRecognizer(private val repo: AlgRepository) {
         val faceCanon = faceCanonicalMap(capture)
         val photoFace = intArrayOf(U, F, R)
         val photoCentre = arrayOf(capture.u[4], capture.f[4], capture.r[4])
-        val casts = Array(3) { p ->
+        val offsets = Array(3) { p ->
             val c = canon[faceCanon[photoFace[p]]]
             doubleArrayOf(photoCentre[p].a - c.a, photoCentre[p].b - c.b)
         }
+        val meanOffset = DoubleArray(2) { k -> offsets.sumOf { it[k] } / 3.0 }
 
         return Array(labs.size) { i ->
             val photo = when {
@@ -299,9 +329,7 @@ class LastLayerRecognizer(private val repo: AlgRepository) {
                 else -> 2
             }
             val lab = labs[i]
-            val cast = casts[photo]
-            val a = lab.a - cast[0]
-            val b = lab.b - cast[1]
+            val cast = offsets[photo]
             DoubleArray(6) { colour ->
                 if (colour == 3) {
                     1_000.0 // D never appears on the last layer
@@ -309,7 +337,11 @@ class LastLayerRecognizer(private val repo: AlgRepository) {
                     1_000.0 // the U centre is fixed
                 } else {
                     val anchor = canon[faceCanon[colour]]
-                    hypot(a - anchor.a, b - anchor.b)
+                    val shade = offsets.getOrElse(photoFace.indexOf(colour)) { meanOffset }
+                    hypot(
+                        lab.a - anchor.a - (cast[0] + shade[0]) / 2.0,
+                        lab.b - anchor.b - (cast[1] + shade[1]) / 2.0,
+                    )
                 }
             }
         }
@@ -610,7 +642,8 @@ class LastLayerRecognizer(private val repo: AlgRepository) {
             val after = runCatching {
                 Notation.applyWithRotationUndo(FaceletCube.fromCubie(c), formula).toCubie()
             }.getOrNull() ?: continue
-            if (after.isSolvedUpToRotation()) {
+            // A PLL skip that still needs an AUF is not in the catalogue either.
+            if (isSolvedUpToAuf(after)) {
                 found.putIfAbsent("solved", PredictedCase("pll", "solved", "Resolvido"))
                 continue
             }

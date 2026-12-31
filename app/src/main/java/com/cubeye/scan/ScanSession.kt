@@ -97,6 +97,19 @@ class ScanSession {
         val cube = FaceletCube.fromFaces(colors)
         val validation = cube.validate()
         val errors = ArrayList<String>()
+        // The colours are named by the centres. With two equal centres (the same
+        // face captured twice, or dark photos) the naming is arbitrary, and
+        // uniform faces would even pass the physical validation.
+        for (a in 0..5) {
+            for (b in a + 1..5) {
+                if (faces[a][4].distance(faces[b][4]) < MIN_CENTRE_DISTANCE) {
+                    errors.add(
+                        "As faces ${Face.fromIndex(a).letter} e ${Face.fromIndex(b).letter} têm o mesmo " +
+                            "centro. Capture cada face uma única vez, com boa luz.",
+                    )
+                }
+            }
+        }
         if (!validation.ok) errors.addAll(validation.errors)
 
         // Extra check: each centre must have ended up in its own face.
@@ -111,6 +124,11 @@ class ScanSession {
             errors.add("Distribuição de cores inválida: ${counts.joinToString()}")
         }
         return ScanBuildResult(cube, errors.distinct(), quality)
+    }
+
+    private companion object {
+        /** Two centres closer than this in CIELAB look like the same colour. */
+        const val MIN_CENTRE_DISTANCE = 5.0
     }
 }
 
@@ -246,10 +264,27 @@ object FaceGrid {
     }
 }
 
+/** Read-only view of an image, so the sampling can be tested without Android. */
+internal interface PixelSource {
+    val width: Int
+    val height: Int
+
+    /** Packed 0xAARRGGBB colour of one pixel. */
+    fun pixel(x: Int, y: Int): Int
+}
+
+private class BitmapPixels(private val bitmap: Bitmap) : PixelSource {
+    override val width: Int = bitmap.width
+    override val height: Int = bitmap.height
+    override fun pixel(x: Int, y: Int): Int = bitmap.getPixel(x, y)
+}
+
 /** Samples a 3x3 grid from the centre of a bitmap. */
 object FaceSampler {
     /** Fixed-crop sampler used by the manual scan and by gallery photos. */
-    fun sample(bitmap: Bitmap): Array<Lab> {
+    fun sample(bitmap: Bitmap): Array<Lab> = sample(BitmapPixels(bitmap))
+
+    internal fun sample(bitmap: PixelSource): Array<Lab> {
         val w = bitmap.width
         val h = bitmap.height
         val side = (minOf(w, h) * 0.62).toInt().coerceAtLeast(30)
@@ -273,7 +308,9 @@ object FaceSampler {
      * fallback, because that fallback was what made the 360° mode capture things
      * that were not the cube.
      */
-    fun sampleAdaptive(bitmap: Bitmap): Array<Lab>? {
+    fun sampleAdaptive(bitmap: Bitmap): Array<Lab>? = sampleAdaptive(BitmapPixels(bitmap))
+
+    internal fun sampleAdaptive(bitmap: PixelSource): Array<Lab>? {
         val w = bitmap.width
         val h = bitmap.height
         if (w < 24 || h < 24) return null
@@ -325,7 +362,7 @@ object FaceSampler {
      * between two faces.
      */
     private fun sampleCells(
-        bitmap: Bitmap,
+        bitmap: PixelSource,
         xs: DoubleArray,
         ys: DoubleArray,
         radiusX: Double,
@@ -344,23 +381,38 @@ object FaceSampler {
                 val cx = xs[c]
                 val cy = ys[r]
                 val points = ArrayList<Lab>(64)
+                val shadows = ArrayList<Lab>()
+                val highlights = ArrayList<Lab>()
                 var dy = -ry
                 while (dy <= ry) {
                     var dx = -rx
                     while (dx <= rx) {
                         val x = (cx + dx).toInt().coerceIn(0, w - 1)
                         val y = (cy + dy).toInt().coerceIn(0, h - 1)
-                        val p = bitmap.getPixel(x, y)
+                        val p = bitmap.pixel(x, y)
                         val rr = (p shr 16) and 0xFF
                         val gg = (p shr 8) and 0xFF
                         val bb = p and 0xFF
                         // Ignore near-black shadows/grooves and blown highlights.
-                        if (rr + gg + bb in 45..735) points.add(ColorMath.rgbToLab(rr, gg, bb))
+                        val lab = ColorMath.rgbToLab(rr, gg, bb)
+                        when {
+                            rr + gg + bb < 45 -> shadows.add(lab)
+                            rr + gg + bb > 735 -> highlights.add(lab)
+                            else -> points.add(lab)
+                        }
                         dx += stepX
                     }
                     dy += stepY
                 }
-                if (points.size < 8) return null
+                // A well-lit white sticker is above the highlight limit in every
+                // pixel; it is a white cell, not a glare spot to skip.
+                if (points.size < 8) points.addAll(highlights)
+                if (points.size < 8) {
+                    if (strict) return null
+                    // The fixed crop keeps the other eight cells and reports
+                    // this one as dark, instead of losing the whole face.
+                    points.addAll(shadows)
+                }
                 val colour = ColorMath.robustAverage(points)
                 if (strict) {
                     // 16 is below half the red/orange distance, so a patch that
@@ -375,10 +427,10 @@ object FaceSampler {
         return out
     }
 
-    private fun luminance(bitmap: Bitmap, x: Double, y: Double): Double {
+    private fun luminance(bitmap: PixelSource, x: Double, y: Double): Double {
         val px = x.toInt().coerceIn(0, bitmap.width - 1)
         val py = y.toInt().coerceIn(0, bitmap.height - 1)
-        val p = bitmap.getPixel(px, py)
+        val p = bitmap.pixel(px, py)
         val r = (p shr 16) and 0xFF
         val g = (p shr 8) and 0xFF
         val b = p and 0xFF

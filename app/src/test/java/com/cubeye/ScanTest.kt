@@ -75,4 +75,24 @@ class ScanTest {
         val result = session.build()
         assertTrue(result.errors.isNotEmpty())
     }
+
+    @Test
+    fun sixCopiesOfOneFaceAreNotASolvedCube() {
+        // Without noise the assignment has no preference and used to return a
+        // valid solved cube, with full quality and no error.
+        for (colour in listOf(Lab(0.0, 0.0, 0.0), palette[0], palette[1])) {
+            val session = ScanSession()
+            repeat(6) { session.addFace(Array(9) { colour }) }
+            assertTrue(session.build().errors.isNotEmpty())
+        }
+    }
+
+    @Test
+    fun repeatedFaceIsNamedInTheFirstError() {
+        val rng = Random(80)
+        val session = ScanSession()
+        // R captured again where L was expected.
+        for (f in listOf(0, 1, 2, 3, 1, 5)) session.addFace(Array(9) { noisy(palette[f], rng, 0.8) })
+        assertTrue(session.build().errors.first().startsWith("As faces R e L têm o mesmo centro"))
+    }
 }

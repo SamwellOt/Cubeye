@@ -185,4 +185,37 @@ class MultiFrameTest {
         assertEquals(sides[2].toList(), asm.ordered[5].toList()) // B
         assertEquals(sides[3].toList(), asm.ordered[4].toList()) // L
     }
+
+    @Test
+    fun reportsWhenATurnedPoleFitsMoreThanOneCube() {
+        // After R2 L2 the U photo turned in-plane fits two different cubes.
+        val rng = Random(16)
+        val state = FaceletCube.solved().apply("R2 L2")
+        val faces = Face.entries.associateWith { face(state, it, rng) }
+        val sides = listOf(Face.F, Face.R, Face.B, Face.L).map { faces.getValue(it) }
+        val up = faces.getValue(Face.U)
+        val down = faces.getValue(Face.D)
+
+        val turned = MultiFrameAssembler.assemble(
+            sides, MultiFrameAssembler.rotateFace(up, 1), down, preferLeft = true,
+        )
+        assertTrue(turned.result.errors.isNotEmpty())
+
+        // As instructed, the same cube is a certain reading.
+        val instructed = MultiFrameAssembler.assemble(sides, up, down, preferLeft = true)
+        assertEquals(emptyList<String>(), instructed.result.errors)
+        assertEquals(state, instructed.result.cube)
+    }
+
+    @Test
+    fun startingOnAnotherFaceIsNotAmbiguous() {
+        val rng = Random(17)
+        val state = FaceletCube.solved().apply(Scrambles.randomMoveScramble(20, rng))
+        val sides = listOf(Face.R, Face.B, Face.L, Face.F).map { face(state, it, rng) }
+        val asm = MultiFrameAssembler.assemble(
+            sides, face(state, Face.U, rng), face(state, Face.D, rng), preferLeft = true,
+        )
+        assertEquals(emptyList<String>(), asm.result.errors)
+        assertTrue(asm.result.cube!!.validate().ok)
+    }
 }
