@@ -4,6 +4,7 @@ import com.cubeye.alg.AlgRepository
 import com.cubeye.alg.CaseRecognizer
 import com.cubeye.cube.CubieCube
 import com.cubeye.cube.FaceletCube
+import com.cubeye.cube.Moves
 import com.cubeye.cube.Notation
 import com.cubeye.solver.Kociemba
 
@@ -97,7 +98,9 @@ class CoachEngine(private val repo: AlgRepository) {
                 break
             }
             steps += report
-            val next = runCatching { Notation.applyWithRotationUndo(state, formula) }.getOrNull() ?: break
+            val next = runCatching {
+                FaceletCube.fromCubie(Notation.applyWithRotationUndo(state, formula).toCubie())
+            }.getOrNull() ?: break
             // Guard against a formula that would not change the state: recomputing
             // it on the next iteration would loop forever.
             if (next.toFaceletString() == state.toFaceletString()) break
@@ -147,6 +150,7 @@ class CoachEngine(private val repo: AlgRepository) {
             )
         }
         if (!c.isSolved()) {
+            aufStep(c, Method.CFOP, 3, "PLL")?.let { return it }
             val r = recognizer.recognize(c, "pll")
             return CoachReport(
                 Method.CFOP, 3, "PLL", r?.case?.title ?: "Permutar a última camada",
@@ -195,7 +199,8 @@ class CoachEngine(private val repo: AlgRepository) {
                 hint = if (r == null) "Confira se os blocos estão intactos e a última camada para cima." else null
             )
         }
-        if (!Predicates.lseSolved(c)) {
+        if (!c.isSolved()) {
+            aufStep(c, Method.ROUX, 3, "LSE")?.let { return it }
             val r = recognizer.recognize(c, "lse")
             val eoBad = Predicates.LSE_EDGES.count { c.eo[it] != 0 }
             val substep = when {
@@ -261,6 +266,7 @@ class CoachEngine(private val repo: AlgRepository) {
             )
         }
         if (!c.isSolved()) {
+            aufStep(c, Method.ZZ, 2, "PLL")?.let { return it }
             val r = recognizer.recognize(c, "pll")
             return CoachReport(
                 Method.ZZ, 2, "PLL", r?.case?.title ?: "Permute a última camada",
@@ -276,7 +282,7 @@ class CoachEngine(private val repo: AlgRepository) {
         if (!Predicates.crossSolved(c)) {
             val sol = StageSolvers.solveCross(c)?.joinToString(" ")
             return CoachReport(
-                Method.LBL, 0, "Cruz", "Monte a cruz branca",
+                Method.LBL, 0, "Cruz", "Monte a cruz de baixo",
                 "Coloque as 4 arestas da face de baixo. Não precisa se preocupar com os cantos ainda.",
                 sol
             )
@@ -301,17 +307,13 @@ class CoachEngine(private val repo: AlgRepository) {
         }
         if (!Predicates.topCrossSolved(c)) {
             val oriented = (0..3).count { c.eo[it] == 0 }
-            val formula = when (oriented) {
-                4 -> null
-                2 -> "F R U R' U' F'"
-                else -> "F R U R' U' F'"
-            }
             return CoachReport(
                 Method.LBL, 3, "Cruz do topo", "Oriente as arestas do topo",
-                "Repita o algoritmo até formar a cruz amarela. " +
+                "Forme a cruz na face de cima. " +
                     "Se as duas arestas orientadas estiverem em linha, use F R U R' U' F'; " +
-                    "se formarem um L, use f R U R' U' f'.",
-                formula,
+                    "se formarem um L, use f R U R' U' f'; sem nenhuma, faça os dois. " +
+                    "O giro de U no começo alinha o caso.",
+                topCrossFormula(c),
                 hint = "$oriented/4 arestas orientadas."
             )
         }
@@ -325,6 +327,7 @@ class CoachEngine(private val repo: AlgRepository) {
             )
         }
         if (!c.isSolved()) {
+            aufStep(c, Method.LBL, 5, "Última camada")?.let { return it }
             val r = recognizer.recognize(c, "pll")
             return CoachReport(
                 Method.LBL, 5, "Última camada", r?.case?.title ?: "Permute a última camada",
@@ -334,6 +337,31 @@ class CoachEngine(private val repo: AlgRepository) {
             )
         }
         return CoachReport(Method.LBL, 5, "Última camada", "Resolvido", "Método iniciante concluído.", null, solved = true)
+    }
+
+    /** Final U turn when the whole last layer is done but still misaligned. */
+    private fun aufStep(c: CubieCube, method: Method, stageIndex: Int, stageName: String): CoachReport? {
+        val turn = (0..2).firstOrNull { c.apply(Moves.base[it]).isSolved() } ?: return null
+        return CoachReport(
+            method, stageIndex, stageName, "Ajuste final (AUF)",
+            "Tudo pronto: falta só girar a face de cima até alinhar com as laterais.",
+            Moves.baseAlgs[turn],
+        )
+    }
+
+    /** Shortest AUF + top-cross algorithm(s) that orient every U edge. */
+    private fun topCrossFormula(c: CubieCube): String? {
+        val aufs = listOf("", "U", "U2", "U'")
+        val line = "F R U R' U' F'"
+        val corner = "f R U R' U' f'"
+        val dot = aufs.map { auf -> listOf(line, auf, corner).filter { it.isNotEmpty() }.joinToString(" ") }
+        val cube = FaceletCube.fromCubie(c)
+        for (alg in listOf(line, corner) + dot) for (auf in aufs) {
+            val formula = "$auf $alg".trim()
+            val after = cube.apply(formula).toCubie()
+            if (Predicates.topCrossSolved(after) && Predicates.middleLayerSolved(after)) return formula
+        }
+        return null
     }
 
     private fun kociemba(cube: FaceletCube, c: CubieCube): CoachReport {

@@ -1,5 +1,7 @@
 package com.cubeye.cube
 
+import java.util.concurrent.ConcurrentHashMap
+
 /**
  * Face order and sticker layout follow the standard Singmaster net:
  *
@@ -117,7 +119,8 @@ object CubeGeometry {
     val bySurface: Map<Pair<Vec3, Vec3>, Int> =
         stickers.withIndex().associate { (i, s) -> (s.position to s.normal) to i }
 
-    private val permutationCache = HashMap<String, IntArray>()
+    // Shared by every background coroutine (solver, coach, thumbnails).
+    private val permutationCache = ConcurrentHashMap<String, IntArray>()
 
     /** Sticker index for a face/row/col. */
     fun index(face: Face, row: Int, col: Int): Int = face.index * 9 + row * 3 + col
@@ -194,8 +197,13 @@ class FaceletCube private constructor(val stickers: IntArray) {
         return sb.toString()
     }
 
-    /** Converts a Kociemba facelet string to a colour array. */
-    fun toCubie(): CubieCube = CubieCube.fromFacelets(stickers)
+    /**
+     * Piece-level view. Pieces are always read relative to the centres, so a cube
+     * left turned over by a slice, wide or x/y/z move is brought home first.
+     */
+    fun toCubie(): CubieCube = CubieCube.fromFacelets(Notation.homeCentres(this).stickers)
+
+    fun centresHome(): Boolean = (0..5).all { stickers[it * 9 + 4] == it }
 
     /**
      * Robust validation used by the scanner: checks colours and centres first, then

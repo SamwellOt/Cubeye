@@ -199,6 +199,11 @@ class CubieCube(
                     b == Face.U.index || b == Face.D.index -> 1
                     else -> 2
                 }
+                // Same three colours in the opposite cyclic order: a mirrored corner
+                // that no real cube has (two stickers of one corner were misread).
+                if (s[CORNER_FACELET[i][(1 + co[i]) % 3]] != CORNER_COLOR[p][1]) {
+                    error("Canto espelhado na posição $i: $key")
+                }
             }
 
             for (i in 0..11) {
@@ -223,6 +228,9 @@ data class CubieMove(
     val ep: IntArray,
     val eo: IntArray,
 )
+
+/** The effect of the state itself, usable as a (compound) move. */
+fun CubieCube.asMove(): CubieMove = CubieMove(cp, co, ep, eo)
 
 /** 18 half-turn-metric face moves, derived from the geometric sticker model. */
 object Moves {
