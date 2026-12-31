@@ -71,6 +71,9 @@ class CubeEyeViewModel(app: Application) : AndroidViewModel(app) {
     var plan by mutableStateOf<List<CoachReport>>(emptyList())
     var planCalculating by mutableStateOf(false)
     private val planToken = RequestToken()
+    private var planJob: Job? = null
+    private val analysisToken = RequestToken()
+    private var analysisJob: Job? = null
     var selectedMethod by mutableStateOf(
         Method.entries.firstOrNull { it.id == prefs.getString("method", "cfop") } ?: Method.CFOP
     )
@@ -117,13 +120,27 @@ class CubeEyeViewModel(app: Application) : AndroidViewModel(app) {
     // --- navigation --------------------------------------------------
 
     fun goHome() {
-        previewToken.invalidate()
-        previewJob?.cancel()
+        cancelMultiAssembly()
         screen = Screen.Home
     }
     fun openScan() { resetScan(); screen = Screen.Scan }
     fun openLearn() { screen = Screen.Learn }
     fun openSettings() { screen = Screen.Settings }
+
+    /** Manual entry always starts from a solved net, whatever was scanned before. */
+    fun openManual() {
+        cube = FaceletCube.solved()
+        scanError = null
+        // Coming from a half-done scan the faces are kept, so that Back can
+        // resume it; from anywhere else they belong to an older cube.
+        if (screen != Screen.Scan) scanFaces = emptyList()
+        screen = Screen.Review
+    }
+
+    fun backFromReview() {
+        if (scanFaces.size in 1..5) screen = Screen.Scan else goHome()
+    }
+
     fun openReview() {
         if (scanFaces.size == 6) {
             val result = buildScan()
@@ -262,12 +279,18 @@ class CubeEyeViewModel(app: Application) : AndroidViewModel(app) {
 
     // --- video / multi-frame ------------------------------------------
 
-    fun resetMultiScan() {
+    /** Drops every assembly in flight; its input faces are no longer current. */
+    private fun cancelMultiAssembly() {
         previewToken.invalidate()
         previewJob?.cancel()
-        multiPreview = null
         multiToken.invalidate()
         multiJob?.cancel()
+        multiAssembling = false
+    }
+
+    fun resetMultiScan() {
+        cancelMultiAssembly()
+        multiPreview = null
         multiSession.reset()
         multiStabilizer.reset()
         multiSideFaces = emptyList()
@@ -276,7 +299,6 @@ class CubeEyeViewModel(app: Application) : AndroidViewModel(app) {
         multiPhase = MultiPhase.SIDES
         multiRotateLeft = true
         multiError = null
-        multiAssembling = false
     }
 
     /** True while there is at least one captured face to go back to. */
@@ -289,8 +311,7 @@ class CubeEyeViewModel(app: Application) : AndroidViewModel(app) {
      * frame no longer forces the whole sweep to restart from zero.
      */
     fun undoMultiFace() {
-        previewToken.invalidate()
-        previewJob?.cancel()
+        cancelMultiAssembly()
         multiPreview = null
         multiStabilizer.reset()
         multiError = null
@@ -382,6 +403,7 @@ class CubeEyeViewModel(app: Application) : AndroidViewModel(app) {
     fun setMultiDirection(left: Boolean) {
         if (multiRotateLeft == left) return
         multiRotateLeft = left
+        cancelMultiAssembly()
         multiPreview = null
         if (multiPhase == MultiPhase.READY) refreshMultiPreview()
     }
@@ -420,12 +442,13 @@ class CubeEyeViewModel(app: Application) : AndroidViewModel(app) {
             applyMultiAssembly(preview)
             return
         }
+        val rotateLeft = multiRotateLeft
         val token = multiToken.next()
         multiJob?.cancel()
         multiAssembling = true
         multiError = null
         multiJob = viewModelScope.launch(Dispatchers.Default) {
-            val assembly = MultiFrameAssembler.assemble(sides, up, down, multiRotateLeft)
+            val assembly = MultiFrameAssembler.assemble(sides, up, down, rotateLeft)
             ensureActive()
             withContext(Dispatchers.Main) {
                 if (!multiToken.isCurrent(token)) return@withContext
@@ -456,23 +479,32 @@ class CubeEyeViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun selectMethod(method: Method) {
-        selectedMethod = method
-        prefs.edit().putString("method", method.id).apply()
-        val c = lastAnalyzed ?: cube
+        setDefaultMethod(method)
+        startPlan(lastAnalyzed ?: cube, method)
+    }
+
+    /** Current step first, then the whole plan; replaces any plan in flight. */
+    private fun startPlan(target: FaceletCube, method: Method) {
         val token = planToken.next()
+        planJob?.cancel()
         plan = emptyList()
         planCalculating = true
-        viewModelScope.launch(Dispatchers.Default) {
-            val r = runCatching { coach.analyze(c, method) }.getOrNull()
+        planJob = viewModelScope.launch(Dispatchers.Default) {
+            val r = runCatching { coach.analyze(target, method) }
             withContext(Dispatchers.Main) {
-                if (planToken.isCurrent(token)) report = r
+                if (!planToken.isCurrent(token)) return@withContext
+                report = r.getOrNull()
+                // With a solution on screen, the only possible error is a coach one.
+                if (solve != null) analysisError = null
+                r.exceptionOrNull()?.let { analysisError = it.message ?: "Falha ao analisar o cubo." }
             }
-            val p = runCatching { coach.plan(c, method) }.getOrDefault(emptyList())
+            // The plan re-runs the coach on simulated states; keep it in the
+            // background so the current step is already on screen.
+            val p = runCatching { coach.plan(target, method) }.getOrDefault(emptyList())
             withContext(Dispatchers.Main) {
-                if (planToken.isCurrent(token)) {
-                    plan = p
-                    planCalculating = false
-                }
+                if (!planToken.isCurrent(token)) return@withContext
+                plan = p
+                planCalculating = false
             }
         }
     }
@@ -481,38 +513,34 @@ class CubeEyeViewModel(app: Application) : AndroidViewModel(app) {
         lastAnalyzed = target
         analyzing = true
         analysisError = null
-        val token = planToken.next()
+        // Nothing computed for the previous cube may be shown next to this one.
+        solve = null
+        metrics = null
+        report = null
         plan = emptyList()
         planCalculating = true
-        viewModelScope.launch(Dispatchers.Default) {
-            runCatching {
+        planJob?.cancel()
+        analysisJob?.cancel()
+        // The solution and the plan are guarded separately: choosing another
+        // method while the solver runs replaces the plan, never the solution.
+        val planRequest = planToken.next()
+        val token = analysisToken.next()
+        val referenceTps = tps.toDouble()
+        analysisJob = viewModelScope.launch(Dispatchers.Default) {
+            val outcome = runCatching {
                 Kociemba.ensureInitialized()
                 val result = Kociemba.solveBest(target)
-                val m = Metrics.compute(target, result, tps.toDouble())
-                val r = coach.analyze(target, selectedMethod)
-                withContext(Dispatchers.Main) {
-                    if (!planToken.isCurrent(token)) return@withContext
+                result to result?.let { Metrics.compute(target, it, referenceTps) }
+            }
+            withContext(Dispatchers.Main) {
+                if (!analysisToken.isCurrent(token)) return@withContext
+                analyzing = false
+                outcome.onSuccess { (result, m) ->
                     solve = result
                     metrics = m
-                    report = r
-                    analyzing = false
                     if (result == null) analysisError = "Não foi possível resolver este estado. Verifique as cores."
-                }
-                // The plan re-runs the coach on simulated states; keep it in the
-                // background so the current step is already on screen.
-                val p = runCatching { coach.plan(target, selectedMethod) }.getOrDefault(emptyList())
-                withContext(Dispatchers.Main) {
-                    if (!planToken.isCurrent(token)) return@withContext
-                    plan = p
-                    planCalculating = false
-                }
-            }.onFailure { e ->
-                withContext(Dispatchers.Main) {
-                    if (!planToken.isCurrent(token)) return@withContext
-                    analyzing = false
-                    planCalculating = false
-                    analysisError = e.message ?: "Falha ao analisar o cubo."
-                }
+                }.onFailure { analysisError = it.message ?: "Falha ao analisar o cubo." }
+                if (planToken.isCurrent(planRequest)) startPlan(target, selectedMethod)
             }
         }
     }
@@ -529,6 +557,10 @@ class CubeEyeViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun setCell(face: Int, row: Int, col: Int, color: Int) {
+        // The centre names its face; repainting it can only invalidate the cube.
+        if (row == 1 && col == 1) return
+        // The scan's complaint describes the net as it was before this edit.
+        scanError = null
         val stickers = cube.stickers.copyOf()
         stickers[face * 9 + row * 3 + col] = color
         cube = FaceletCube.fromFaces(stickers)

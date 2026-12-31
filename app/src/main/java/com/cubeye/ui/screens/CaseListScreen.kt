@@ -28,6 +28,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -53,7 +54,7 @@ import kotlinx.coroutines.withContext
 @Composable
 fun CaseListScreen(vm: CubeEyeViewModel, setId: String) {
     val set = vm.repo.set(setId)
-    var query by remember { mutableStateOf("") }
+    var query by rememberSaveable { mutableStateOf("") }
     Column(Modifier.fillMaxSize()) {
         TopBar(set?.title ?: "Casos", onBack = { vm.openLearn() })
         if (set == null) {

@@ -115,7 +115,10 @@ fun AnalysisScreen(vm: CubeEyeViewModel) {
             "Análise",
             onBack = { vm.goHome() },
             actions = {
-                IconButton(onClick = { clipboard.setText(AnnotatedString(vm.solutionFormula())) }) {
+                IconButton(
+                    onClick = { clipboard.setText(AnnotatedString(vm.solutionFormula())) },
+                    enabled = moves.isNotEmpty(),
+                ) {
                     Icon(Icons.Rounded.ContentCopy, contentDescription = "Copiar solução", tint = CubeMuted)
                 }
             }
@@ -760,13 +763,14 @@ private fun Double.format(decimals: Int): String = String.format(ptBr, "%.${deci
 
 private fun fmt(v: Double): String = v.format(1)
 
-private fun formatCount(v: Double): String = when {
-    v >= 1e18 -> String.format(Locale.US, "%.1f×10¹⁸", v / 1e18)
-    v >= 1e15 -> String.format(Locale.US, "%.1f×10¹⁵", v / 1e15)
-    v >= 1e12 -> String.format(Locale.US, "%.1f×10¹²", v / 1e12)
-    v >= 1e9 -> String.format(Locale.US, "%.0f mi", v / 1e9)
-    v >= 1e6 -> String.format(Locale.US, "%.0f mil", v / 1e6)
-    else -> "%.0f".format(Locale.US, v)
+/** Large counts in Portuguese short scale: mi = 10^6, bi = 10^9. */
+internal fun formatCount(v: Double): String = when {
+    v >= 1e18 -> String.format(ptBr, "%.1f×10¹⁸", v / 1e18)
+    v >= 1e15 -> String.format(ptBr, "%.1f×10¹⁵", v / 1e15)
+    v >= 1e12 -> String.format(ptBr, "%.1f×10¹²", v / 1e12)
+    v >= 1e9 -> String.format(ptBr, "%.0f bi", v / 1e9)
+    v >= 1e6 -> String.format(ptBr, "%.0f mi", v / 1e6)
+    else -> String.format(ptBr, "%,.0f", v)
 }
 
 private fun formatPercent(p: Double): String = when {

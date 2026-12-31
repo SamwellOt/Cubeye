@@ -1,7 +1,6 @@
 package com.cubeye.ui.screens
 
 import android.graphics.Bitmap
-import android.graphics.BitmapFactory
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Canvas
@@ -31,6 +30,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -43,7 +43,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.cubeye.cube.Face
-import com.cubeye.cube.FaceletCube
 import com.cubeye.scan.ColorMath
 import com.cubeye.scan.FaceSampler
 import com.cubeye.scan.Lab
@@ -57,11 +56,15 @@ import com.cubeye.ui.CubeText
 import com.cubeye.ui.FaceColorNames
 import com.cubeye.ui.FaceColors
 import com.cubeye.ui.GlassCard
+import com.cubeye.ui.PHOTO_ERROR
 import com.cubeye.ui.Pill
 import com.cubeye.ui.PrimaryButton
-import com.cubeye.ui.Screen
 import com.cubeye.ui.TopBar
 import com.cubeye.ui.camera.CameraScanner
+import com.cubeye.ui.loadPhoto
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import kotlin.math.min
 
 private data class FaceGuide(
@@ -83,16 +86,18 @@ private val guides = listOf(
 fun ScanScreen(vm: CubeEyeViewModel) {
     val controller = remember { CaptureController() }
     val context = LocalContext.current
+    val scope = rememberCoroutineScope()
     val gallery = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri ->
         if (uri != null) {
-            runCatching {
-                context.contentResolver.openInputStream(uri)?.use { input ->
-                    val bmp = BitmapFactory.decodeStream(input)
-                    if (bmp != null) {
-                        val samples = FaceSampler.sampleAdaptive(bmp) ?: FaceSampler.sample(bmp)
-                        vm.addScanFace(samples)
-                        bmp.recycle()
-                    }
+            scope.launch {
+                val bmp = loadPhoto(context, uri)
+                if (bmp == null) {
+                    vm.scanError = PHOTO_ERROR
+                } else {
+                    vm.addScanFace(withContext(Dispatchers.Default) {
+                        FaceSampler.sampleAdaptive(bmp) ?: FaceSampler.sample(bmp)
+                    })
+                    bmp.recycle()
                 }
             }
         }
@@ -195,10 +200,7 @@ fun ScanScreen(vm: CubeEyeViewModel) {
                     Text("Repetir")
                 }
                 OutlinedButton(
-                    onClick = {
-                        vm.cube = FaceletCube.solved()
-                        vm.screen = Screen.Review
-                    },
+                    onClick = { vm.openManual() },
                     modifier = Modifier.weight(1f).height(48.dp),
                 ) {
                     Icon(Icons.Rounded.Edit, contentDescription = null, modifier = Modifier.size(18.dp))
@@ -207,7 +209,11 @@ fun ScanScreen(vm: CubeEyeViewModel) {
                 }
             }
             Spacer(Modifier.height(8.dp))
-            OutlinedButton(onClick = { gallery.launch("image/*") }, modifier = Modifier.fillMaxWidth().height(46.dp)) {
+            OutlinedButton(
+                onClick = { gallery.launch("image/*") },
+                enabled = !done,
+                modifier = Modifier.fillMaxWidth().height(46.dp),
+            ) {
                 Text("Usar uma foto da galeria")
             }
             Spacer(Modifier.height(8.dp))

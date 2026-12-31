@@ -9,12 +9,26 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
+import com.cubeye.cube.CubeGeometry
 import com.cubeye.cube.Face
 import com.cubeye.cube.FaceletCube
 import com.cubeye.cube.Mat3
 import com.cubeye.cube.Notation
 import com.cubeye.ui.FaceColors
 import kotlin.math.min
+
+/** Matrix that turns the whole cube [yaw] quarter turns, like `y` moves. */
+private fun yawMatrix(yaw: Int): Mat3 = Mat3.rotation(1, -yaw)
+
+internal fun yawedCube(cube: FaceletCube, yaw: Int): FaceletCube =
+    if (yaw % 4 == 0) cube else Notation.rotate(cube, yawMatrix(yaw))
+
+/** Position that [face] of the original cube takes once the view is yawed. */
+internal fun yawedFace(face: Face, yaw: Int): Face {
+    fun normal(f: Face) = CubeGeometry.stickers[CubeGeometry.index(f, 1, 1)].normal
+    val target = yawMatrix(yaw).apply(normal(face))
+    return Face.entries.first { normal(it) == target }
+}
 
 /**
  * A dependency-free isometric cube. It draws the three faces that meet at the
@@ -28,9 +42,8 @@ fun Cube3DView(
     yaw: Int = 0,
     highlight: Face? = null,
 ) {
-    val shown = remember(cube, yaw) {
-        if (yaw % 4 == 0) cube else Notation.rotate(cube, Mat3.rotation(1, -1 * (yaw % 4)))
-    }
+    val shown = remember(cube, yaw) { yawedCube(cube, yaw) }
+    val shownHighlight = remember(highlight, yaw) { highlight?.let { yawedFace(it, yaw) } }
     Canvas(modifier) {
         val w = size.width
         val h = size.height
@@ -81,7 +94,7 @@ fun Cube3DView(
                     val p10 = p(u1, v0, a, b, c, d)
                     val p11 = p(u1, v1, a, b, c, d)
                     val p01 = p(u0, v1, a, b, c, d)
-                    val color = FaceColors[cube.sticker(face, r, col)]
+                    val color = FaceColors[shown.sticker(face, r, col)]
                     val shaded = blend(color, if (shade > 0) Color.White else Color.Black, kotlin.math.abs(shade))
                     val path = Path().apply {
                         moveTo(p00.x, p00.y)
@@ -94,7 +107,7 @@ fun Cube3DView(
                     drawPath(path, Color.Black.copy(alpha = 0.35f), style = Stroke(width = 1.5f))
                 }
             }
-            if (highlight == face) {
+            if (shownHighlight == face) {
                 val path = Path().apply {
                     moveTo(a.x, a.y); lineTo(b.x, b.y); lineTo(d.x, d.y); lineTo(c.x, c.y); close()
                 }

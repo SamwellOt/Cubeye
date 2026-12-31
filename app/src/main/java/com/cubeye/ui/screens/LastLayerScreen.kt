@@ -1,6 +1,5 @@
 package com.cubeye.ui.screens
 
-import android.graphics.BitmapFactory
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
@@ -33,7 +32,9 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -58,6 +59,7 @@ import com.cubeye.ui.FaceColors
 import com.cubeye.ui.FormulaCard
 import com.cubeye.ui.GlassCard
 import com.cubeye.ui.LoadingBlock
+import com.cubeye.ui.PHOTO_ERROR
 import com.cubeye.ui.Pill
 import com.cubeye.ui.PrimaryButton
 import com.cubeye.ui.TopBar
@@ -65,6 +67,10 @@ import com.cubeye.ui.camera.CameraScanner
 import com.cubeye.ui.camera.CaptureController
 import com.cubeye.ui.components.SampledFaceThumb
 import com.cubeye.ui.components.ScanGuideOverlay
+import com.cubeye.ui.loadPhoto
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 private data class LlStep(
     val face: Face,
@@ -94,19 +100,24 @@ private val llSteps = listOf(
 fun LastLayerScreen(vm: CubeEyeViewModel) {
     val controller = remember { CaptureController() }
     val context = LocalContext.current
+    val scope = rememberCoroutineScope()
     val clipboard = LocalClipboardManager.current
     var cameraReady by remember { mutableStateOf(true) }
-    var f2lConfirmed by remember { mutableStateOf(false) }
+    // Recognition requires the confirmation, so it still holds when coming back
+    // from "Estudar este caso" with a result on screen.
+    var f2lConfirmed by remember { mutableStateOf(vm.llResult != null) }
 
     val gallery = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri ->
         if (uri != null && vm.llFaces.size < 3) {
-            runCatching {
-                context.contentResolver.openInputStream(uri)?.use { input ->
-                    val bmp = BitmapFactory.decodeStream(input)
-                    if (bmp != null) {
-                        vm.addLastLayerFace(FaceSampler.sampleAdaptive(bmp) ?: FaceSampler.sample(bmp))
-                        bmp.recycle()
-                    }
+            scope.launch {
+                val bmp = loadPhoto(context, uri)
+                if (bmp == null) {
+                    vm.llError = PHOTO_ERROR
+                } else {
+                    vm.addLastLayerFace(withContext(Dispatchers.Default) {
+                        FaceSampler.sampleAdaptive(bmp) ?: FaceSampler.sample(bmp)
+                    })
+                    bmp.recycle()
                 }
             }
         }
@@ -118,7 +129,11 @@ fun LastLayerScreen(vm: CubeEyeViewModel) {
     val scroll = rememberScrollState()
 
     LaunchedEffect(vm.llResult) {
-        if (vm.llResult != null) scroll.animateScrollTo(scroll.maxValue)
+        if (vm.llResult != null) {
+            // maxValue only includes the result card after the next layout pass.
+            withFrameNanos { }
+            scroll.animateScrollTo(scroll.maxValue)
+        }
     }
 
     Column(Modifier.fillMaxSize()) {

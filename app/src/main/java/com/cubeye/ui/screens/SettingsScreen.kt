@@ -102,7 +102,7 @@ fun SettingsScreen(vm: CubeEyeViewModel) {
                         style = MaterialTheme.typography.bodySmall,
                     )
                     Text(
-                        "Modo de 3 faces para a última camada e rastreamento em vídeo estão no roteiro. " +
+                        "Há também o modo de 3 faces, só para a última camada, e o Vídeo 360°. " +
                             "A limitação é matemática: 3 ou 4 faces não determinam o cubo em geral (Eigler, 2026).",
                         color = CubeMuted,
                         style = MaterialTheme.typography.bodySmall,

@@ -48,7 +48,6 @@ import com.cubeye.ui.CubeEyeViewModel
 import com.cubeye.ui.GlassCard
 import com.cubeye.ui.Pill
 import com.cubeye.ui.PrimaryButton
-import com.cubeye.ui.Screen
 import com.cubeye.ui.SectionTitle
 import com.cubeye.ui.components.Cube3DView
 
@@ -102,10 +101,7 @@ fun HomeScreen(vm: CubeEyeViewModel) {
         Spacer(Modifier.height(12.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
             QuickAction("Aleatório", Icons.Rounded.Shuffle, CubeBlue, Modifier.weight(1f)) { vm.randomCube() }
-            QuickAction("Manual", Icons.Rounded.Edit, CubePink, Modifier.weight(1f)) {
-                vm.cube = FaceletCube.solved()
-                vm.screen = Screen.Review
-            }
+            QuickAction("Manual", Icons.Rounded.Edit, CubePink, Modifier.weight(1f)) { vm.openManual() }
             QuickAction("Aprender", Icons.Rounded.MenuBook, CubeGreen, Modifier.weight(1f)) { vm.openLearn() }
         }
         Spacer(Modifier.height(10.dp))

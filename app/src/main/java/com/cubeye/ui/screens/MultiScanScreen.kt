@@ -1,6 +1,5 @@
 package com.cubeye.ui.screens
 
-import android.graphics.BitmapFactory
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
@@ -31,6 +30,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -52,6 +52,7 @@ import com.cubeye.ui.FaceColors
 import com.cubeye.ui.GlassCard
 import com.cubeye.ui.LoadingBlock
 import com.cubeye.ui.MultiPhase
+import com.cubeye.ui.PHOTO_ERROR
 import com.cubeye.ui.Pill
 import com.cubeye.ui.PrimaryButton
 import com.cubeye.ui.TopBar
@@ -59,22 +60,27 @@ import com.cubeye.ui.camera.CameraScanner
 import com.cubeye.ui.camera.CaptureController
 import com.cubeye.ui.components.SampledFaceThumb
 import com.cubeye.ui.components.ScanGuideOverlay
+import com.cubeye.ui.loadPhoto
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 @Composable
 fun MultiScanScreen(vm: CubeEyeViewModel) {
     val controller = remember { CaptureController() }
     val context = LocalContext.current
+    val scope = rememberCoroutineScope()
     var cameraReady by remember { mutableStateOf(true) }
 
     val gallery = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri ->
         if (uri != null) {
-            runCatching {
-                context.contentResolver.openInputStream(uri)?.use { input ->
-                    val bmp = BitmapFactory.decodeStream(input)
-                    if (bmp != null) {
-                        vm.forceMultiCapture(FaceSampler.sampleAdaptive(bmp))
-                        bmp.recycle()
-                    }
+            scope.launch {
+                val bmp = loadPhoto(context, uri)
+                if (bmp == null) {
+                    vm.multiError = PHOTO_ERROR
+                } else {
+                    vm.forceMultiCapture(withContext(Dispatchers.Default) { FaceSampler.sampleAdaptive(bmp) })
+                    bmp.recycle()
                 }
             }
         }

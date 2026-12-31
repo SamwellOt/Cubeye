@@ -39,7 +39,7 @@ import com.cubeye.ui.components.CubeNet
 fun ReviewScreen(vm: CubeEyeViewModel) {
     val validation = remember(vm.cube) { vm.cube.validate() }
     Column(Modifier.fillMaxSize()) {
-        TopBar("Revisar estado", onBack = { vm.goHome() })
+        TopBar("Revisar estado", onBack = { vm.backFromReview() })
         Column(
             Modifier
                 .fillMaxSize()
@@ -66,7 +66,7 @@ fun ReviewScreen(vm: CubeEyeViewModel) {
                 GlassCard(borderColor = CubePink.copy(alpha = 0.4f)) {
                     Text(
                         "Scanner incompleto: ${vm.scanFaces.size}/6 faces. " +
-                            "Você pode continuar escaneando ou corrigir o net manualmente.",
+                            "Volte para continuar escaneando ou monte o net manualmente.",
                         color = CubeText,
                         style = MaterialTheme.typography.bodyMedium,
                     )
@@ -96,7 +96,7 @@ fun ReviewScreen(vm: CubeEyeViewModel) {
                         validation.errors.take(4).forEach {
                             Text("• $it", color = CubeMuted, style = MaterialTheme.typography.bodySmall)
                         }
-                        vm.scanError?.let {
+                        vm.scanError?.takeIf { it !in validation.errors }?.let {
                             Text("• $it", color = CubeMuted, style = MaterialTheme.typography.bodySmall)
                         }
                     }
@@ -104,8 +104,8 @@ fun ReviewScreen(vm: CubeEyeViewModel) {
             }
 
             Spacer(Modifier.height(16.dp))
-            PrimaryButton("Resolver e analisar", Modifier.fillMaxWidth()) {
-                if (validation.ok) vm.openAnalysis(vm.cube)
+            PrimaryButton("Resolver e analisar", Modifier.fillMaxWidth(), enabled = validation.ok) {
+                vm.openAnalysis(vm.cube)
             }
             Spacer(Modifier.height(10.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {

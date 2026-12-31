@@ -56,6 +56,7 @@ import com.cubeye.ui.GlassCard
 import com.cubeye.ui.Pill
 import com.cubeye.ui.TopBar
 import com.cubeye.ui.components.Cube3DView
+import com.cubeye.ui.playbackStart
 import kotlinx.coroutines.delay
 import kotlin.math.roundToInt
 
@@ -84,8 +85,11 @@ fun CaseDetailScreen(vm: CubeEyeViewModel, setId: String, caseId: String) {
         if (step >= moves.size) playing = false
     }
 
-    val display = remember(state, moves, step) {
-        var c = state ?: FaceletCube.solved()
+    val start = remember(state, alg) {
+        alg?.let { runCatching { playbackStart(state, it) }.getOrNull() } ?: state ?: FaceletCube.solved()
+    }
+    val display = remember(start, moves, step) {
+        var c = start
         for (i in 0 until step.coerceAtMost(moves.size)) c = c.apply(moves[i])
         c
     }
