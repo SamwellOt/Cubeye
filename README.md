@@ -66,10 +66,34 @@ movimentos”).
 
 APK assinado da versão mais recente (Android 8.0+, `minSdk 26`):
 
-[**⬇️ Baixar CubeEye 0.2.4 (APK)**](https://github.com/SamwellOt/Cubeye/releases/latest/download/CubeEye-0.2.4.apk)
+[**⬇️ Baixar CubeEye 0.2.5 (APK)**](https://github.com/SamwellOt/Cubeye/releases/latest/download/CubeEye-0.2.5.apk)
 
 Página de releases com notas e checksums:
 <https://github.com/SamwellOt/Cubeye/releases>
+
+### 🆕 Novidades da 0.2.5
+
+Versão de correções, depois de uma revisão geral do app.
+
+- **Todo PLL tem fórmula.** O app reconhecia só 84 dos 284 estados possíveis de
+  PLL; agora reconhece todos. ZBLL também ficou completo (7488 estados).
+- **Plano que encadeia de verdade.** Algumas fórmulas terminavam com o cubo
+  girado e estragavam a etapa seguinte. Agora cada uma devolve o cubo à posição
+  inicial, e as “Alternativas” já vêm adaptadas ao cubo como ele está na mão.
+- **Scanner mais honesto.** Um adesivo branco muito claro não apaga mais a face
+  inteira, e leituras duvidosas ou com faces repetidas aparecem com aviso em vez
+  de “Estado válido”.
+- **Última camada.** Um PLL errado não é mais apresentado como verificado, e a
+  separação entre vermelho e laranja foi ajustada.
+- **Análise.** Trocar de método durante o cálculo não trava mais a tela, e a
+  solução do cubo anterior não aparece mais no cubo novo.
+- **Catálogo.** “Girar visão” funciona, a animação de cada variação termina com o
+  cubo resolvido e a busca é mantida ao voltar de um caso.
+- **Galeria e câmera.** Fotos em retrato são lidas na orientação certa, imagens
+  que não abrem mostram erro e a permissão dada nas configurações do Android é
+  detectada ao voltar.
+- **Testes**: 95 testes JVM, incluindo todos os estados de PLL e os planos dos
+  5 métodos aplicados ao pé da letra.
 
 ### 🆕 Novidades da 0.2.4
 
@@ -183,9 +207,9 @@ Release (APK sem assinatura, depois alinhado e assinado com a keystore de releas
 
 ```bash
 ./gradlew :app:assembleRelease -x lintVitalAnalyzeRelease -x lintVitalRelease
-zipalign -p 4 app/build/outputs/apk/release/app-release-unsigned.apk CubeEye-0.2.4-aligned.apk
+zipalign -p 4 app/build/outputs/apk/release/app-release-unsigned.apk CubeEye-0.2.5-aligned.apk
 apksigner sign --ks cubeye-release.jks --ks-key-alias cubeye \
-  --out CubeEye-0.2.4.apk CubeEye-0.2.4-aligned.apk
+  --out CubeEye-0.2.5.apk CubeEye-0.2.5-aligned.apk
 ```
 
 Testes (95 testes JVM):
@@ -239,7 +263,7 @@ captura → 54 pontos Lab → k-means + Hungarian → FaceletCube
 - Reconhecedor de casos **invariante às 24 orientações**, gerado a partir dos
   próprios algoritmos (inclui `x/y/z`, `M/E/S`).
 - O modo de 3 faces enumera as 288 permutações compatíveis da última camada e
-  valida a fórmula em todas elas; o modo vídeo funde observações por adesivo.
+  valida a fórmula em todas as que a cor não distingue; o modo vídeo funde observações por adesivo.
 - 3D e net desenhados em Compose Canvas.
 - 95 testes cobrindo geometria, solver, etapas, F2L, reconhecimento, coach,
   scanner, vídeo e métricas.
